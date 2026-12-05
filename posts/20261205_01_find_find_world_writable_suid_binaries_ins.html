@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Find world-writable SUID binaries instantly! | @infosec97</title>
+  <style>
+:root { --bg:#070b14; --card:#101829; --border:#243456; --text:#eef4ff; --muted:#97abc9; --accent:#00e5ff; --accent2:#ffcc00; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.72; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.wrap { max-width:860px; margin:0 auto; padding:28px 20px 64px; }
+header { border-bottom:1px solid var(--border); padding-bottom:20px; margin-bottom:32px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+.brand { font-size:1.35rem; font-weight:800; color:var(--text); letter-spacing:-0.02em; }
+.brand span { color:var(--accent); }
+.nav a { margin-left:18px; font-size:0.95rem; color:var(--muted); }
+.nav a:hover { color:var(--accent); }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:22px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:16px; overflow:hidden; transition:transform .15s,border-color .15s; display:flex; flex-direction:column; }
+.card:hover { transform:translateY(-3px); border-color:var(--accent); }
+.card img { width:100%; height:190px; object-fit:cover; background:#050810; }
+.card-body { padding:18px 20px 22px; flex:1; display:flex; flex-direction:column; }
+.pill { display:inline-block; font-size:0.75rem; font-weight:700; text-transform:uppercase; padding:4px 10px; border-radius:99px; background:rgba(0,229,255,.12); color:var(--accent); margin-bottom:10px; width:fit-content; }
+.card h2 { margin:0 0 8px; font-size:1.18rem; line-height:1.35; }
+.meta { font-size:0.84rem; color:var(--muted); margin-top:auto; padding-top:12px; }
+article h1 { font-size:2.1rem; line-height:1.25; margin:8px 0 14px; }
+article h2 { font-size:1.38rem; margin:30px 0 12px; color:var(--accent); }
+article p { margin:0 0 16px; color:#dce6f7; }
+article ul, article ol { margin:0 0 18px; padding-left:24px; color:#dce6f7; }
+article li { margin-bottom:8px; }
+pre { background:#050810; border:1px solid var(--border); border-radius:12px; padding:16px 18px; overflow-x:auto; font-size:0.93rem; line-height:1.55; }
+code { font-family:'JetBrains Mono','Fira Code',ui-monospace,monospace; color:#7cffb2; }
+p code, li code { background:#152038; padding:2px 6px; border-radius:6px; font-size:0.9em; }
+.hero-img { width:100%; max-height:460px; object-fit:contain; border-radius:14px; border:1px solid var(--border); margin:16px 0 26px; background:#050810; }
+.cta-box { margin-top:36px; padding:22px 24px; background:linear-gradient(135deg,rgba(0,229,255,.10),rgba(168,85,247,.10)); border:1px solid var(--accent); border-radius:16px; }
+footer { margin-top:52px; padding-top:20px; border-top:1px solid var(--border); color:var(--muted); font-size:0.86rem; text-align:center; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="../index.html">INFOSEC97 <span>SECURITY</span></a>
+      <nav class="nav"><a href="../index.html">All Posts</a><a href="../feed.xml">RSS</a></nav>
+    </header>
+    <article>
+      <span class="pill">SECURITY • 2026-12-05</span>
+      <img class="hero-img" src="../assets/20261205_01_find_find_world_writable_suid_binaries_ins.png" alt="Find world-writable SUID binaries instantly!">
+      <h1>Hunting Privilege Escalation Risks: Find World-Writable and SUID Binaries Instantly</h1>
+<p><em>Tags: Cybersecurity, InfoSec, Kali Linux, Linux, Security</em></p>
+<p>When you land on a Linux box during an internal assessment or a routine hardening audit, you need to figure out how close you are to root privilege. The naive approach usually involves running separate searches, grepping through massive permission lists, or writing messy loops that timeout or flood your terminal with &quot;Permission denied&quot; errors.</p>
+<p>Wasting time manually checking file permissions across a massive directory tree kills your momentum. You need a fast, precise way to flag the biggest misconfigurations on the filesystem in a single pass, without drowning in noise or tipping off logging systems with endless failed reads.</p>
+<h2>The One-Liner</h2>
+<p>Here is the exact command to pull both world-writable files and SUID binaries in one go:</p>
+<pre><code>find / -type f -perm -0002 -o -perm -4000 2&gt;/dev/null</code></pre>
+<h2>What Each Flag Actually Does</h2>
+<ul>
+<li>  <code>/</code>: Starts the search from the root directory, covering the entire mounted filesystem.</li>
+<li>  <code>-type f</code>: Restricts the search strictly to regular files, ignoring directories, symlinks, and block devices.</li>
+<li>  <code>-perm -0002</code>: Looks for files that have the world-writable bit set, meaning any local user on the system can modify them.</li>
+<li>  <code>-o</code>: Acts as a logical <strong>OR</strong> operator, allowing the command to evaluate a second matching condition.</li>
+<li>  <code>-perm -4000</code>: Searches for SUID (Set Owner User ID) binaries, which execute with the permissions of the file owner (usually root) rather than the user running them.</li>
+<li>  <code>2&gt;/dev/null</code>: Suppresses standard error messages (like permission denied on restricted system directories) to keep your terminal output clean.</li>
+</ul>
+<h2>Reading the Real Output</h2>
+<p>When you run the command on a standard host, your output will look something like this:</p>
+<pre><code>/usr/bin/pkexec
+/usr/bin/passwd
+/usr/bin/sudo
+/usr/sbin/exim4
+/opt/custom_app/backup</code></pre>
+<p>As a defender, standard utilities like <code>sudo</code> and <code>passwd</code> are expected to show up because they require SUID to function correctly. However, your eyes should immediately snap to anomalies. Seeing something like <code>/opt/custom_app/backup</code> in this list is a massive red flag. If a custom application binary is world-writable or running with SUID root, any unprivileged user on the system can likely overwrite its contents and execute arbitrary code with root privileges.</p>
+<h2>Common Mistakes &amp; Pro Tip</h2>
+<p>A common mistake is forgetting the <code>-type f</code> flag, which causes <code>find</code> to return world-writable directories as well. While that is useful for general cleanup, it drastically clutters your screen when you are explicitly hunting for executable binary vectors. Another trap is running the command without redirecting standard error; without <code>2&gt;/dev/null</code>, you will spend half your time scrolling past permission errors instead of analyzing actual risks.</p>
+<p><strong>Pro Tip:</strong> Regularly audit SUID binaries and world-writable paths to prevent privilege escalation. Better yet, build this command into your weekly configuration management or vulnerability scanning scripts to catch rogue binaries before an attacker does.</p>
+<p>Stay sharp out there,</p>
+<p>— <code>@infosec97</code></p>
+      <div class="cta-box">
+        <strong>Enjoyed this breakdown?</strong> Follow <strong>@infosec97</strong> for daily Kali Linux one-liners, live CVE alerts, and cybersecurity playbooks.
+      </div>
+    </article>
+    <footer>Published automatically with GitHub Pages • @infosec97</footer>
+  </div>
+</body>
+</html>
