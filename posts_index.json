@@ -1,5 +1,13 @@
 [
   {
+    "slug": "20261205_01_tcpdump_hunt_rogue_dns_queries_instantly",
+    "title": "Hunt rogue DNS queries instantly!",
+    "category": "NETWORKING",
+    "date": "2026-12-05",
+    "image": "assets/20261205_01_tcpdump_hunt_rogue_dns_queries_instantly.png",
+    "handle": "@infosec97"
+  },
+  {
     "slug": "20261205_01_find_find_world_writable_suid_binaries_ins",
     "title": "Find world-writable SUID binaries instantly!",
     "category": "SECURITY",

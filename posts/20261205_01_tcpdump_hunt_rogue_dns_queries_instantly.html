@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Hunt rogue DNS queries instantly! | @infosec97</title>
+  <style>
+:root { --bg:#070b14; --card:#101829; --border:#243456; --text:#eef4ff; --muted:#97abc9; --accent:#00e5ff; --accent2:#ffcc00; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.72; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.wrap { max-width:860px; margin:0 auto; padding:28px 20px 64px; }
+header { border-bottom:1px solid var(--border); padding-bottom:20px; margin-bottom:32px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+.brand { font-size:1.35rem; font-weight:800; color:var(--text); letter-spacing:-0.02em; }
+.brand span { color:var(--accent); }
+.nav a { margin-left:18px; font-size:0.95rem; color:var(--muted); }
+.nav a:hover { color:var(--accent); }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:22px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:16px; overflow:hidden; transition:transform .15s,border-color .15s; display:flex; flex-direction:column; }
+.card:hover { transform:translateY(-3px); border-color:var(--accent); }
+.card img { width:100%; height:190px; object-fit:cover; background:#050810; }
+.card-body { padding:18px 20px 22px; flex:1; display:flex; flex-direction:column; }
+.pill { display:inline-block; font-size:0.75rem; font-weight:700; text-transform:uppercase; padding:4px 10px; border-radius:99px; background:rgba(0,229,255,.12); color:var(--accent); margin-bottom:10px; width:fit-content; }
+.card h2 { margin:0 0 8px; font-size:1.18rem; line-height:1.35; }
+.meta { font-size:0.84rem; color:var(--muted); margin-top:auto; padding-top:12px; }
+article h1 { font-size:2.1rem; line-height:1.25; margin:8px 0 14px; }
+article h2 { font-size:1.38rem; margin:30px 0 12px; color:var(--accent); }
+article p { margin:0 0 16px; color:#dce6f7; }
+article ul, article ol { margin:0 0 18px; padding-left:24px; color:#dce6f7; }
+article li { margin-bottom:8px; }
+pre { background:#050810; border:1px solid var(--border); border-radius:12px; padding:16px 18px; overflow-x:auto; font-size:0.93rem; line-height:1.55; }
+code { font-family:'JetBrains Mono','Fira Code',ui-monospace,monospace; color:#7cffb2; }
+p code, li code { background:#152038; padding:2px 6px; border-radius:6px; font-size:0.9em; }
+.hero-img { width:100%; max-height:460px; object-fit:contain; border-radius:14px; border:1px solid var(--border); margin:16px 0 26px; background:#050810; }
+.cta-box { margin-top:36px; padding:22px 24px; background:linear-gradient(135deg,rgba(0,229,255,.10),rgba(168,85,247,.10)); border:1px solid var(--accent); border-radius:16px; }
+footer { margin-top:52px; padding-top:20px; border-top:1px solid var(--border); color:var(--muted); font-size:0.86rem; text-align:center; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="../index.html">INFOSEC97 <span>SECURITY</span></a>
+      <nav class="nav"><a href="../index.html">All Posts</a><a href="../feed.xml">RSS</a></nav>
+    </header>
+    <article>
+      <span class="pill">NETWORKING • 2026-12-05</span>
+      <img class="hero-img" src="../assets/20261205_01_tcpdump_hunt_rogue_dns_queries_instantly.png" alt="Hunt rogue DNS queries instantly!">
+      <h1>Hunt Rogue DNS Queries Instantly with tcpdump</h1>
+<p><em>Tags: Networking, Cybersecurity, Linux, Sysadmin, InfoSec</em></p>
+<p>You are knee-deep in an incident triage on a Linux server, and something feels off. An internal host might be beaconing out to an unauthorized command-and-control server, or maybe an application is leaking internal naming conventions via unencrypted queries. The immediate reflex for many sysadmins is to reach for a heavy log analyzer, spin up a full packet capture suite, or dig blindly through sprawling system logs.</p>
+<p>That naive approach wastes precious time when you need answers right now. Waiting for log ingestion pipelines or trying to decode massive pcap files just slows down your initial triage. When you need to see what names your machines are resolving on the wire, you do not need a bloated GUI tool. You need the raw packet capture utility already baked into your base install.</p>
+<h2>The One-Liner</h2>
+<p>Fire up your terminal and drop this command to capture live DNS traffic instantly:</p>
+<pre><code>tcpdump -ni eth0 port 53 -v</code></pre>
+<h2>What Each Flag Actually Does</h2>
+<p>Every flag in this command serves a specific operational purpose during a live network triage:</p>
+<ul>
+<li><code>-n</code>: Disables DNS name resolution on the output. This is vital because if <code>tcpdump</code> tries to resolve every IP address it sees back to a hostname, it generates its own flood of extra DNS traffic, slowing down the capture and cluttering your screen.</li>
+<li><code>-i eth0</code>: Specifies the exact network interface to monitor. Swap <code>eth0</code> with <code>enp3s0</code> or whatever interface your environment uses to ensure you are listening to the correct wire.</li>
+<li><code>-v</code>: Enables verbose output. This pulls back the curtain, letting <code>tcpdump</code> display packet details like TTL, identification, and crucial payload data such as the specific domain name being queried.</li>
+</ul>
+<h2>Reading the Real Output</h2>
+<p>When you run the command, your terminal will immediately start streaming live DNS transactions. Here is what a suspicious query and its response look like in practice:</p>
+<pre><code>tcpdump: listening on eth0, link-type EN10MB
+14:02:11.102 IP (v) 192.168.1.50.54321 &gt; 8.8.8.8.53:
+ 31256+ A? suspicious-domain.com. (37)
+14:02:11.150 IP (v) 8.8.8.8.53 &gt; 192.168.1.50.54321:
+ 31256 1/0/0 A 198.51.100.22 (53)
+2 packets captured by filter</code></pre>
+<p>As a defender, you want to spot specific anomalies here right away. Notice how host <code>192.168.1.50</code> is querying an external resolver (<code>8.8.8.8</code>) for an unfamiliar domain (<code>suspicious-domain.com</code>), which immediately resolves to an external IP (<code>198.51.100.22</code>). If this host should only be talking to your internal active directory DNS servers, seeing it query public resolvers—or querying bizarre, high-entropy domain names—is your immediate indicator of compromise or misconfiguration.</p>
+<h2>Common Mistakes &amp; Pro Tip</h2>
+<p>The biggest trap when running this command in a busy production environment is terminal blindness. If you run a bare <code>tcpdump</code> on a busy interface, the scrolling wall of text will move too fast to read, and you will miss critical IOCs.</p>
+<p>To keep your sanity during active traffic triage, pipe your output directly into <code>grep</code> to filter for specific domains or internal IP addresses:</p>
+<pre><code>tcpdump -ni eth0 port 53 -v | grep --line-buffered &quot;suspicious-domain&quot;</code></pre>
+<p>Another common gotcha is forgetting to check for DNS over TCP. While standard DNS queries live on UDP port 53, heavy zone transfers, DNSSEC responses, or large query payloads will fall back to TCP. If your UDP capture looks unusually quiet while an application is struggling, broaden your filter or run a separate check on TCP port 53.</p>
+<p>Stay sharp out there, and catch you in the next breakdown.</p>
+<p>— @infosec97</p>
+      <div class="cta-box">
+        <strong>Enjoyed this breakdown?</strong> Follow <strong>@infosec97</strong> for daily Kali Linux one-liners, live CVE alerts, and cybersecurity playbooks.
+      </div>
+    </article>
+    <footer>Published automatically with GitHub Pages • @infosec97</footer>
+  </div>
+</body>
+</html>
