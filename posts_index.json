@@ -1,5 +1,13 @@
 [
   {
+    "slug": "20261206_01_cyber_news_fbi_warns_hackers_are_using_a",
+    "title": "CYBER NEWS: FBI WARNS: AUTONOMOUS AI ATTACKS",
+    "category": "CRITICAL CVE",
+    "date": "2026-12-06",
+    "image": "assets/20261206_01_cyber_news_fbi_warns_hackers_are_using_a.png",
+    "handle": "@infosec97"
+  },
+  {
     "slug": "20261206_01_openssl_audit_tls_cert_expiration_instantl",
     "title": "Audit TLS cert expiration instantly!",
     "category": "SECURITY",
