@@ -1,5 +1,13 @@
 [
   {
+    "slug": "20261206_01_openssl_audit_tls_cert_expiration_instantl",
+    "title": "Audit TLS cert expiration instantly!",
+    "category": "SECURITY",
+    "date": "2026-12-06",
+    "image": "assets/20261206_01_openssl_audit_tls_cert_expiration_instantl.png",
+    "handle": "@infosec97"
+  },
+  {
     "slug": "20261205_01_tcpdump_hunt_rogue_dns_queries_instantly",
     "title": "Hunt rogue DNS queries instantly!",
     "category": "NETWORKING",

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Audit TLS cert expiration instantly! | @infosec97</title>
+  <style>
+:root { --bg:#070b14; --card:#101829; --border:#243456; --text:#eef4ff; --muted:#97abc9; --accent:#00e5ff; --accent2:#ffcc00; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.72; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.wrap { max-width:860px; margin:0 auto; padding:28px 20px 64px; }
+header { border-bottom:1px solid var(--border); padding-bottom:20px; margin-bottom:32px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+.brand { font-size:1.35rem; font-weight:800; color:var(--text); letter-spacing:-0.02em; }
+.brand span { color:var(--accent); }
+.nav a { margin-left:18px; font-size:0.95rem; color:var(--muted); }
+.nav a:hover { color:var(--accent); }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:22px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:16px; overflow:hidden; transition:transform .15s,border-color .15s; display:flex; flex-direction:column; }
+.card:hover { transform:translateY(-3px); border-color:var(--accent); }
+.card img { width:100%; height:190px; object-fit:cover; background:#050810; }
+.card-body { padding:18px 20px 22px; flex:1; display:flex; flex-direction:column; }
+.pill { display:inline-block; font-size:0.75rem; font-weight:700; text-transform:uppercase; padding:4px 10px; border-radius:99px; background:rgba(0,229,255,.12); color:var(--accent); margin-bottom:10px; width:fit-content; }
+.card h2 { margin:0 0 8px; font-size:1.18rem; line-height:1.35; }
+.meta { font-size:0.84rem; color:var(--muted); margin-top:auto; padding-top:12px; }
+article h1 { font-size:2.1rem; line-height:1.25; margin:8px 0 14px; }
+article h2 { font-size:1.38rem; margin:30px 0 12px; color:var(--accent); }
+article p { margin:0 0 16px; color:#dce6f7; }
+article ul, article ol { margin:0 0 18px; padding-left:24px; color:#dce6f7; }
+article li { margin-bottom:8px; }
+pre { background:#050810; border:1px solid var(--border); border-radius:12px; padding:16px 18px; overflow-x:auto; font-size:0.93rem; line-height:1.55; }
+code { font-family:'JetBrains Mono','Fira Code',ui-monospace,monospace; color:#7cffb2; }
+p code, li code { background:#152038; padding:2px 6px; border-radius:6px; font-size:0.9em; }
+.hero-img { width:100%; max-height:460px; object-fit:contain; border-radius:14px; border:1px solid var(--border); margin:16px 0 26px; background:#050810; }
+.cta-box { margin-top:36px; padding:22px 24px; background:linear-gradient(135deg,rgba(0,229,255,.10),rgba(168,85,247,.10)); border:1px solid var(--accent); border-radius:16px; }
+footer { margin-top:52px; padding-top:20px; border-top:1px solid var(--border); color:var(--muted); font-size:0.86rem; text-align:center; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="../index.html">INFOSEC97 <span>SECURITY</span></a>
+      <nav class="nav"><a href="../index.html">All Posts</a><a href="../feed.xml">RSS</a></nav>
+    </header>
+    <article>
+      <span class="pill">SECURITY • 2026-12-06</span>
+      <img class="hero-img" src="../assets/20261206_01_openssl_audit_tls_cert_expiration_instantl.png" alt="Audit TLS cert expiration instantly!">
+      <h1>Audit TLS Certificate Expiration Instantly From the Command Line</h1>
+<p><em>Tags: Cybersecurity, InfoSec, Kali Linux, Linux, Security</em></p>
+<h2>The Problem With GUI Checks</h2>
+<p>We’ve all been there. You get an automated alert that a service is throwing certificate errors, or worse, a user complains that a production site is suddenly untrusted. Normally, the knee-jerk reaction is to open a browser, click the tiny padlock icon in the URL bar, and dig through three layers of certificate details just to find out when the damn thing expires.</p>
+<p>If you manage dozens of internal endpoints, staging servers, and external APIs, doing this manually is a massive waste of time. Writing a Python script using heavy libraries just to check a validity date is overkill when you need an answer immediately during an incident response triage or a quick routine audit. You need a fast, native way to query the remote handshake and pull the exact dates straight from the terminal without leaving your shell.</p>
+<h2>The One-Liner</h2>
+<p>Here is the cleanest way to audit remote TLS certificate expiration using standard tools already available on your Linux machine:</p>
+<pre><code>openssl s_client -connect example.com:443 -servername example.com &lt; /dev/null 2&gt;/dev/null | openssl x509 -noout -dates</code></pre>
+<h2>What Each Flag Actually Does</h2>
+<p>This pipeline chains two <code>openssl</code> commands together, stripping away the noise to leave only what matters.</p>
+<ul>
+<li><strong><code>-connect</code></strong>: Tells <code>s_client</code> exactly which remote host and port to target for the initial TCP and TLS handshake.</li>
+<li><strong><code>-servername</code></strong>: Passes the Server Name Indication (SNI) extension. This is critical if the target IP hosts multiple virtual domains, ensuring you get the specific certificate assigned to that hostname rather than a default catch-all fallback.</li>
+<li><strong><code>-noout</code></strong>: Tells the second <code>openssl</code> utility to suppress the bulky PEM-encoded certificate text block so your terminal doesn&#x27;t get flooded.</li>
+<li><strong><code>-dates</code></strong>: Instructs the parser to extract and display only the certificate&#x27;s validity window (<code>notBefore</code> and <code>notAfter</code>).</li>
+</ul>
+<h2>Reading the Real Output</h2>
+<p>When you run the command against a valid endpoint, you get a clean, straightforward response:</p>
+<pre><code>notBefore=Jan 15 00:00:00 2024 GMT
+notAfter=Apr 15 23:59:59 2025 GMT</code></pre>
+<p>As a defender or system administrator, you aren&#x27;t just looking at whether the date is in the future. Check the <code>notBefore</code> field to spot newly issued certificates that might indicate unauthorized replacement or sudden key rotation. Look closely at the total lifespan between <code>notBefore</code> and <code>notAfter</code>—if you see a legacy 398-day or multi-year cert lingering around on modern internal infrastructure, it&#x27;s a sign that automated lifecycle management (like ACME/Let&#x27;s Encrypt) hasn&#x27;t been properly enforced there yet.</p>
+<h2>Common Mistakes &amp; Pro Tip</h2>
+<p>The most common mistake when running this command is forgetting the <code>&lt; /dev/null</code> input redirect. Without it, <code>openssl s_client</code> will hang waiting for interactive input from standard input, keeping your terminal locked up. Additionally, if you omit the <code>-servername</code> flag when querying a multi-tenant load balancer or CDN, you might accidentally audit the default fallback certificate and get a false sense of security about the specific domain you actually care about.</p>
+<p><strong>Pro Tip:</strong> Pipe the <code>notAfter</code> extraction logic into a date conversion script or monitoring cron job to trigger automated Slack or webhook alerts a week before expiration!</p>
+<p>Stay sharp, and catch you on the next one. — <code>@infosec97</code></p>
+      <div class="cta-box">
+        <strong>Enjoyed this breakdown?</strong> Follow <strong>@infosec97</strong> for daily Kali Linux one-liners, live CVE alerts, and cybersecurity playbooks.
+      </div>
+    </article>
+    <footer>Published automatically with GitHub Pages • @infosec97</footer>
+  </div>
+</body>
+</html>
