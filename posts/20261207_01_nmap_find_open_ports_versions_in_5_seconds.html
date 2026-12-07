@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Find Open Ports &amp; Versions in 5 Seconds | @infosec97</title>
+  <style>
+:root { --bg:#070b14; --card:#101829; --border:#243456; --text:#eef4ff; --muted:#97abc9; --accent:#00e5ff; --accent2:#ffcc00; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.72; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.wrap { max-width:860px; margin:0 auto; padding:28px 20px 64px; }
+header { border-bottom:1px solid var(--border); padding-bottom:20px; margin-bottom:32px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+.brand { font-size:1.35rem; font-weight:800; color:var(--text); letter-spacing:-0.02em; }
+.brand span { color:var(--accent); }
+.nav a { margin-left:18px; font-size:0.95rem; color:var(--muted); }
+.nav a:hover { color:var(--accent); }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:22px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:16px; overflow:hidden; transition:transform .15s,border-color .15s; display:flex; flex-direction:column; }
+.card:hover { transform:translateY(-3px); border-color:var(--accent); }
+.card img { width:100%; height:190px; object-fit:cover; background:#050810; }
+.card-body { padding:18px 20px 22px; flex:1; display:flex; flex-direction:column; }
+.pill { display:inline-block; font-size:0.75rem; font-weight:700; text-transform:uppercase; padding:4px 10px; border-radius:99px; background:rgba(0,229,255,.12); color:var(--accent); margin-bottom:10px; width:fit-content; }
+.card h2 { margin:0 0 8px; font-size:1.18rem; line-height:1.35; }
+.meta { font-size:0.84rem; color:var(--muted); margin-top:auto; padding-top:12px; }
+article h1 { font-size:2.1rem; line-height:1.25; margin:8px 0 14px; }
+article h2 { font-size:1.38rem; margin:30px 0 12px; color:var(--accent); }
+article p { margin:0 0 16px; color:#dce6f7; }
+article ul, article ol { margin:0 0 18px; padding-left:24px; color:#dce6f7; }
+article li { margin-bottom:8px; }
+pre { background:#050810; border:1px solid var(--border); border-radius:12px; padding:16px 18px; overflow-x:auto; font-size:0.93rem; line-height:1.55; }
+code { font-family:'JetBrains Mono','Fira Code',ui-monospace,monospace; color:#7cffb2; }
+p code, li code { background:#152038; padding:2px 6px; border-radius:6px; font-size:0.9em; }
+.hero-img { width:100%; max-height:460px; object-fit:contain; border-radius:14px; border:1px solid var(--border); margin:16px 0 26px; background:#050810; }
+.cta-box { margin-top:36px; padding:22px 24px; background:linear-gradient(135deg,rgba(0,229,255,.10),rgba(168,85,247,.10)); border:1px solid var(--accent); border-radius:16px; }
+footer { margin-top:52px; padding-top:20px; border-top:1px solid var(--border); color:var(--muted); font-size:0.86rem; text-align:center; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="../index.html">INFOSEC97 <span>SECURITY</span></a>
+      <nav class="nav"><a href="../index.html">All Posts</a><a href="../feed.xml">RSS</a></nav>
+    </header>
+    <article>
+      <span class="pill">SECURITY • 2026-12-07</span>
+      <img class="hero-img" src="../assets/20261207_01_nmap_find_open_ports_versions_in_5_seconds.png" alt="Find Open Ports &amp; Versions in 5 Seconds">
+      <h1>Find Open Ports &amp; Versions in 5 Seconds</h1>
+<p><em>Tags: Cybersecurity, InfoSec, Kali Linux, Linux, Security</em></p>
+<p>If you spend any serious time managing Linux servers or doing security audits, you know how quickly small habits compound. Most people reach for bloated GUIs or slow default commands when a single, well-tuned <code>nmap</code> one-liner gives you the exact answer in seconds.</p>
+<p>Today, let&#x27;s break down one of the most reliable <code>nmap</code> patterns for security work—what it does, why each flag matters, and what to look for in the output.</p>
+<h2>The Command</h2>
+<pre><code>nmap -sV -T4 --top-ports 100 --open 10.0.0.15</code></pre>
+<h2>Breaking Down Each Flag</h2>
+<p>Instead of memorizing flags blindly, here is what each piece actually tells <code>nmap</code> to do:</p>
+<ul>
+<li><strong><code>-sV</code></strong>: Detects exact service and version banners on open ports</li>
+<li><strong><code>-T4</code></strong>: Aggressive timing template for faster LAN/lab scans</li>
+<li><strong><code>--top-ports 100</code></strong>: Scans top 100 ports instead of waiting on all 65,535</li>
+<li><strong><code>--open</code></strong>: Hides closed/filtered noise so only live ports appear</li>
+</ul>
+<h2>Reading the Output</h2>
+<p>When you run this on a live machine or lab box, you should see output structured like this:</p>
+<pre><code>Starting Nmap 7.95 ( https://nmap.org )
+Nmap scan report for 10.0.0.15 (Host is up)
+PORT     STATE SERVICE VERSION
+22/tcp   open  ssh     OpenSSH 9.6p1 Debian
+80/tcp   open  http    nginx 1.24.0
+443/tcp  open  ssl/http nginx 1.24.0
+8080/tcp open  http-proxy Squid 6.6
+Nmap done: 1 IP scanned in 4.12s</code></pre>
+<p>Scan the output for anything that doesn&#x27;t belong—unexpected ports, unfamiliar processes, or exposed services bound to <code>0.0.0.0</code>. Those anomalies are usually where real incidents start.</p>
+<h2>A Practical Tip From the Field</h2>
+<p>Save clean reports in all formats by appending -oA scan_target.</p>
+<p>Keep this snippet in your personal runbook or shell aliases so you don&#x27;t have to look it up during an incident.</p>
+<p><em>Want more quick, practical Linux &amp; cybersecurity breakdowns? Follow <strong>@infosec97</strong> for daily terminal tips and security alerts.</em></p>
+      <div class="cta-box">
+        <strong>Enjoyed this breakdown?</strong> Follow <strong>@infosec97</strong> for daily Kali Linux one-liners, live CVE alerts, and cybersecurity playbooks.
+      </div>
+    </article>
+    <footer>Published automatically with GitHub Pages • @infosec97</footer>
+  </div>
+</body>
+</html>
