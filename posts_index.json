@@ -1,5 +1,13 @@
 [
   {
+    "slug": "20261207_01_ssh_instant_secure_remote_port_forwarding",
+    "title": "Instant Secure Remote Port Forwarding",
+    "category": "NETWORKING",
+    "date": "2026-12-07",
+    "image": "assets/20261207_01_ssh_instant_secure_remote_port_forwarding.png",
+    "handle": "@infosec97"
+  },
+  {
     "slug": "20261206_01_docker_audit_running_containers_for_root_u",
     "title": "Audit running containers for root users!",
     "category": "DEVOPS",
