@@ -1,5 +1,13 @@
 [
   {
+    "slug": "20261208_01_ss_ditch_netstat_see_every_listening_port_",
+    "title": "Ditch netstat: See Every Listening Port Fast",
+    "category": "NETWORKING",
+    "date": "2026-12-08",
+    "image": "assets/20261208_01_ss_ditch_netstat_see_every_listening_port_.png",
+    "handle": "@infosec97"
+  },
+  {
     "slug": "20261207_01_nmap_find_open_ports_versions_in_5_seconds",
     "title": "Find Open Ports & Versions in 5 Seconds",
     "category": "SECURITY",
