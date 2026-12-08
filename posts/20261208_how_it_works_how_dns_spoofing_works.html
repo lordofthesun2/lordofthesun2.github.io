@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>How DNS Spoofing Works | @infosec97</title>
+  <style>
+:root { --bg:#070b14; --card:#101829; --border:#243456; --text:#eef4ff; --muted:#97abc9; --accent:#00e5ff; --accent2:#ffcc00; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.72; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.wrap { max-width:860px; margin:0 auto; padding:28px 20px 64px; }
+header { border-bottom:1px solid var(--border); padding-bottom:20px; margin-bottom:32px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+.brand { font-size:1.35rem; font-weight:800; color:var(--text); letter-spacing:-0.02em; }
+.brand span { color:var(--accent); }
+.nav a { margin-left:18px; font-size:0.95rem; color:var(--muted); }
+.nav a:hover { color:var(--accent); }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:22px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:16px; overflow:hidden; transition:transform .15s,border-color .15s; display:flex; flex-direction:column; }
+.card:hover { transform:translateY(-3px); border-color:var(--accent); }
+.card img { width:100%; height:190px; object-fit:cover; background:#050810; }
+.card-body { padding:18px 20px 22px; flex:1; display:flex; flex-direction:column; }
+.pill { display:inline-block; font-size:0.75rem; font-weight:700; text-transform:uppercase; padding:4px 10px; border-radius:99px; background:rgba(0,229,255,.12); color:var(--accent); margin-bottom:10px; width:fit-content; }
+.card h2 { margin:0 0 8px; font-size:1.18rem; line-height:1.35; }
+.meta { font-size:0.84rem; color:var(--muted); margin-top:auto; padding-top:12px; }
+article h1 { font-size:2.1rem; line-height:1.25; margin:8px 0 14px; }
+article h2 { font-size:1.38rem; margin:30px 0 12px; color:var(--accent); }
+article p { margin:0 0 16px; color:#dce6f7; }
+article ul, article ol { margin:0 0 18px; padding-left:24px; color:#dce6f7; }
+article li { margin-bottom:8px; }
+pre { background:#050810; border:1px solid var(--border); border-radius:12px; padding:16px 18px; overflow-x:auto; font-size:0.93rem; line-height:1.55; }
+code { font-family:'JetBrains Mono','Fira Code',ui-monospace,monospace; color:#7cffb2; }
+p code, li code { background:#152038; padding:2px 6px; border-radius:6px; font-size:0.9em; }
+.hero-img { width:100%; max-height:460px; object-fit:contain; border-radius:14px; border:1px solid var(--border); margin:16px 0 26px; background:#050810; }
+.cta-box { margin-top:36px; padding:22px 24px; background:linear-gradient(135deg,rgba(0,229,255,.10),rgba(168,85,247,.10)); border:1px solid var(--accent); border-radius:16px; }
+footer { margin-top:52px; padding-top:20px; border-top:1px solid var(--border); color:var(--muted); font-size:0.86rem; text-align:center; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="../index.html">INFOSEC97 <span>SECURITY</span></a>
+      <nav class="nav"><a href="../index.html">All Posts</a><a href="../feed.xml">RSS</a></nav>
+    </header>
+    <article>
+      <span class="pill">HOW IT WORKS • 2026-12-08</span>
+      <img class="hero-img" src="../assets/20261208_how_it_works_how_dns_spoofing_works.png" alt="How DNS Spoofing Works">
+      <h1>How DNS Spoofing Works: Hijacking the Phonebook of the Internet</h1>
+<p>Grab your coffee and pull up a chair. When you&#x27;re starting out in tech, network traffic can feel a bit like magic—you type a friendly name into your browser, and a website magically appears.</p>
+<p>People often get confused about how an attacker can quietly redirect that traffic without breaking a sweat. It all comes down to a fundamental quirk in how computers find each other. Let&#x27;s break down how DNS spoofing works and how you can spot it.</p>
+<h3>01. The Phonebook</h3>
+<p>Think of the Domain Name System, or DNS, as the internet&#x27;s phonebook. Humans are great at remembering names like <code>bank.com</code>, but computers only care about numbers.</p>
+<p>When you type a URL into your browser, your computer doesn&#x27;t actually know where to go yet. It sends a request to a DNS server asking a simple question: <em>&quot;Hey, what is the numerical IP address for this website?&quot;</em> Once the server hands back the numbers, your browser connects to the right server and loads the page. It&#x27;s fast, quiet, and happens millions of times a second.</p>
+<h3>02. The Intercept</h3>
+<p>Here&#x27;s where things get messy. DNS was built decades ago when the internet was a smaller, much more trusting place. Because of that, it doesn&#x27;t always double-check who&#x27;s talking to it.</p>
+<p>In a DNS spoofing attack—sometimes called DNS cache poisoning—an attacker floods your local DNS resolver or router with forged response packets. They race your legitimate DNS server to answer your browser&#x27;s question. If the attacker&#x27;s fake response arrives first, the resolver happily accepts it and saves that fake IP address in its temporary memory cache.</p>
+<h3>03. The Redirect</h3>
+<p>Once that fake address is cached, the damage is done. You type in your real bank&#x27;s web address, but your browser is fed a fraudulent IP address controlled by the attacker.</p>
+<p>You think you&#x27;re visiting your real bank, but you land on a pixel-perfect clone designed to steal your credentials. Because the URL in your browser might even look right for a split second, you won&#x27;t notice anything is wrong until it&#x27;s too late. The attacker sits quietly in the middle, forwarding your real traffic or harvesting your passwords.</p>
+<h3>04. The Defense</h3>
+<p>Thankfully, we aren&#x27;t completely defenseless against this kind of trickery. Modern security protocols give us solid ways to fight back.</p>
+<p>First, we use encrypted DNS standards like DNS over HTTPS (DoH) or DNS over TLS (DoT) so attackers can&#x27;t easily read or tamper with your lookups. Second, using a trusted VPN encrypts your traffic before it ever hits a compromised local network. Finally, secure HTTPS certificates act as a final bouncer—if an attacker tries to redirect you to a fake server without the correct cryptographic certificate, your browser will scream a massive warning at you.</p>
+<h3>Common Mistake to Watch Out For</h3>
+<p>A lot of beginners assume that if your antivirus scan comes back clean, your local network is totally safe from DNS tampering. That&#x27;s a trap. Attackers often compromise home routers with weak default passwords or poison public Wi-Fi networks at coffee shops, meaning your computer&#x27;s local malware scan won&#x27;t catch a thing because the bad data is coming from the network itself.</p>
+<h3>Takeaway</h3>
+<p>Always verify HTTPS certificates to ensure you are on the authentic website.</p>
+<p>Stay sharp out there, and keep following @infosec97 for more practical security breakdowns.</p>
+      <div class="cta-box">
+        <strong>Enjoyed this breakdown?</strong> Follow <strong>@infosec97</strong> for daily Kali Linux one-liners, live CVE alerts, and cybersecurity playbooks.
+      </div>
+    </article>
+    <footer>Published automatically with GitHub Pages • @infosec97</footer>
+  </div>
+</body>
+</html>
