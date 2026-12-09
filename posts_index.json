@@ -1,5 +1,15 @@
 [
   {
+    "slug": "20261209_how_it_works_how_https_protects_your_pas",
+    "title": "How HTTPS Protects Your Password in 4 Steps",
+    "category": "HOW IT WORKS",
+    "date": "2026-12-09",
+    "pub_rfc": "Wed, 09 Dec 2026 15:02:05 +0000",
+    "image": "assets/20261209_how_it_works_how_https_protects_your_pas.png",
+    "handle": "@infosec97",
+    "body_html": "<h1>How HTTPS Protects Your Password in 4 Steps</h1>\n<p><em>TLS 1.3 handshake explained in plain English</em></p>\n<p>If you&#x27;ve ever tried learning this topic from a 40-page textbook, it&#x27;s easy to get lost in jargon. Here is the straightforward, practical breakdown you can actually remember and use on the job.</p>\n<h3>01 \u2014 Client Hello</h3>\n<p>Your browser sends a random number and the encryption ciphers it supports.</p>\n<h3>02 \u2014 Server Certificate</h3>\n<p>The website replies with its SSL certificate signed by a trusted authority.</p>\n<h3>03 \u2014 Key Exchange</h3>\n<p>Both sides derive a shared secret session key without ever sending it in plain text.</p>\n<h3>04 \u2014 Encrypted Tunnel</h3>\n<p>All logins, cookies, and data now travel encrypted end-to-end.</p>\n<h2>The Bottom Line</h2>\n<p>No padlock or certificate mismatch warning? Never type your password.</p>\n<p><em>Follow <strong>@infosec97</strong> for daily hands-on Linux tips, live CVE alerts, and plain-English cybersecurity guides.</em></p>"
+  },
+  {
     "slug": "20261209_01_cve_2026_142748_microsoft_patches_critic",
     "title": "CVE-2026-142748: Critical ASP.NET RCE Flaw Dropped",
     "category": "CRITICAL CVE",
