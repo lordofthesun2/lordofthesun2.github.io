@@ -1,5 +1,15 @@
 [
   {
+    "slug": "20261209_01_cve_2026_142748_microsoft_patches_critic",
+    "title": "CVE-2026-142748: Critical ASP.NET RCE Flaw Dropped",
+    "category": "CRITICAL CVE",
+    "date": "2026-12-09",
+    "pub_rfc": "Wed, 09 Dec 2026 10:15:39 +0000",
+    "image": "assets/20261209_01_cve_2026_142748_microsoft_patches_critic.png",
+    "handle": "@infosec97",
+    "body_html": "<h1>Critical ASP.NET RCE Flaw Dropped: What You Need to Know About CVE-2026-142748</h1>\n<p><em>Tags: Cybersecurity, InfoSec, Vulnerability, Security News, DevSecOps</em></p>\n<p>When a <strong>CRITICAL</strong> advisory drops with a CVSS score of <strong>9.3/10</strong>, the gap between public disclosure and automated internet-wide scanning is usually measured in hours, not weeks. Here is the plain-English breakdown of <strong>CVE-2026-142748</strong> affecting <strong>The Hacker News (CVE-2026-142748)</strong> and what your team should do right now.</p>\n<h2>What Actually Happened</h2>\n<p>A critical vulnerability in classic ASP.NET, the web framework that runs on the .NET Framework, allows attackers to run code without logging in on unpatched Internet Information Services (IIS) servers that have ASP.NET enabled. Microsoft fixed the flaw, tracked as CVE-2026-142748 and called NemesIIS, in yesterday&#x27;s monthly security updates. The researchers have since published full technical details.</p>\n<h2>Quick Risk Snapshot</h2>\n<ul>\n<li><strong>Identifier:</strong> <code>CVE-2026-142748</code></li>\n<li><strong>Severity:</strong> <code>CRITICAL</code> (<code>9.3 / 10.0</code>)</li>\n<li><strong>Affected Target:</strong> The Hacker News \u2014 CVE-2026-142748</li>\n<li><strong>Official Source:</strong> <a href=\"https://thehackernews.com/2026/12/critical-microsoft-aspnet-flaw-enables.html\" target=\"_blank\" rel=\"noopener\">https://thehackernews.com/2026/12/critical-microsoft-aspnet-flaw-enables.html</a></li>\n</ul>\n<h2>Immediate Patch &amp; Hardening Checklist</h2>\n<ol>\n<li><strong>Patch first:</strong> Check vendor advisories, patch affected systems, and review detection logs.</li>\n<li><strong>Shrink exposure:</strong> Keep management panels and admin ports behind a VPN or strict IP allowlist.</li>\n<li><strong>Check your logs:</strong> Look for unexpected outbound connections, newly created accounts, or abnormal authentication spikes on affected hosts.</li>\n</ol>\n<p><em>Stay patched and follow <strong>@infosec97</strong> for daily cybersecurity briefs and practical Linux defense tips.</em></p>"
+  },
+  {
     "slug": "20261209_01_cyber_news_iis2bleed_researchers_turn_7_",
     "title": "CYBER NEWS: IIS2Bleed Turns HTTP.sys Flaw Into RCE",
     "category": "CRITICAL CVE",

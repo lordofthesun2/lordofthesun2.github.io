@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CVE-2026-142748: Critical ASP.NET RCE Flaw Dropped | @infosec97</title>
+  <style>
+:root { --bg:#070b14; --card:#101829; --border:#243456; --text:#eef4ff; --muted:#97abc9; --accent:#00e5ff; --accent2:#ffcc00; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.72; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.wrap { max-width:860px; margin:0 auto; padding:28px 20px 64px; }
+header { border-bottom:1px solid var(--border); padding-bottom:20px; margin-bottom:32px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+.brand { font-size:1.35rem; font-weight:800; color:var(--text); letter-spacing:-0.02em; }
+.brand span { color:var(--accent); }
+.nav a { margin-left:18px; font-size:0.95rem; color:var(--muted); }
+.nav a:hover { color:var(--accent); }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:22px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:16px; overflow:hidden; transition:transform .15s,border-color .15s; display:flex; flex-direction:column; }
+.card:hover { transform:translateY(-3px); border-color:var(--accent); }
+.card img { width:100%; height:190px; object-fit:cover; background:#050810; }
+.card-body { padding:18px 20px 22px; flex:1; display:flex; flex-direction:column; }
+.pill { display:inline-block; font-size:0.75rem; font-weight:700; text-transform:uppercase; padding:4px 10px; border-radius:99px; background:rgba(0,229,255,.12); color:var(--accent); margin-bottom:10px; width:fit-content; }
+.card h2 { margin:0 0 8px; font-size:1.18rem; line-height:1.35; }
+.meta { font-size:0.84rem; color:var(--muted); margin-top:auto; padding-top:12px; }
+article h1 { font-size:2.1rem; line-height:1.25; margin:8px 0 14px; }
+article h2 { font-size:1.38rem; margin:30px 0 12px; color:var(--accent); }
+article p { margin:0 0 16px; color:#dce6f7; }
+article ul, article ol { margin:0 0 18px; padding-left:24px; color:#dce6f7; }
+article li { margin-bottom:8px; }
+pre { background:#050810; border:1px solid var(--border); border-radius:12px; padding:16px 18px; overflow-x:auto; font-size:0.93rem; line-height:1.55; }
+code { font-family:'JetBrains Mono','Fira Code',ui-monospace,monospace; color:#7cffb2; }
+p code, li code { background:#152038; padding:2px 6px; border-radius:6px; font-size:0.9em; }
+.hero-img { width:100%; max-height:460px; object-fit:contain; border-radius:14px; border:1px solid var(--border); margin:16px 0 26px; background:#050810; }
+.cta-box { margin-top:36px; padding:22px 24px; background:linear-gradient(135deg,rgba(0,229,255,.10),rgba(168,85,247,.10)); border:1px solid var(--accent); border-radius:16px; }
+footer { margin-top:52px; padding-top:20px; border-top:1px solid var(--border); color:var(--muted); font-size:0.86rem; text-align:center; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="../index.html">INFOSEC97 <span>SECURITY</span></a>
+      <nav class="nav"><a href="../index.html">All Posts</a><a href="../feed.xml">RSS</a></nav>
+    </header>
+    <article>
+      <span class="pill">CRITICAL CVE • 2026-12-09</span>
+      <img class="hero-img" src="../assets/20261209_01_cve_2026_142748_microsoft_patches_critic.png" alt="CVE-2026-142748: Critical ASP.NET RCE Flaw Dropped">
+      <h1>Critical ASP.NET RCE Flaw Dropped: What You Need to Know About CVE-2026-142748</h1>
+<p><em>Tags: Cybersecurity, InfoSec, Vulnerability, Security News, DevSecOps</em></p>
+<p>When a <strong>CRITICAL</strong> advisory drops with a CVSS score of <strong>9.3/10</strong>, the gap between public disclosure and automated internet-wide scanning is usually measured in hours, not weeks. Here is the plain-English breakdown of <strong>CVE-2026-142748</strong> affecting <strong>The Hacker News (CVE-2026-142748)</strong> and what your team should do right now.</p>
+<h2>What Actually Happened</h2>
+<p>A critical vulnerability in classic ASP.NET, the web framework that runs on the .NET Framework, allows attackers to run code without logging in on unpatched Internet Information Services (IIS) servers that have ASP.NET enabled. Microsoft fixed the flaw, tracked as CVE-2026-142748 and called NemesIIS, in yesterday&#x27;s monthly security updates. The researchers have since published full technical details.</p>
+<h2>Quick Risk Snapshot</h2>
+<ul>
+<li><strong>Identifier:</strong> <code>CVE-2026-142748</code></li>
+<li><strong>Severity:</strong> <code>CRITICAL</code> (<code>9.3 / 10.0</code>)</li>
+<li><strong>Affected Target:</strong> The Hacker News — CVE-2026-142748</li>
+<li><strong>Official Source:</strong> <a href="https://thehackernews.com/2026/12/critical-microsoft-aspnet-flaw-enables.html" target="_blank" rel="noopener">https://thehackernews.com/2026/12/critical-microsoft-aspnet-flaw-enables.html</a></li>
+</ul>
+<h2>Immediate Patch &amp; Hardening Checklist</h2>
+<ol>
+<li><strong>Patch first:</strong> Check vendor advisories, patch affected systems, and review detection logs.</li>
+<li><strong>Shrink exposure:</strong> Keep management panels and admin ports behind a VPN or strict IP allowlist.</li>
+<li><strong>Check your logs:</strong> Look for unexpected outbound connections, newly created accounts, or abnormal authentication spikes on affected hosts.</li>
+</ol>
+<p><em>Stay patched and follow <strong>@infosec97</strong> for daily cybersecurity briefs and practical Linux defense tips.</em></p>
+      <div class="cta-box">
+        <strong>Enjoyed this breakdown?</strong> Follow <strong>@infosec97</strong> for daily Kali Linux one-liners, live CVE alerts, and cybersecurity playbooks.
+      </div>
+    </article>
+    <footer>Published automatically with GitHub Pages • @infosec97</footer>
+  </div>
+</body>
+</html>
