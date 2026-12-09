@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CYBER NEWS: IIS2Bleed Turns HTTP.sys Flaw Into RCE | @infosec97</title>
+  <style>
+:root { --bg:#070b14; --card:#101829; --border:#243456; --text:#eef4ff; --muted:#97abc9; --accent:#00e5ff; --accent2:#ffcc00; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.72; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.wrap { max-width:860px; margin:0 auto; padding:28px 20px 64px; }
+header { border-bottom:1px solid var(--border); padding-bottom:20px; margin-bottom:32px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+.brand { font-size:1.35rem; font-weight:800; color:var(--text); letter-spacing:-0.02em; }
+.brand span { color:var(--accent); }
+.nav a { margin-left:18px; font-size:0.95rem; color:var(--muted); }
+.nav a:hover { color:var(--accent); }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:22px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:16px; overflow:hidden; transition:transform .15s,border-color .15s; display:flex; flex-direction:column; }
+.card:hover { transform:translateY(-3px); border-color:var(--accent); }
+.card img { width:100%; height:190px; object-fit:cover; background:#050810; }
+.card-body { padding:18px 20px 22px; flex:1; display:flex; flex-direction:column; }
+.pill { display:inline-block; font-size:0.75rem; font-weight:700; text-transform:uppercase; padding:4px 10px; border-radius:99px; background:rgba(0,229,255,.12); color:var(--accent); margin-bottom:10px; width:fit-content; }
+.card h2 { margin:0 0 8px; font-size:1.18rem; line-height:1.35; }
+.meta { font-size:0.84rem; color:var(--muted); margin-top:auto; padding-top:12px; }
+article h1 { font-size:2.1rem; line-height:1.25; margin:8px 0 14px; }
+article h2 { font-size:1.38rem; margin:30px 0 12px; color:var(--accent); }
+article p { margin:0 0 16px; color:#dce6f7; }
+article ul, article ol { margin:0 0 18px; padding-left:24px; color:#dce6f7; }
+article li { margin-bottom:8px; }
+pre { background:#050810; border:1px solid var(--border); border-radius:12px; padding:16px 18px; overflow-x:auto; font-size:0.93rem; line-height:1.55; }
+code { font-family:'JetBrains Mono','Fira Code',ui-monospace,monospace; color:#7cffb2; }
+p code, li code { background:#152038; padding:2px 6px; border-radius:6px; font-size:0.9em; }
+.hero-img { width:100%; max-height:460px; object-fit:contain; border-radius:14px; border:1px solid var(--border); margin:16px 0 26px; background:#050810; }
+.cta-box { margin-top:36px; padding:22px 24px; background:linear-gradient(135deg,rgba(0,229,255,.10),rgba(168,85,247,.10)); border:1px solid var(--accent); border-radius:16px; }
+footer { margin-top:52px; padding-top:20px; border-top:1px solid var(--border); color:var(--muted); font-size:0.86rem; text-align:center; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="../index.html">INFOSEC97 <span>SECURITY</span></a>
+      <nav class="nav"><a href="../index.html">All Posts</a><a href="../feed.xml">RSS</a></nav>
+    </header>
+    <article>
+      <span class="pill">CRITICAL CVE • 2026-12-09</span>
+      <img class="hero-img" src="../assets/20261209_01_cyber_news_iis2bleed_researchers_turn_7_.png" alt="CYBER NEWS: IIS2Bleed Turns HTTP.sys Flaw Into RCE">
+      <h1>IIS2Bleed Turns HTTP.sys Flaw Into RCE</h1>
+<p><em>Tags: Cybersecurity, InfoSec, Vulnerability, Security News, DevSecOps</em></p>
+<p>Web infrastructure relies heavily on underlying operating system components to process incoming traffic safely. When those foundational drivers fail, the impact extends straight through to application-layer security, creating severe exposures for enterprise environments. Security researchers have recently demonstrated just how dangerous these component-level weaknesses can become when chained together in a lab environment.</p>
+<p>The newly detailed research highlights a severe risk vector targeting Windows web infrastructure. By converting an information disclosure bug into full remote code execution, this discovery changes the calculation for organizations running internet-facing web services. SecOps teams must review their exposure immediately to prevent potential exploitation of affected systems.</p>
+<h2>At a Glance</h2>
+<ul>
+<li><strong>CVE/Ref:</strong> CYBER NEWS</li>
+<li><strong>Severity &amp; CVSS:</strong> Critical (CVSS 9.3)</li>
+<li><strong>Affected Vendor/Product:</strong> Microsoft / HTTP.sys and IIS</li>
+<li><strong>Official Source URL:</strong> [The Hacker News](<a href="https://thehackernews.com/2026/12/iis2bleed-researchers-turn-75-rated.html)" target="_blank" rel="noopener">https://thehackernews.com/2026/12/iis2bleed-researchers-turn-75-rated.html)</a></li>
+</ul>
+<h2>What Happened</h2>
+<p>Researchers at security companies HWG Sababa and Equixly have demonstrated a technique dubbed &quot;IIS2Bleed.&quot; The attack targets a flaw in HTTP.sys, the fundamental Windows driver responsible for handling and answering web requests for Internet Information Services (IIS).</p>
+<p>Under normal operations, HTTP.sys manages kernel-mode HTTP requests efficiently. However, the identified vulnerability allows unauthenticated network actors to trigger a memory leak on vulnerable servers. This leak exposes sensitive server memory directly to anyone able to reach the endpoint over the network.</p>
+<p>While a memory disclosure vulnerability is already a significant concern, the researchers proved that the risk goes much further in practice. In their lab demonstrations, the leaked data exposed critical cryptographic keys belonging to hosted ASP.NET applications. Armed with these stolen cryptographic keys, an attacker can bypass authentication entirely and successfully run arbitrary commands on the target machine without logging in. Microsoft has since issued a fix for the underlying vulnerability.</p>
+<h2>What IT &amp; Security Teams Should Do Today</h2>
+<p>Organizations running affected Microsoft IIS environments must act quickly to verify their patch status and harden their infrastructure against potential exploitation.</p>
+<ol>
+<li><strong>Check Vendor Advisories:</strong> Review official Microsoft security advisories corresponding to the fix for this HTTP.sys vulnerability to understand exact build and update requirements.</li>
+<li><strong>Patch Affected Systems:</strong> Apply the necessary updates immediately to all production and staging servers running vulnerable versions of HTTP.sys and IIS.</li>
+<li><strong>Review Detection Logs:</strong> Analyze historical and real-time logs for anomalous network traffic patterns, unusual memory access behaviors, or suspicious process execution originating from web worker processes.</li>
+<li><strong>Audit Cryptographic Assets:</strong> Ensure that ASP.NET application configuration files and machine keys are rotated if there is any suspicion that pre-patch memory exposure occurred.</li>
+</ol>
+<p>Stay vigilant and keep your systems hardened. Brought to you by @infosec97.</p>
+      <div class="cta-box">
+        <strong>Enjoyed this breakdown?</strong> Follow <strong>@infosec97</strong> for daily Kali Linux one-liners, live CVE alerts, and cybersecurity playbooks.
+      </div>
+    </article>
+    <footer>Published automatically with GitHub Pages • @infosec97</footer>
+  </div>
+</body>
+</html>
