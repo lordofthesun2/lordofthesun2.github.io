@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Scan git repos for leaked API keys instantly! | @infosec97</title>
+  <style>
+:root { --bg:#070b14; --card:#101829; --border:#243456; --text:#eef4ff; --muted:#97abc9; --accent:#00e5ff; --accent2:#ffcc00; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.72; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.wrap { max-width:860px; margin:0 auto; padding:28px 20px 64px; }
+header { border-bottom:1px solid var(--border); padding-bottom:20px; margin-bottom:32px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+.brand { font-size:1.35rem; font-weight:800; color:var(--text); letter-spacing:-0.02em; }
+.brand span { color:var(--accent); }
+.nav a { margin-left:18px; font-size:0.95rem; color:var(--muted); }
+.nav a:hover { color:var(--accent); }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:22px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:16px; overflow:hidden; transition:transform .15s,border-color .15s; display:flex; flex-direction:column; }
+.card:hover { transform:translateY(-3px); border-color:var(--accent); }
+.card img { width:100%; height:190px; object-fit:cover; background:#050810; }
+.card-body { padding:18px 20px 22px; flex:1; display:flex; flex-direction:column; }
+.pill { display:inline-block; font-size:0.75rem; font-weight:700; text-transform:uppercase; padding:4px 10px; border-radius:99px; background:rgba(0,229,255,.12); color:var(--accent); margin-bottom:10px; width:fit-content; }
+.card h2 { margin:0 0 8px; font-size:1.18rem; line-height:1.35; }
+.meta { font-size:0.84rem; color:var(--muted); margin-top:auto; padding-top:12px; }
+article h1 { font-size:2.1rem; line-height:1.25; margin:8px 0 14px; }
+article h2 { font-size:1.38rem; margin:30px 0 12px; color:var(--accent); }
+article p { margin:0 0 16px; color:#dce6f7; }
+article ul, article ol { margin:0 0 18px; padding-left:24px; color:#dce6f7; }
+article li { margin-bottom:8px; }
+pre { background:#050810; border:1px solid var(--border); border-radius:12px; padding:16px 18px; overflow-x:auto; font-size:0.93rem; line-height:1.55; }
+code { font-family:'JetBrains Mono','Fira Code',ui-monospace,monospace; color:#7cffb2; }
+p code, li code { background:#152038; padding:2px 6px; border-radius:6px; font-size:0.9em; }
+.hero-img { width:100%; max-height:460px; object-fit:contain; border-radius:14px; border:1px solid var(--border); margin:16px 0 26px; background:#050810; }
+.cta-box { margin-top:36px; padding:22px 24px; background:linear-gradient(135deg,rgba(0,229,255,.10),rgba(168,85,247,.10)); border:1px solid var(--accent); border-radius:16px; }
+footer { margin-top:52px; padding-top:20px; border-top:1px solid var(--border); color:var(--muted); font-size:0.86rem; text-align:center; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="../index.html">INFOSEC97 <span>SECURITY</span></a>
+      <nav class="nav"><a href="../index.html">All Posts</a><a href="../feed.xml">RSS</a></nav>
+    </header>
+    <article>
+      <span class="pill">DEVOPS • 2026-12-09</span>
+      <img class="hero-img" src="../assets/20261209_01_gitleaks_scan_git_repos_for_leaked_api_key.png" alt="Scan git repos for leaked API keys instantly!">
+      <h1>Stop Leaking API Keys: Scan Directories Instantly with Gitleaks</h1>
+<p><em>Tags: DevOps, DevSecOps, Linux, Cloud Security, Software Engineering</em></p>
+<p>We have all been there. You are cloning down a fresh configuration repository or rushing to push a deployment fix, and a stray <code>.env</code> file or hardcoded API key slips past your manual review. Searching through nested project directories with a basic <code>grep</code> string match is tedious, slow, and far too easy to bypass when you miss a weirdly named configuration file or encoded secret format.</p>
+<p>Relying on manual code reviews to catch exposed credentials is a recipe for a bad day. If you are dealing with a local directory dump, an unpacked archive, or a codebase that lacks a clean git history, standard repository scanning tools often fall flat. You need a fast, deterministic way to sweep local files for high-risk tokens before they ever touch a remote origin.</p>
+<h2>The One-Liner</h2>
+<p>Run this command from your target directory to scan your local filesystem instantly without relying on git metadata:</p>
+<pre><code>gitleaks detect --source=. --no-git -v</code></pre>
+<h2>What Each Flag Actually Does</h2>
+<ul>
+<li><code>--source=.</code>: Tells Gitleaks where to look. In this case, the dot points it to scan the current working directory recursively.</li>
+<li><code>--no-git</code>: Bypasses the git log and commit history, forcing the scanner to evaluate the raw filesystem directly. This is essential when checking unpacked tarballs, unversioned directories, or legacy file trees.</li>
+<li><code>-v</code>: Enables verbose mode, printing detailed match findings straight to your terminal so you can immediately see what triggered the rule.</li>
+</ul>
+<h2>Reading the Real Output</h2>
+<p>When Gitleaks spots a hardcoded secret in your code, the verbose output immediately flags the risk profile, file path, and exact line number:</p>
+<pre><code>INF 3:00PM 1 infraction detected in repository
+Finding: AWS Access Key
+Secret: AKIAIOSFODNN7EXAMPLE
+File: config/deploy.yml
+Line: 14
+Result: Leak Prevented</code></pre>
+<p>As a defender, you should immediately zero in on the finding classification (<code>AWS Access Key</code>) and the target file (<code>config/deploy.yml</code>). Seeing a static 20-character <code>AKIA</code> string sitting in plain text on line 14 means someone dropped a production credential straight into a deployment template instead of utilizing an environment variable or a secure secret manager.</p>
+<h2>Common Mistakes &amp; Pro Tip</h2>
+<p>A common mistake when using filesystem scans is forgetting to check ignored paths, leading to false positives on local build artifacts or heavy <code>node_modules</code> directories. Make sure you point your source flag precisely at the application code or configuration path you actually care about safeguarding. Another trap is running scans reactively after a push rather than baking checks into your routine workflow.</p>
+<p><strong>Pro Tip:</strong> Add Gitleaks to your CI/CD pipeline and local pre-commit hooks to block hardcoded credentials forever.</p>
+<p>Stay secure out there,</p>
+<p>— <code>@infosec97</code></p>
+      <div class="cta-box">
+        <strong>Enjoyed this breakdown?</strong> Follow <strong>@infosec97</strong> for daily Kali Linux one-liners, live CVE alerts, and cybersecurity playbooks.
+      </div>
+    </article>
+    <footer>Published automatically with GitHub Pages • @infosec97</footer>
+  </div>
+</body>
+</html>
