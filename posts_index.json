@@ -1,5 +1,15 @@
 [
   {
+    "slug": "20261211_shortcuts_tricks_5_linux_terminal_shortc",
+    "title": "5 Linux Terminal Shortcuts You Should Use Daily",
+    "category": "SHORTCUTS & TRICKS",
+    "date": "2026-12-11",
+    "pub_rfc": "Fri, 11 Dec 2026 14:55:01 +0000",
+    "image": "assets/20261211_shortcuts_tricks_5_linux_terminal_shortc.png",
+    "handle": "@infosec97",
+    "body_html": "<h1>5 Linux Terminal Shortcuts You Should Use Daily</h1>\n<p><em>Stop holding Backspace and arrow keys forever</em></p>\n<p>If you&#x27;ve ever tried learning this topic from a 40-page textbook, it&#x27;s easy to get lost in jargon. Here is the straightforward, practical breakdown you can actually remember and use on the job.</p>\n<h3>Ctrl+R \u2014 Reverse History Search</h3>\n<p>Type any fragment of a past command to pull it back instantly.</p>\n<h3>Ctrl+A / E \u2014 Jump Start / End</h3>\n<p>Snap your cursor straight to the beginning or end of the line.</p>\n<h3>Ctrl+U \u2014 Clear Before Cursor</h3>\n<p>Wipe a mistyped command in one keystroke instead of holding Backspace.</p>\n<h3>!! \u2014 Repeat Last Command</h3>\n<p>Forgot sudo? Just type &#x27;sudo !!&#x27; to re-run the last command as root.</p>\n<h2>The Bottom Line</h2>\n<p>Mastering Ctrl+R and &#x27;sudo !!&#x27; alone saves hours every month.</p>\n<p><em>Follow <strong>@infosec97</strong> for daily hands-on Linux tips, live CVE alerts, and plain-English cybersecurity guides.</em></p>"
+  },
+  {
     "slug": "20261211_01_cve_2026_142748_microsoft_net_framework_",
     "title": "CVE-2026-142748: Microsoft .NET Framework Code Injection...",
     "category": "CRITICAL CVE",
