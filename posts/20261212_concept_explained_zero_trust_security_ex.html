@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Zero Trust Security Explained | @infosec97</title>
+  <style>
+:root { --bg:#070b14; --card:#101829; --border:#243456; --text:#eef4ff; --muted:#97abc9; --accent:#00e5ff; --accent2:#ffcc00; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.72; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.wrap { max-width:860px; margin:0 auto; padding:28px 20px 64px; }
+header { border-bottom:1px solid var(--border); padding-bottom:20px; margin-bottom:32px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+.brand { font-size:1.35rem; font-weight:800; color:var(--text); letter-spacing:-0.02em; }
+.brand span { color:var(--accent); }
+.nav a { margin-left:18px; font-size:0.95rem; color:var(--muted); }
+.nav a:hover { color:var(--accent); }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:22px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:16px; overflow:hidden; transition:transform .15s,border-color .15s; display:flex; flex-direction:column; }
+.card:hover { transform:translateY(-3px); border-color:var(--accent); }
+.card img { width:100%; height:190px; object-fit:cover; background:#050810; }
+.card-body { padding:18px 20px 22px; flex:1; display:flex; flex-direction:column; }
+.pill { display:inline-block; font-size:0.75rem; font-weight:700; text-transform:uppercase; padding:4px 10px; border-radius:99px; background:rgba(0,229,255,.12); color:var(--accent); margin-bottom:10px; width:fit-content; }
+.card h2 { margin:0 0 8px; font-size:1.18rem; line-height:1.35; }
+.meta { font-size:0.84rem; color:var(--muted); margin-top:auto; padding-top:12px; }
+article h1 { font-size:2.1rem; line-height:1.25; margin:8px 0 14px; }
+article h2 { font-size:1.38rem; margin:30px 0 12px; color:var(--accent); }
+article p { margin:0 0 16px; color:#dce6f7; }
+article ul, article ol { margin:0 0 18px; padding-left:24px; color:#dce6f7; }
+article li { margin-bottom:8px; }
+pre { background:#050810; border:1px solid var(--border); border-radius:12px; padding:16px 18px; overflow-x:auto; font-size:0.93rem; line-height:1.55; }
+code { font-family:'JetBrains Mono','Fira Code',ui-monospace,monospace; color:#7cffb2; }
+p code, li code { background:#152038; padding:2px 6px; border-radius:6px; font-size:0.9em; }
+.hero-img { width:100%; max-height:460px; object-fit:contain; border-radius:14px; border:1px solid var(--border); margin:16px 0 26px; background:#050810; }
+.cta-box { margin-top:36px; padding:22px 24px; background:linear-gradient(135deg,rgba(0,229,255,.10),rgba(168,85,247,.10)); border:1px solid var(--accent); border-radius:16px; }
+footer { margin-top:52px; padding-top:20px; border-top:1px solid var(--border); color:var(--muted); font-size:0.86rem; text-align:center; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="../index.html">INFOSEC97 <span>SECURITY</span></a>
+      <nav class="nav"><a href="../index.html">All Posts</a><a href="../feed.xml">RSS</a></nav>
+    </header>
+    <article>
+      <span class="pill">CONCEPT EXPLAINED • 2026-12-12</span>
+      <img class="hero-img" src="../assets/20261212_concept_explained_zero_trust_security_ex.png" alt="Zero Trust Security Explained">
+      <p>Grab your coffee and pull up a chair. We need to talk about a phrase that gets thrown around in almost every security meeting these days: <strong>Zero Trust</strong>.</p>
+<p>If you&#x27;re anything like I was when I first heard it, you probably nodded along while thinking, <em>Wait, does this mean we don&#x27;t trust our own coworkers anymore?</em> It sounds harsh, almost paranoid. But once you see how modern networks actually break down, it completely clicks.</p>
+<p>Let&#x27;s break down how we got here, why the old ways fail, and how Zero Trust actually works in practice.</p>
+<h3>01: The Old Perimeter</h3>
+<p>Think of traditional network security like an old-school medieval castle. You built a massive stone wall around the perimeter, put guards at the drawbridge, and checked IDs at the gate.</p>
+<p>Once you were inside the castle walls? You could pretty much wander around wherever you wanted.</p>
+<p>In IT terms, that &quot;wall&quot; was the corporate firewall. If a hacker managed to phish an employee and sneak past that firewall, they had a free-for-all across the entire internal network. They could move laterally from the HR database straight to the source code repositories because the system assumed: <em>Hey, they&#x27;re inside the network, so they must be one of the good guys.</em> We all know how badly that worked out.</p>
+<h3>02: Continuous Check</h3>
+<p>Zero Trust flips that old castle model on its head. The core motto here is simple: <strong>Never trust, always verify.</strong></p>
+<p>Instead of trusting you just because you&#x27;re connected to the office Wi-Fi or logged into the VPN, a Zero Trust architecture assumes the network is already compromised.</p>
+<p>Think of it like a high-security clearance building. Just because you got through the front door at 9:00 AM doesn&#x27;t mean you can walk into the server room at lunch. Every single time you try to access a new system, the guard stops you, looks at your badge, and asks for proof of who you are. And it doesn&#x27;t stop once you&#x27;re in—it checks your identity continuously in the background.</p>
+<h3>03: Least Privilege</h3>
+<p>This brings us to the principle of <strong>least privilege</strong>. In the old days, developers often had admin rights to everything &quot;just in case they needed to fix something.&quot;</p>
+<p>Under Zero Trust, you only get access to the exact tools required for your specific job, and nothing more.</p>
+<p>Imagine you work in marketing. You need access to the CMS and Google Analytics. Under least privilege, your account can&#x27;t even <em>see</em> the production database or the finance spreadsheets. If a hacker steals your credentials, they only get the keys to your marketing tools, not the whole kingdom. Blast radius contained.</p>
+<h3>04: Device Health</h3>
+<p>Identity is only half the battle. Just because <em>you</em> are authenticated doesn&#x27;t mean your laptop is safe to let on the network.</p>
+<p>Zero Trust also inspects device health before granting access. Is the OS fully patched? Is the disk encrypted? Is the corporate endpoint protection agent running and up to date?</p>
+<p>If you&#x27;re trying to log into production systems from an old, unpatched laptop with malware sitting in the temp folder, the system says, &quot;Nice try, but fix your device first.&quot; You don&#x27;t get in until your machine meets the security baseline.</p>
+<h3>Common Mistake to Watch Out For</h3>
+<p>A lot of teams think buying a single software product means they&#x27;ve &quot;implemented Zero Trust.&quot; They check a box and move on.</p>
+<p>In reality, Zero Trust is a strategy, not a box you buy off the shelf. It touches identity providers, device management, network segmentation, and application design. Take it one step at a time, starting with identity and least privilege access.</p>
+<h3>Takeaway</h3>
+<p>Verify identity, check device health, and restrict access to the bare minimum.</p>
+<p>Got questions about setting this up in your own stack? Hit up <code>@infosec97</code> and let&#x27;s chat.</p>
+      <div class="cta-box">
+        <strong>Enjoyed this breakdown?</strong> Follow <strong>@infosec97</strong> for daily Kali Linux one-liners, live CVE alerts, and cybersecurity playbooks.
+      </div>
+    </article>
+    <footer>Published automatically with GitHub Pages • @infosec97</footer>
+  </div>
+</body>
+</html>
