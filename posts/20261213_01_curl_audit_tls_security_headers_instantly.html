@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Audit TLS &amp; Security Headers instantly! | @infosec97</title>
+  <style>
+:root { --bg:#070b14; --card:#101829; --border:#243456; --text:#eef4ff; --muted:#97abc9; --accent:#00e5ff; --accent2:#ffcc00; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.72; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.wrap { max-width:860px; margin:0 auto; padding:28px 20px 64px; }
+header { border-bottom:1px solid var(--border); padding-bottom:20px; margin-bottom:32px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+.brand { font-size:1.35rem; font-weight:800; color:var(--text); letter-spacing:-0.02em; }
+.brand span { color:var(--accent); }
+.nav a { margin-left:18px; font-size:0.95rem; color:var(--muted); }
+.nav a:hover { color:var(--accent); }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:22px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:16px; overflow:hidden; transition:transform .15s,border-color .15s; display:flex; flex-direction:column; }
+.card:hover { transform:translateY(-3px); border-color:var(--accent); }
+.card img { width:100%; height:190px; object-fit:cover; background:#050810; }
+.card-body { padding:18px 20px 22px; flex:1; display:flex; flex-direction:column; }
+.pill { display:inline-block; font-size:0.75rem; font-weight:700; text-transform:uppercase; padding:4px 10px; border-radius:99px; background:rgba(0,229,255,.12); color:var(--accent); margin-bottom:10px; width:fit-content; }
+.card h2 { margin:0 0 8px; font-size:1.18rem; line-height:1.35; }
+.meta { font-size:0.84rem; color:var(--muted); margin-top:auto; padding-top:12px; }
+article h1 { font-size:2.1rem; line-height:1.25; margin:8px 0 14px; }
+article h2 { font-size:1.38rem; margin:30px 0 12px; color:var(--accent); }
+article p { margin:0 0 16px; color:#dce6f7; }
+article ul, article ol { margin:0 0 18px; padding-left:24px; color:#dce6f7; }
+article li { margin-bottom:8px; }
+pre { background:#050810; border:1px solid var(--border); border-radius:12px; padding:16px 18px; overflow-x:auto; font-size:0.93rem; line-height:1.55; }
+code { font-family:'JetBrains Mono','Fira Code',ui-monospace,monospace; color:#7cffb2; }
+p code, li code { background:#152038; padding:2px 6px; border-radius:6px; font-size:0.9em; }
+.hero-img { width:100%; max-height:460px; object-fit:contain; border-radius:14px; border:1px solid var(--border); margin:16px 0 26px; background:#050810; }
+.cta-box { margin-top:36px; padding:22px 24px; background:linear-gradient(135deg,rgba(0,229,255,.10),rgba(168,85,247,.10)); border:1px solid var(--accent); border-radius:16px; }
+footer { margin-top:52px; padding-top:20px; border-top:1px solid var(--border); color:var(--muted); font-size:0.86rem; text-align:center; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="../index.html">INFOSEC97 <span>SECURITY</span></a>
+      <nav class="nav"><a href="../index.html">All Posts</a><a href="../feed.xml">RSS</a></nav>
+    </header>
+    <article>
+      <span class="pill">SECURITY • 2026-12-13</span>
+      <img class="hero-img" src="../assets/20261213_01_curl_audit_tls_security_headers_instantly.png" alt="Audit TLS &amp; Security Headers instantly!">
+      <h1>Audit TLS and Security Headers from Your Terminal in One Second</h1>
+<p><em>Tags: Cybersecurity, InfoSec, Kali Linux, Linux, Security</em></p>
+<h2>The Real-World Friction</h2>
+<p>Picture this: You are in the middle of a routine infrastructure review, scoping a web app, or building a quick hardening report. You open your browser, punch in the URL, press F12, click over to the Network tab, reload the page, click the root document request, and start scrolling through a wall of mixed application data just to check if the site serves an HSTS header. It is tedious, unnecessary, and takes you completely out of the command-line flow.</p>
+<p>Worse yet, writing a custom Python script or firing up a heavy GUI scanner just to check basic HTTP response headers is massive overkill. If you are managing dozens of assets or need to quickly verify that a reverse proxy is injecting proper security headers before pushing a config to production, you need an instant, frictionless way to pull that data without leaving the shell.</p>
+<h2>The One-Liner</h2>
+<p>Here is the clean, zero-dependency one-liner to grab and filter transport security and defense headers instantly:</p>
+<pre><code>curl -sI -L https://example.com | grep -E &#x27;HTTP/|[Hh]tsts|[Xx]-&#x27;</code></pre>
+<h2>What Each Flag Actually Does</h2>
+<p>This command leverages native utilities found on almost every Linux distribution. Here is how the individual pieces work together:</p>
+<ul>
+<li><code>-s</code> (Silent mode): Suppresses the progress meter and error messages that <code>curl</code> normally prints to standard error. This keeps your terminal output clean and easy to pipe.</li>
+<li><code>-I</code> (Fetch headers only): Issues a <code>HEAD</code> request (or falls back to a <code>GET</code> and strips the body) so you only download the HTTP response headers. You save bandwidth and cut out the noise of HTML payloads.</li>
+<li><code>-L</code> (Follow redirects): Automatically handles <code>301</code>, <code>302</code>, and other redirect responses. This ensures you inspect the final destination URL&#x27;s headers instead of stopping short at an edge router or HTTP-to-HTTPS redirect stub.</li>
+<li><code>grep -E &#x27;HTTP/|[Hh]tsts|[Xx]-&#x27;</code> (The filter): Uses extended regular expressions to isolate the status line along with critical defense headers, specifically targeting <code>Strict-Transport-Security</code>, <code>X-Frame-Options</code>, <code>X-Content-Type-Options</code>, and <code>X-XSS-Protection</code>.</li>
+</ul>
+<h2>Reading the Real Output</h2>
+<p>When you run the command against a properly hardened target, your terminal output will look like this:</p>
+<pre><code>HTTP/2 200
+strict-transport-security: max-age=31536000
+x-frame-options: DENY
+x-content-type-options: nosniff
+x-xss-protection: 1; mode=block</code></pre>
+<p>As a defender, you are scanning for glaring absences. If <code>strict-transport-security</code> is missing, the site risks downgrade attacks. If <code>x-frame-options</code> or <code>x-content-type-options</code> do not appear in the output, the application is wide open to clickjacking and MIME-type confusion flaws. Spotting a missing <code>HTTP/2</code> or an unexpected <code>301 Moved Permanently</code> loop early tells you immediately if your edge routing needs attention.</p>
+<h2>Common Mistakes &amp; Pro Tip</h2>
+<p>One common operational trap is forgetting that <code>-I</code> forces <code>curl</code> to use the <code>HEAD</code> method. Some poorly configured web applications or strict API gateways block <code>HEAD</code> requests or return 405 Method Not Allowed, even though they serve standard <code>GET</code> requests just fine. If you hit a blank wall, check if the server is dropping <code>HEAD</code> traffic.</p>
+<p>Another pitfall is running this against non-canonical domains without the <code>-L</code> flag. If you point it at <code><a href="http://example.com" target="_blank" rel="noopener">http://example.com</a></code> without following redirects, you will only see the initial redirect headers rather than the final security posture of the application.</p>
+<p><strong>Pro Tip:</strong> Want to scale this up? Pipe your output into <code>jq</code> or write a quick loop over a newline-delimited text file of your internal assets to parse missing defense headers across your entire attack surface in seconds.</p>
+<p>Stay sharp,</p>
+<p>— @infosec97</p>
+      <div class="cta-box">
+        <strong>Enjoyed this breakdown?</strong> Follow <strong>@infosec97</strong> for daily Kali Linux one-liners, live CVE alerts, and cybersecurity playbooks.
+      </div>
+    </article>
+    <footer>Published automatically with GitHub Pages • @infosec97</footer>
+  </div>
+</body>
+</html>
