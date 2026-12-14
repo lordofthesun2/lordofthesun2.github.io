@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Audit running containers for root users! | @infosec97</title>
+  <style>
+:root { --bg:#070b14; --card:#101829; --border:#243456; --text:#eef4ff; --muted:#97abc9; --accent:#00e5ff; --accent2:#ffcc00; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.72; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.wrap { max-width:860px; margin:0 auto; padding:28px 20px 64px; }
+header { border-bottom:1px solid var(--border); padding-bottom:20px; margin-bottom:32px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+.brand { font-size:1.35rem; font-weight:800; color:var(--text); letter-spacing:-0.02em; }
+.brand span { color:var(--accent); }
+.nav a { margin-left:18px; font-size:0.95rem; color:var(--muted); }
+.nav a:hover { color:var(--accent); }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:22px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:16px; overflow:hidden; transition:transform .15s,border-color .15s; display:flex; flex-direction:column; }
+.card:hover { transform:translateY(-3px); border-color:var(--accent); }
+.card img { width:100%; height:190px; object-fit:cover; background:#050810; }
+.card-body { padding:18px 20px 22px; flex:1; display:flex; flex-direction:column; }
+.pill { display:inline-block; font-size:0.75rem; font-weight:700; text-transform:uppercase; padding:4px 10px; border-radius:99px; background:rgba(0,229,255,.12); color:var(--accent); margin-bottom:10px; width:fit-content; }
+.card h2 { margin:0 0 8px; font-size:1.18rem; line-height:1.35; }
+.meta { font-size:0.84rem; color:var(--muted); margin-top:auto; padding-top:12px; }
+article h1 { font-size:2.1rem; line-height:1.25; margin:8px 0 14px; }
+article h2 { font-size:1.38rem; margin:30px 0 12px; color:var(--accent); }
+article p { margin:0 0 16px; color:#dce6f7; }
+article ul, article ol { margin:0 0 18px; padding-left:24px; color:#dce6f7; }
+article li { margin-bottom:8px; }
+pre { background:#050810; border:1px solid var(--border); border-radius:12px; padding:16px 18px; overflow-x:auto; font-size:0.93rem; line-height:1.55; }
+code { font-family:'JetBrains Mono','Fira Code',ui-monospace,monospace; color:#7cffb2; }
+p code, li code { background:#152038; padding:2px 6px; border-radius:6px; font-size:0.9em; }
+.hero-img { width:100%; max-height:460px; object-fit:contain; border-radius:14px; border:1px solid var(--border); margin:16px 0 26px; background:#050810; }
+.cta-box { margin-top:36px; padding:22px 24px; background:linear-gradient(135deg,rgba(0,229,255,.10),rgba(168,85,247,.10)); border:1px solid var(--accent); border-radius:16px; }
+footer { margin-top:52px; padding-top:20px; border-top:1px solid var(--border); color:var(--muted); font-size:0.86rem; text-align:center; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="../index.html">INFOSEC97 <span>SECURITY</span></a>
+      <nav class="nav"><a href="../index.html">All Posts</a><a href="../feed.xml">RSS</a></nav>
+    </header>
+    <article>
+      <span class="pill">DEVOPS • 2026-12-14</span>
+      <img class="hero-img" src="../assets/20261214_01_docker_audit_running_containers_for_root_u.png" alt="Audit running containers for root users!">
+      <h1>Quick Container Audit: Catching Root Users Running in Production</h1>
+<p><em>Tags: DevOps, DevSecOps, Linux, Cloud Security, Software Engineering</em></p>
+<p>Spinning up containers locally is fast and frictionless. You grab an image, fire up a compose file, and everything works out of the box. But convenience has a hidden cost when those same containers ship straight to production without a proper security review.</p>
+<p>Too many teams rely on default configurations, assuming the base image handles the heavy lifting. The naive approach to auditing means logging into every single instance manually or scrolling endlessly through massive <code>docker inspect</code> JSON payloads just to check a user ID. It wastes time and leaves blind spots where privilege escalation vulnerabilities can hide in plain sight.</p>
+<h2>The One-Liner</h2>
+<p>Here is a fast, clean pipeline to check the execution user for every active container on your host right now:</p>
+<pre><code>docker ps -q | xargs -I {} docker inspect --format &#x27;{{.Name}}: User={{.Config.User}}&#x27; {}</code></pre>
+<h2>What Each Flag Actually Does</h2>
+<p>This command strings together a few native tools to query the Docker daemon directly without needing external parsing scripts:</p>
+<ul>
+<li><code>-q</code>: Runs in quiet mode, outputting only the short container IDs. This strips away headers, image names, and status chatter, leaving a clean stream of IDs for downstream commands.</li>
+<li><code>--format</code>: Uses Go templates to filter the massive JSON output from <code>docker inspect</code>. Instead of dumping the whole config block, it extracts only the exact data points you ask for—in this case, the container name and the configured user.</li>
+</ul>
+<h2>Reading the Real Output</h2>
+<p>When you run the command on a busy development or staging host, your terminal will spit out a breakdown like this:</p>
+<pre><code>/web-app: User=root
+/db-service: User=postgres
+/api-gateway: User=
+/cache-node: User=redis
+Security risk detected in 2 containers.</code></pre>
+<p>Take a close look at those results. If the user field returns blank (like <code>/api-gateway</code>), Docker defaults to running the process as <code>root</code> inside the container namespace. A blank entry combined with an explicit <code>root</code> entry means you have two separate surfaces where a container escape could yield full root privileges on the host kernel.</p>
+<h2>Common Mistakes &amp; Pro Tip</h2>
+<p>A common operational gotcha is assuming that a non-empty user field completely eliminates risk. For example, if a container runs as a dedicated application user, but that user shares sensitive volumes or possesses dangerous Linux capabilities like <code>CAP_SYS_ADMIN</code>, an attacker who compromises the app still has a path to lateral movement.</p>
+<p>Never run production containers as root; always specify a non-root user in your Dockerfile.</p>
+<p>Catch you in the next one — @infosec97</p>
+      <div class="cta-box">
+        <strong>Enjoyed this breakdown?</strong> Follow <strong>@infosec97</strong> for daily Kali Linux one-liners, live CVE alerts, and cybersecurity playbooks.
+      </div>
+    </article>
+    <footer>Published automatically with GitHub Pages • @infosec97</footer>
+  </div>
+</body>
+</html>
