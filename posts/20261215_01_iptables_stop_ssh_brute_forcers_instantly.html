@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Stop SSH Brute-Forcers Instantly | @infosec97</title>
+  <style>
+:root { --bg:#070b14; --card:#101829; --border:#243456; --text:#eef4ff; --muted:#97abc9; --accent:#00e5ff; --accent2:#ffcc00; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.72; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.wrap { max-width:860px; margin:0 auto; padding:28px 20px 64px; }
+header { border-bottom:1px solid var(--border); padding-bottom:20px; margin-bottom:32px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+.brand { font-size:1.35rem; font-weight:800; color:var(--text); letter-spacing:-0.02em; }
+.brand span { color:var(--accent); }
+.nav a { margin-left:18px; font-size:0.95rem; color:var(--muted); }
+.nav a:hover { color:var(--accent); }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:22px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:16px; overflow:hidden; transition:transform .15s,border-color .15s; display:flex; flex-direction:column; }
+.card:hover { transform:translateY(-3px); border-color:var(--accent); }
+.card img { width:100%; height:190px; object-fit:cover; background:#050810; }
+.card-body { padding:18px 20px 22px; flex:1; display:flex; flex-direction:column; }
+.pill { display:inline-block; font-size:0.75rem; font-weight:700; text-transform:uppercase; padding:4px 10px; border-radius:99px; background:rgba(0,229,255,.12); color:var(--accent); margin-bottom:10px; width:fit-content; }
+.card h2 { margin:0 0 8px; font-size:1.18rem; line-height:1.35; }
+.meta { font-size:0.84rem; color:var(--muted); margin-top:auto; padding-top:12px; }
+article h1 { font-size:2.1rem; line-height:1.25; margin:8px 0 14px; }
+article h2 { font-size:1.38rem; margin:30px 0 12px; color:var(--accent); }
+article p { margin:0 0 16px; color:#dce6f7; }
+article ul, article ol { margin:0 0 18px; padding-left:24px; color:#dce6f7; }
+article li { margin-bottom:8px; }
+pre { background:#050810; border:1px solid var(--border); border-radius:12px; padding:16px 18px; overflow-x:auto; font-size:0.93rem; line-height:1.55; }
+code { font-family:'JetBrains Mono','Fira Code',ui-monospace,monospace; color:#7cffb2; }
+p code, li code { background:#152038; padding:2px 6px; border-radius:6px; font-size:0.9em; }
+.hero-img { width:100%; max-height:460px; object-fit:contain; border-radius:14px; border:1px solid var(--border); margin:16px 0 26px; background:#050810; }
+.cta-box { margin-top:36px; padding:22px 24px; background:linear-gradient(135deg,rgba(0,229,255,.10),rgba(168,85,247,.10)); border:1px solid var(--accent); border-radius:16px; }
+footer { margin-top:52px; padding-top:20px; border-top:1px solid var(--border); color:var(--muted); font-size:0.86rem; text-align:center; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="../index.html">INFOSEC97 <span>SECURITY</span></a>
+      <nav class="nav"><a href="../index.html">All Posts</a><a href="../feed.xml">RSS</a></nav>
+    </header>
+    <article>
+      <span class="pill">SECURITY • 2026-12-15</span>
+      <img class="hero-img" src="../assets/20261215_01_iptables_stop_ssh_brute_forcers_instantly.png" alt="Stop SSH Brute-Forcers Instantly">
+      <h1>Stop SSH Brute-Forcers Instantly With a Single iptables Rule</h1>
+<p><em>Tags: Cybersecurity, InfoSec, Kali Linux, Linux, Security</em></p>
+<p>Check your <code>/var/log/auth.log</code> right now. If your Linux server faces the public internet, you are likely watching automated scripts hammer port 22 around the clock, trying every default credential combination known to engineering.</p>
+<p>Leaving your SSH port wide open without rate limiting is an open invitation for resource exhaustion. Sure, you could rely purely on moving your SSH port to a non-standard number or enforcing strict key-based authentication, but log files still fill up with relentless connection attempts, and misconfigured user accounts still pose a risk. Instead of writing custom scripts or letting brute-forcers chew through your CPU cycles, you can handle this directly at the packet filtering layer.</p>
+<h2>The One-Liner</h2>
+<p>Here is the exact iptables command to intercept and drop incoming SSH connection floods on the fly:</p>
+<pre><code>iptables -A INPUT -p tcp --dport 22 -m state --state NEW -m recent --set &amp;&amp; iptables -A INPUT -p tcp --dport 22 -m state --state NEW -m recent --update --seconds 60 --hitcount 4 -j DROP</code></pre>
+<h2>What Each Flag Actually Does</h2>
+<p>This rule chains two native Netfilter modules together to track connection velocity without needing external daemons:</p>
+<ul>
+<li><code>-m recent</code>: Loads the kernel&#x27;s recent module, allowing iptables to dynamically track a list of IP addresses and the exact timestamps of their packet arrivals.</li>
+<li><code>--set</code>: Adds or updates the source IP of the incoming packet in the recent tracking list every time a brand-new SSH connection is initiated.</li>
+<li><code>--update</code>: Checks if the source IP already exists in the recent tracking list.</li>
+<li><code>--seconds 60</code>: Defines the rolling time window (in this case, one minute) for tracking rapid connection attempts.</li>
+<li><code>--hitcount 4</code>: Sets the threshold. If an IP address triggers the rule 4 times within the specified 60-second window, the packet hits the drop action.</li>
+<li><code>-j DROP</code>: Silently discards the offending packets without sending a TCP reset back to the scanner, slowing down aggressive port sweeps.</li>
+</ul>
+<h2>Reading the Real Output</h2>
+<p>If you inspect your ruleset after applying the filter using <code>iptables -L INPUT -v</code>, you will see something similar to this output:</p>
+<pre><code>Chain INPUT (policy ACCEPT)
+target     prot opt source               destination         
+DROP       tcp  --  anywhere             anywhere             tcp dpt:ssh state NEW recent: CHECK: seconds: 60 hit_count: 4</code></pre>
+<p>When reviewing your active chains, verify that the rule placement sits above your default SSH accept rules. If you place a drop rule below an unconditional accept statement, the packet clears the filter before the kernel ever checks the hit count. Watch out for sudden spikes in your kernel ring buffer if a massive botnet targets you, as tracking millions of IPs can consume kernel memory if you do not tune the <code>ip_ct_tcp_behemoth</code> or recent module parameters.</p>
+<h2>Common Mistakes &amp; Pro Tip</h2>
+<p>A common operational gotcha is locking yourself out of your own box if you accidentally trigger your own rate limit while testing rapid recon scripts or debugging a flaky connection. Always ensure you have a persistent console or out-of-band management access before modifying firewall rules on remote production servers.</p>
+<p>For a complete defense strategy, combine this command with <code>fail2ban</code> for automated IP blacklisting, letting iptables handle the immediate micro-bursts while fail2ban handles longer-term bans at the system log level.</p>
+<p>Stay sharp, and catch you on the next one. — @infosec97</p>
+      <div class="cta-box">
+        <strong>Enjoyed this breakdown?</strong> Follow <strong>@infosec97</strong> for daily Kali Linux one-liners, live CVE alerts, and cybersecurity playbooks.
+      </div>
+    </article>
+    <footer>Published automatically with GitHub Pages • @infosec97</footer>
+  </div>
+</body>
+</html>
