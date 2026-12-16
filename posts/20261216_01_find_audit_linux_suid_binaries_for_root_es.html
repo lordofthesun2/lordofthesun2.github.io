@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Audit Linux SUID Binaries for Root Escalation | @infosec97</title>
+  <style>
+:root { --bg:#070b14; --card:#101829; --border:#243456; --text:#eef4ff; --muted:#97abc9; --accent:#00e5ff; --accent2:#ffcc00; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.72; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.wrap { max-width:860px; margin:0 auto; padding:28px 20px 64px; }
+header { border-bottom:1px solid var(--border); padding-bottom:20px; margin-bottom:32px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+.brand { font-size:1.35rem; font-weight:800; color:var(--text); letter-spacing:-0.02em; }
+.brand span { color:var(--accent); }
+.nav a { margin-left:18px; font-size:0.95rem; color:var(--muted); }
+.nav a:hover { color:var(--accent); }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:22px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:16px; overflow:hidden; transition:transform .15s,border-color .15s; display:flex; flex-direction:column; }
+.card:hover { transform:translateY(-3px); border-color:var(--accent); }
+.card img { width:100%; height:190px; object-fit:cover; background:#050810; }
+.card-body { padding:18px 20px 22px; flex:1; display:flex; flex-direction:column; }
+.pill { display:inline-block; font-size:0.75rem; font-weight:700; text-transform:uppercase; padding:4px 10px; border-radius:99px; background:rgba(0,229,255,.12); color:var(--accent); margin-bottom:10px; width:fit-content; }
+.card h2 { margin:0 0 8px; font-size:1.18rem; line-height:1.35; }
+.meta { font-size:0.84rem; color:var(--muted); margin-top:auto; padding-top:12px; }
+article h1 { font-size:2.1rem; line-height:1.25; margin:8px 0 14px; }
+article h2 { font-size:1.38rem; margin:30px 0 12px; color:var(--accent); }
+article p { margin:0 0 16px; color:#dce6f7; }
+article ul, article ol { margin:0 0 18px; padding-left:24px; color:#dce6f7; }
+article li { margin-bottom:8px; }
+pre { background:#050810; border:1px solid var(--border); border-radius:12px; padding:16px 18px; overflow-x:auto; font-size:0.93rem; line-height:1.55; }
+code { font-family:'JetBrains Mono','Fira Code',ui-monospace,monospace; color:#7cffb2; }
+p code, li code { background:#152038; padding:2px 6px; border-radius:6px; font-size:0.9em; }
+.hero-img { width:100%; max-height:460px; object-fit:contain; border-radius:14px; border:1px solid var(--border); margin:16px 0 26px; background:#050810; }
+.cta-box { margin-top:36px; padding:22px 24px; background:linear-gradient(135deg,rgba(0,229,255,.10),rgba(168,85,247,.10)); border:1px solid var(--accent); border-radius:16px; }
+footer { margin-top:52px; padding-top:20px; border-top:1px solid var(--border); color:var(--muted); font-size:0.86rem; text-align:center; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="../index.html">INFOSEC97 <span>SECURITY</span></a>
+      <nav class="nav"><a href="../index.html">All Posts</a><a href="../feed.xml">RSS</a></nav>
+    </header>
+    <article>
+      <span class="pill">SECURITY • 2026-12-16</span>
+      <img class="hero-img" src="../assets/20261216_01_find_audit_linux_suid_binaries_for_root_es.png" alt="Audit Linux SUID Binaries for Root Escalation">
+      <h1>Auditing Linux SUID Binaries Before an Attacker Finds Them</h1>
+<p><em>Tags: Cybersecurity, InfoSec, Kali Linux, Linux, Security</em></p>
+<h2>The One-Liner</h2>
+<p>When you drop onto a newly provisioned Linux box or run through a local privilege escalation checklist on an authorized engagement, searching for misconfigured binaries shouldn&#x27;t be a guessing game.</p>
+<p>If you try to write a messy script or run a basic search without filtering for file types and suppressing permission errors, your terminal gets completely flooded with <code>Permission denied</code> noise, and you miss the actual indicators of compromise. Here is the cleanest way to surface potential privilege escalation vectors instantly:</p>
+<pre><code>find / -perm -4000 -type f 2&gt;/dev/null</code></pre>
+<h2>What Each Flag Actually Does</h2>
+<ul>
+<li>  <code>-perm -4000</code>: Matches files with the SetUID (SUID) bit set. When executed, these binaries run with the permissions of the file owner—usually root—regardless of which low-privileged user is running them.</li>
+<li>  <code>-type f</code>: Restricts the search strictly to regular files, ignoring directories, symlinks, and device files that happen to have peculiar permissions.</li>
+<li>  <code>2&gt;/dev/null</code>: Silences thousands of <code>Permission Denied</code> stderr lines thrown by system directories your current user has no business reading.</li>
+</ul>
+<h2>Reading the Real Output</h2>
+<p>When you run the command on a standard system, you will see a mix of expected core utilities alongside custom binaries dropped by administrators or developers:</p>
+<pre><code>/usr/bin/passwd
+/usr/bin/sudo
+/usr/bin/mount
+/usr/bin/pkexec
+/usr/local/bin/backup_helper   &lt;-- CUSTOM RISK
+/usr/bin/chsh</code></pre>
+<p>As a defender or auditor, standard utilities like <code>passwd</code>, <code>sudo</code>, and <code>mount</code> are expected to have the SUID bit set. The real anomalies live outside standard system paths or carry custom names. Look closely at things residing in <code>/usr/local/bin</code>, <code>/tmp</code>, or <code>/opt</code>. A custom script or backup utility running with root SUID permissions is often insecurely written, potentially allowing arbitrary command execution or file manipulation.</p>
+<h2>Common Mistakes &amp; Pro Tip</h2>
+<p>The biggest operational mistake is forgetting the <code>2&gt;/dev/null</code> redirect. Without it, your terminal scrolls endlessly through system directories, drowning the actual results in text. Another common trap is ignoring binaries outside of <code>/usr/bin</code> just because they look official at a glance. Always verify the absolute path.</p>
+<p><strong>Pro Tip:</strong> Cross-check any unexpected or custom SUID binaries against GTFOBins during authorized audits to see if they can be abused to spawn a root shell immediately.</p>
+<p>Stay sharp,</p>
+<p><em>@infosec97</em></p>
+      <div class="cta-box">
+        <strong>Enjoyed this breakdown?</strong> Follow <strong>@infosec97</strong> for daily Kali Linux one-liners, live CVE alerts, and cybersecurity playbooks.
+      </div>
+    </article>
+    <footer>Published automatically with GitHub Pages • @infosec97</footer>
+  </div>
+</body>
+</html>
