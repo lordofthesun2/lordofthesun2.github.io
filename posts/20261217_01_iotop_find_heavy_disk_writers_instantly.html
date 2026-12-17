@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Find heavy disk writers instantly | @infosec97</title>
+  <style>
+:root { --bg:#070b14; --card:#101829; --border:#243456; --text:#eef4ff; --muted:#97abc9; --accent:#00e5ff; --accent2:#ffcc00; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.72; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.wrap { max-width:860px; margin:0 auto; padding:28px 20px 64px; }
+header { border-bottom:1px solid var(--border); padding-bottom:20px; margin-bottom:32px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+.brand { font-size:1.35rem; font-weight:800; color:var(--text); letter-spacing:-0.02em; }
+.brand span { color:var(--accent); }
+.nav a { margin-left:18px; font-size:0.95rem; color:var(--muted); }
+.nav a:hover { color:var(--accent); }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:22px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:16px; overflow:hidden; transition:transform .15s,border-color .15s; display:flex; flex-direction:column; }
+.card:hover { transform:translateY(-3px); border-color:var(--accent); }
+.card img { width:100%; height:190px; object-fit:cover; background:#050810; }
+.card-body { padding:18px 20px 22px; flex:1; display:flex; flex-direction:column; }
+.pill { display:inline-block; font-size:0.75rem; font-weight:700; text-transform:uppercase; padding:4px 10px; border-radius:99px; background:rgba(0,229,255,.12); color:var(--accent); margin-bottom:10px; width:fit-content; }
+.card h2 { margin:0 0 8px; font-size:1.18rem; line-height:1.35; }
+.meta { font-size:0.84rem; color:var(--muted); margin-top:auto; padding-top:12px; }
+article h1 { font-size:2.1rem; line-height:1.25; margin:8px 0 14px; }
+article h2 { font-size:1.38rem; margin:30px 0 12px; color:var(--accent); }
+article p { margin:0 0 16px; color:#dce6f7; }
+article ul, article ol { margin:0 0 18px; padding-left:24px; color:#dce6f7; }
+article li { margin-bottom:8px; }
+pre { background:#050810; border:1px solid var(--border); border-radius:12px; padding:16px 18px; overflow-x:auto; font-size:0.93rem; line-height:1.55; }
+code { font-family:'JetBrains Mono','Fira Code',ui-monospace,monospace; color:#7cffb2; }
+p code, li code { background:#152038; padding:2px 6px; border-radius:6px; font-size:0.9em; }
+.hero-img { width:100%; max-height:460px; object-fit:contain; border-radius:14px; border:1px solid var(--border); margin:16px 0 26px; background:#050810; }
+.cta-box { margin-top:36px; padding:22px 24px; background:linear-gradient(135deg,rgba(0,229,255,.10),rgba(168,85,247,.10)); border:1px solid var(--accent); border-radius:16px; }
+footer { margin-top:52px; padding-top:20px; border-top:1px solid var(--border); color:var(--muted); font-size:0.86rem; text-align:center; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="../index.html">INFOSEC97 <span>SECURITY</span></a>
+      <nav class="nav"><a href="../index.html">All Posts</a><a href="../feed.xml">RSS</a></nav>
+    </header>
+    <article>
+      <span class="pill">LINUX • 2026-12-17</span>
+      <img class="hero-img" src="../assets/20261217_01_iotop_find_heavy_disk_writers_instantly.png" alt="Find heavy disk writers instantly">
+      <h1>Track Down Heavy Disk Writers Instantly in Linux</h1>
+<p><em>Tags: Linux, Sysadmin, Command Line, DevOps, Cybersecurity</em></p>
+<p>Picture the scene: your alerting system pings you because a production server&#x27;s load average is creeping up and disk latency is spiking. You jump into an SSH session and run <code>top</code> or <code>htop</code>. You can see CPU usage bouncing around, but neither utility gives you a clear, immediate picture of <em>who</em> is actually hammering the storage subsystem. You&#x27;re left guessing which process is burning through your I/O bandwidth.</p>
+<p>The naive approach is usually to install heavy monitoring suites or guess randomly by checking open file descriptors under <code>/proc</code>. That wastes precious incident response time when you need to identify a runaway database query, a compromised binary dumping logs, or an unexpected data exfiltration script right now. Instead of digging through noise, you need a precise command that cuts straight to the processes actively eating your disk throughput.</p>
+<h2>The One-Liner</h2>
+<p>Run this command to capture a clean, non-interactive snapshot of the top disk writers:</p>
+<pre><code>iotop -o -P -b -n 1</code></pre>
+<h2>What Each Flag Actually Does</h2>
+<ul>
+<li><code>-o</code> (only): Filters out all the idle system daemons and background processes that aren&#x27;t touching the disk, leaving you with just the culprits.</li>
+<li><code>-P</code> (processes): Groups thread activity by process. Without this, multi-threaded applications like database engines will clutter your terminal with dozens of individual thread IDs.</li>
+<li><code>-b</code> (batch): Runs <code>iotop</code> in non-interactive logging mode, outputting plain text straight to standard output instead of drawing a dynamic curses interface.</li>
+<li><code>-n 1</code> (iterations): Tells the batch mode to take exactly one snapshot and exit immediately, making it safe for shell scripts, cron jobs, or quick ad-hoc checks.</li>
+</ul>
+<h2>Reading the Real Output</h2>
+<p>Here is what a typical execution looks like when a database and a background logging task are saturating your storage:</p>
+<pre><code>Total DISK READ: 0.00 B/s | Total DISK WRITE: 45.20 M/s
+TID  PRIO  USER     DISK READ  DISK WRITE  SWAPIN    IO&gt;
+1422 be/4 mysql     0.00 B/s   38.12 M/s  0.00 %  92.15 %
+2081 be/4 root      0.00 B/s    7.08 M/s  0.00 %   8.42 %</code></pre>
+<p>As a defender or system administrator, you want to immediately look at the <code>DISK WRITE</code> column alongside the <code>IO&gt;</code> percentage. In this output, <code>mysql</code> is chewing up over 38 megabytes per second with a staggering 92.15% I/O wait time. If a process you don&#x27;t recognize—or a legitimate process running from a suspicious directory like <code>/tmp</code> or <code>/dev/shm</code>—shows up here with high write volumes, you&#x27;ve just found your lead.</p>
+<h2>Common Mistakes &amp; Pro Tip</h2>
+<p>A common trap when running <code>iotop</code> is forgetting to elevate your privileges; running it as a standard user will often show empty output because it lacks the kernel permissions required to read I/O accounting data. Another gotcha is running <code>iotop</code> interactively on systems with thousands of short-lived processes, which can spike your CPU usage just by trying to render the curses interface. Using batch mode (<code>-b</code>) completely avoids this overhead.</p>
+<p><strong>Pro Tip:</strong> Pair <code>iotop</code> with <code>pidstat -d 1</code> to correlate disk bottlenecks with CPU usage over a specific interval, giving you the full performance profile of a misbehaving process.</p>
+<p>Stay sharp out there. Catch you on the next tip from <code>@infosec97</code>.</p>
+      <div class="cta-box">
+        <strong>Enjoyed this breakdown?</strong> Follow <strong>@infosec97</strong> for daily Kali Linux one-liners, live CVE alerts, and cybersecurity playbooks.
+      </div>
+    </article>
+    <footer>Published automatically with GitHub Pages • @infosec97</footer>
+  </div>
+</body>
+</html>
