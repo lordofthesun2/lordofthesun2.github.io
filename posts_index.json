@@ -1,5 +1,15 @@
 [
   {
+    "slug": "20261217_vs_comparison_tcp_vs_udp_explained_in_20",
+    "title": "TCP vs UDP Explained in 20 Seconds",
+    "category": "VS COMPARISON",
+    "date": "2026-12-17",
+    "pub_rfc": "Thu, 17 Dec 2026 14:01:03 +0000",
+    "image": "assets/20261217_vs_comparison_tcp_vs_udp_explained_in_20.png",
+    "handle": "@infosec97",
+    "body_html": "<h1>TCP vs UDP Explained in 20 Seconds</h1>\n<p><em>Why web pages use TCP while video calls use UDP</em></p>\n<p>If you&#x27;ve ever tried learning this topic from a 40-page textbook, it&#x27;s easy to get lost in jargon. Here is the straightforward, practical breakdown you can actually remember and use on the job.</p>\n<h3>TCP \u2014 Reliable &amp; Ordered</h3>\n<p>Uses a 3-way handshake (SYN, SYN-ACK, ACK) and resends any dropped packets.</p>\n<h3>UDP \u2014 Fast &amp; Connectionless</h3>\n<p>Fires packets immediately with zero handshake and no retransmission overhead.</p>\n<h3>TCP \u2014 Where TCP Wins</h3>\n<p>HTTPS websites, SSH, email, and file transfers where every single byte matters.</p>\n<h3>UDP \u2014 Where UDP Wins</h3>\n<p>DNS lookups, online gaming, VoIP calls, and live video streaming where speed wins.</p>\n<h2>The Bottom Line</h2>\n<p>Think of TCP as registered mail with a receipt, and UDP as a live megaphone.</p>\n<p><em>Follow <strong>@infosec97</strong> for daily hands-on Linux tips, live CVE alerts, and plain-English cybersecurity guides.</em></p>"
+  },
+  {
     "slug": "20261217_01_cyber_news_drupal_warns_of_actively_expl",
     "title": "CYBER NEWS: Drupal Warns of Actively Exploited Critical...",
     "category": "CRITICAL CVE",
