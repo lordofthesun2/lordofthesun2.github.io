@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CVE-2026-138442: Critical ServiceNow AI Platform Bug Exploited... | @infosec97</title>
+  <style>
+:root { --bg:#070b14; --card:#101829; --border:#243456; --text:#eef4ff; --muted:#97abc9; --accent:#00e5ff; --accent2:#ffcc00; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.72; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.wrap { max-width:860px; margin:0 auto; padding:28px 20px 64px; }
+header { border-bottom:1px solid var(--border); padding-bottom:20px; margin-bottom:32px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+.brand { font-size:1.35rem; font-weight:800; color:var(--text); letter-spacing:-0.02em; }
+.brand span { color:var(--accent); }
+.nav a { margin-left:18px; font-size:0.95rem; color:var(--muted); }
+.nav a:hover { color:var(--accent); }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:22px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:16px; overflow:hidden; transition:transform .15s,border-color .15s; display:flex; flex-direction:column; }
+.card:hover { transform:translateY(-3px); border-color:var(--accent); }
+.card img { width:100%; height:190px; object-fit:cover; background:#050810; }
+.card-body { padding:18px 20px 22px; flex:1; display:flex; flex-direction:column; }
+.pill { display:inline-block; font-size:0.75rem; font-weight:700; text-transform:uppercase; padding:4px 10px; border-radius:99px; background:rgba(0,229,255,.12); color:var(--accent); margin-bottom:10px; width:fit-content; }
+.card h2 { margin:0 0 8px; font-size:1.18rem; line-height:1.35; }
+.meta { font-size:0.84rem; color:var(--muted); margin-top:auto; padding-top:12px; }
+article h1 { font-size:2.1rem; line-height:1.25; margin:8px 0 14px; }
+article h2 { font-size:1.38rem; margin:30px 0 12px; color:var(--accent); }
+article p { margin:0 0 16px; color:#dce6f7; }
+article ul, article ol { margin:0 0 18px; padding-left:24px; color:#dce6f7; }
+article li { margin-bottom:8px; }
+pre { background:#050810; border:1px solid var(--border); border-radius:12px; padding:16px 18px; overflow-x:auto; font-size:0.93rem; line-height:1.55; }
+code { font-family:'JetBrains Mono','Fira Code',ui-monospace,monospace; color:#7cffb2; }
+p code, li code { background:#152038; padding:2px 6px; border-radius:6px; font-size:0.9em; }
+.hero-img { width:100%; max-height:460px; object-fit:contain; border-radius:14px; border:1px solid var(--border); margin:16px 0 26px; background:#050810; }
+.cta-box { margin-top:36px; padding:22px 24px; background:linear-gradient(135deg,rgba(0,229,255,.10),rgba(168,85,247,.10)); border:1px solid var(--accent); border-radius:16px; }
+footer { margin-top:52px; padding-top:20px; border-top:1px solid var(--border); color:var(--muted); font-size:0.86rem; text-align:center; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="../index.html">INFOSEC97 <span>SECURITY</span></a>
+      <nav class="nav"><a href="../index.html">All Posts</a><a href="../feed.xml">RSS</a></nav>
+    </header>
+    <article>
+      <span class="pill">CRITICAL CVE • 2026-12-18</span>
+      <img class="hero-img" src="../assets/20261218_01_cve_2026_138442_critical_servicenow_ai_p.png" alt="CVE-2026-138442: Critical ServiceNow AI Platform Bug Exploited...">
+      <h1>Critical ServiceNow AI Platform Bug Exploited: Immediate Patching Required</h1>
+<p><em>Tags: Cybersecurity, InfoSec, Vulnerability, Security News, DevSecOps</em></p>
+<p>Enterprise defenders face a high-priority triage event following the disclosure of a severe flaw impacting the ServiceNow AI Platform. Security teams must immediately review their environment and apply necessary vendor updates to mitigate the risk of full system compromise.</p>
+<p>The core issue involves a critical sandbox escape vulnerability that requires urgent attention due to its potential for unauthenticated remote exploitation. Because this flaw targets core execution layers within enterprise instances, proactive verification and patching are essential to maintain system integrity and prevent unauthorized access.</p>
+<h2>At a Glance</h2>
+<ul>
+<li><strong>CVE/Ref:</strong> CVE-2026-138442</li>
+<li><strong>Severity &amp; CVSS:</strong> Critical (CVSS 9.3)</li>
+<li><strong>Affected Vendor/Product:</strong> ServiceNow AI Platform (CVE-2026-138442)</li>
+<li><strong>Official Source URL:</strong> [The Hacker News](<a href="https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html)" target="_blank" rel="noopener">https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html)</a></li>
+</ul>
+<h2>What Happened</h2>
+<p>ServiceNow has shipped updates to address three security flaws in the ServiceNow AI Platform, headlined by a critical vulnerability tracked as CVE-2026-138442 with a CVSS score of 9.3.</p>
+<p>The vulnerability functions as a sandbox escape flaw. Specifically, it enables an unauthenticated user to successfully bypass script sandbox restrictions enforced by the platform. Once these security boundaries are bypassed, an attacker can execute arbitrary code on an affected instance. This combination of remote accessibility and arbitrary code execution makes the issue exceptionally dangerous for any organization running vulnerable configurations without the latest vendor updates applied.</p>
+<h2>What IT &amp; Security Teams Should Do Today</h2>
+<ol>
+<li><strong>Check Vendor Advisories:</strong> Review official communications and security bulletins provided by ServiceNow to identify exact affected builds, dependency trees, and applicable hotfixes.</li>
+<li><strong>Patch Affected Systems:</strong> Apply the officially released updates and patches immediately to close the sandbox escape vector across all production and staging instances of the ServiceNow AI Platform.</li>
+<li><strong>Review Detection Logs:</strong> Audit system access and execution logs for anomalous behavior, unauthorized script execution attempts, or indicators of sandbox restriction bypasses.</li>
+</ol>
+<p>Stay vigilant and prioritize rapid remediation, courtesy of <code>@infosec97</code>.</p>
+      <div class="cta-box">
+        <strong>Enjoyed this breakdown?</strong> Follow <strong>@infosec97</strong> for daily Kali Linux one-liners, live CVE alerts, and cybersecurity playbooks.
+      </div>
+    </article>
+    <footer>Published automatically with GitHub Pages • @infosec97</footer>
+  </div>
+</body>
+</html>
