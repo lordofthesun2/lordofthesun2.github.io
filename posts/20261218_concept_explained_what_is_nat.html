@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>What Is NAT? | @infosec97</title>
+  <style>
+:root { --bg:#070b14; --card:#101829; --border:#243456; --text:#eef4ff; --muted:#97abc9; --accent:#00e5ff; --accent2:#ffcc00; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.72; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.wrap { max-width:860px; margin:0 auto; padding:28px 20px 64px; }
+header { border-bottom:1px solid var(--border); padding-bottom:20px; margin-bottom:32px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+.brand { font-size:1.35rem; font-weight:800; color:var(--text); letter-spacing:-0.02em; }
+.brand span { color:var(--accent); }
+.nav a { margin-left:18px; font-size:0.95rem; color:var(--muted); }
+.nav a:hover { color:var(--accent); }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:22px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:16px; overflow:hidden; transition:transform .15s,border-color .15s; display:flex; flex-direction:column; }
+.card:hover { transform:translateY(-3px); border-color:var(--accent); }
+.card img { width:100%; height:190px; object-fit:cover; background:#050810; }
+.card-body { padding:18px 20px 22px; flex:1; display:flex; flex-direction:column; }
+.pill { display:inline-block; font-size:0.75rem; font-weight:700; text-transform:uppercase; padding:4px 10px; border-radius:99px; background:rgba(0,229,255,.12); color:var(--accent); margin-bottom:10px; width:fit-content; }
+.card h2 { margin:0 0 8px; font-size:1.18rem; line-height:1.35; }
+.meta { font-size:0.84rem; color:var(--muted); margin-top:auto; padding-top:12px; }
+article h1 { font-size:2.1rem; line-height:1.25; margin:8px 0 14px; }
+article h2 { font-size:1.38rem; margin:30px 0 12px; color:var(--accent); }
+article p { margin:0 0 16px; color:#dce6f7; }
+article ul, article ol { margin:0 0 18px; padding-left:24px; color:#dce6f7; }
+article li { margin-bottom:8px; }
+pre { background:#050810; border:1px solid var(--border); border-radius:12px; padding:16px 18px; overflow-x:auto; font-size:0.93rem; line-height:1.55; }
+code { font-family:'JetBrains Mono','Fira Code',ui-monospace,monospace; color:#7cffb2; }
+p code, li code { background:#152038; padding:2px 6px; border-radius:6px; font-size:0.9em; }
+.hero-img { width:100%; max-height:460px; object-fit:contain; border-radius:14px; border:1px solid var(--border); margin:16px 0 26px; background:#050810; }
+.cta-box { margin-top:36px; padding:22px 24px; background:linear-gradient(135deg,rgba(0,229,255,.10),rgba(168,85,247,.10)); border:1px solid var(--accent); border-radius:16px; }
+footer { margin-top:52px; padding-top:20px; border-top:1px solid var(--border); color:var(--muted); font-size:0.86rem; text-align:center; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="../index.html">INFOSEC97 <span>SECURITY</span></a>
+      <nav class="nav"><a href="../index.html">All Posts</a><a href="../feed.xml">RSS</a></nav>
+    </header>
+    <article>
+      <span class="pill">CONCEPT EXPLAINED • 2026-12-18</span>
+      <img class="hero-img" src="../assets/20261218_concept_explained_what_is_nat.png" alt="What Is NAT?">
+      <p>Grab your coffee and pull up a chair. Have you ever looked at your laptop&#x27;s IP address, noticed it starts with <code>192.168.x.x</code>, and wondered how on earth it reaches websites across the globe?</p>
+<p>It&#x27;s one of those things we take for granted until something breaks. People often get confused thinking every device needs its own unique global address, or they mix up local routing with public internet traffic. Let&#x27;s break down how this actually works.</p>
+<h3>What Is NAT?</h3>
+<p><strong>How one public IP shares your whole home network</strong></p>
+<h3>01. The Private IP Problem</h3>
+<p>Home devices use private IPs that cannot route directly across the public internet.</p>
+<p>Think of private IP ranges like apartment numbers inside a massive building. If you tell a delivery driver to go to &quot;Apt 4B,&quot; they have no idea what city you&#x27;re in unless you include the street address. IPv4 addresses ran out years ago, so we use private address blocks (like <code>192.168.1.50</code>) for our home devices. But the global internet doesn&#x27;t know what to do with those addresses. They aren&#x27;t globally routable.</p>
+<h3>02. Network Address Translation</h3>
+<p>Your router sits in the middle, swapping private internal IPs for its single public IP.</p>
+<p>This is where your home router earns its keep. It wears two hats: one facing your living room, and one facing the wild internet. When your laptop wants to load a page, your router acts like a helpful receptionist. It intercepts your outgoing packet, strips off your local private IP, and stamps its own single public IP onto it before sending it out to the ISP.</p>
+<h3>03. Tracking Port Maps</h3>
+<p>It stamps each outgoing packet with a unique port number so replies return to the right device.</p>
+<p>Here&#x27;s the fun part. What happens when both you and your roommate load YouTube at the same time? How does the router know which video stream goes to whose laptop? It uses port numbers. The router keeps a little translation table in its memory. It assigns a unique outgoing port on its public IP to your request, and a different port to your roommate&#x27;s. When YouTube replies to port 55123, the router checks the table, sees it belongs to your laptop, swaps the IP back, and hands it over.</p>
+<h3>04. Security Bonus</h3>
+<p>Inbound traffic is blocked by default unless your router expects it, hiding your devices.</p>
+<p>While NAT was originally invented to save IPv4 addresses, it gave us a massive security perk by accident. Because your router only tracks and forwards traffic it recognizes from an <em>outbound</em> request, random bad actors on the internet can&#x27;t just knock on your local IP address. If an unsolicited packet arrives at your router&#x27;s public IP and isn&#x27;t listed in the translation table, the router drops it instantly. You&#x27;re hidden behind a digital brick wall.</p>
+<h3>Common Mistake to Watch Out For</h3>
+<p>A lot of folks confuse NAT with a firewall. They aren&#x27;t the same thing! NAT is strictly a translation mechanism—it rewrites IP addresses and ports so traffic can flow. Stateful firewalls actually inspect the traffic and decide whether to allow it based on security rules. Your router just happens to do both jobs at the same time.</p>
+<h3>Takeaway</h3>
+<p>NAT translates private IPs to one public IP using ports for secure routing.</p>
+<p>Catch you later on <code>@infosec97</code> for more networking breakdowns!</p>
+      <div class="cta-box">
+        <strong>Enjoyed this breakdown?</strong> Follow <strong>@infosec97</strong> for daily Kali Linux one-liners, live CVE alerts, and cybersecurity playbooks.
+      </div>
+    </article>
+    <footer>Published automatically with GitHub Pages • @infosec97</footer>
+  </div>
+</body>
+</html>
