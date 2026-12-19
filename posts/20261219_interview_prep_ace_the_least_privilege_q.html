@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ace the Least Privilege Question | @infosec97</title>
+  <style>
+:root { --bg:#070b14; --card:#101829; --border:#243456; --text:#eef4ff; --muted:#97abc9; --accent:#00e5ff; --accent2:#ffcc00; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.72; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.wrap { max-width:860px; margin:0 auto; padding:28px 20px 64px; }
+header { border-bottom:1px solid var(--border); padding-bottom:20px; margin-bottom:32px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+.brand { font-size:1.35rem; font-weight:800; color:var(--text); letter-spacing:-0.02em; }
+.brand span { color:var(--accent); }
+.nav a { margin-left:18px; font-size:0.95rem; color:var(--muted); }
+.nav a:hover { color:var(--accent); }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:22px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:16px; overflow:hidden; transition:transform .15s,border-color .15s; display:flex; flex-direction:column; }
+.card:hover { transform:translateY(-3px); border-color:var(--accent); }
+.card img { width:100%; height:190px; object-fit:cover; background:#050810; }
+.card-body { padding:18px 20px 22px; flex:1; display:flex; flex-direction:column; }
+.pill { display:inline-block; font-size:0.75rem; font-weight:700; text-transform:uppercase; padding:4px 10px; border-radius:99px; background:rgba(0,229,255,.12); color:var(--accent); margin-bottom:10px; width:fit-content; }
+.card h2 { margin:0 0 8px; font-size:1.18rem; line-height:1.35; }
+.meta { font-size:0.84rem; color:var(--muted); margin-top:auto; padding-top:12px; }
+article h1 { font-size:2.1rem; line-height:1.25; margin:8px 0 14px; }
+article h2 { font-size:1.38rem; margin:30px 0 12px; color:var(--accent); }
+article p { margin:0 0 16px; color:#dce6f7; }
+article ul, article ol { margin:0 0 18px; padding-left:24px; color:#dce6f7; }
+article li { margin-bottom:8px; }
+pre { background:#050810; border:1px solid var(--border); border-radius:12px; padding:16px 18px; overflow-x:auto; font-size:0.93rem; line-height:1.55; }
+code { font-family:'JetBrains Mono','Fira Code',ui-monospace,monospace; color:#7cffb2; }
+p code, li code { background:#152038; padding:2px 6px; border-radius:6px; font-size:0.9em; }
+.hero-img { width:100%; max-height:460px; object-fit:contain; border-radius:14px; border:1px solid var(--border); margin:16px 0 26px; background:#050810; }
+.cta-box { margin-top:36px; padding:22px 24px; background:linear-gradient(135deg,rgba(0,229,255,.10),rgba(168,85,247,.10)); border:1px solid var(--accent); border-radius:16px; }
+footer { margin-top:52px; padding-top:20px; border-top:1px solid var(--border); color:var(--muted); font-size:0.86rem; text-align:center; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="../index.html">INFOSEC97 <span>SECURITY</span></a>
+      <nav class="nav"><a href="../index.html">All Posts</a><a href="../feed.xml">RSS</a></nav>
+    </header>
+    <article>
+      <span class="pill">INTERVIEW PREP • 2026-12-19</span>
+      <img class="hero-img" src="../assets/20261219_interview_prep_ace_the_least_privilege_q.png" alt="Ace the Least Privilege Question">
+      <h1>Ace the Least Privilege Question</h1>
+<h3>How to answer this classic security interview prompt.</h3>
+<p>Grab your coffee and pull up a chair. If you&#x27;ve spent any time prepping for security interviews, you&#x27;ve definitely run into the classic question: <em>&quot;How would you explain and implement the Principle of Least Privilege?&quot;</em></p>
+<p>It sounds like textbook security jargon that you just memorize to pass a screening call. But interviewers love asking it because your answer instantly tells them whether you actually understand how modern systems fail, or if you&#x27;ve just memorized flashcards.</p>
+<p>Let&#x27;s break down how to nail this question like a senior engineer who&#x27;s cleaned up enough production messes to know better.</p>
+<h3>WHAT: Define the Principle</h3>
+<p>Keep your definition punchy and grounded. Users get only the minimum access needed to do their specific jobs and nothing more.</p>
+<p>Don&#x27;t overcomplicate it. If an accountant just needs to read from a specific billing database, they don&#x27;t need write permissions, and they certainly don&#x27;t need root access to the database server. Give people the keys to their specific office, not the master key to the entire building.</p>
+<h3>WHY: Limit the Blast Radius</h3>
+<p>Next, you want to pivot to the why. This is where you show the interviewer you&#x27;re thinking about risk management.</p>
+<p>If an attacker compromises one account, they cannot pivot to the entire network. That’s the blast radius. Imagine a container ship with watertight compartments. If one compartment takes on water, the whole ship doesn&#x27;t sink immediately. Least privilege does the exact same thing for your digital infrastructure. When a developer&#x27;s laptop gets hit with credential-stealing malware, a well-implemented least privilege model stops the attacker dead in their tracks instead of handing them the keys to production.</p>
+<h3>HOW: Role-Based Access</h3>
+<p>So, how do we actually do this in the real world without driving our sysadmins crazy?</p>
+<p>Implement strict role-based controls and audit user permissions on a regular basis. You tie permissions to job functions, not individual people. When Sarah moves from marketing to engineering, her marketing role drops off automatically, and her engineering role kicks in. Pair that with automated quarterly access reviews so stale permissions don&#x27;t linger quietly in the background waiting to be abused.</p>
+<h3>TRICK: Real-World Example</h3>
+<p>Want to impress the hiring manager? Drop a concrete, everyday example that proves you&#x27;ve actually worked in IT.</p>
+<p>Mention that standard users should never run as local administrator by default. It’s the oldest trap in the book. If every developer runs their daily workstation with full local admin rights, a single malicious package dropped via <code>npm</code> or <code>pip</code> instantly compromises the entire machine. Forcing daily drivers to use standard accounts—and elevating via controlled tools only when necessary—is the hallmark of someone who gets it.</p>
+<h3>Common Mistake to Watch Out For</h3>
+<p>The biggest trap candidates fall into is sounding too academic. Don&#x27;t talk about least privilege as a theoretical security ideal. Interviewers know that absolute least privilege is practically impossible without grinding productivity to a halt. Instead, frame your answer around <em>balancing risk and friction</em>. A good security engineer knows how to protect the business without becoming a bottleneck that everyone tries to bypass.</p>
+<p>Always answer security questions by focusing on risk reduction and practical controls.</p>
+<p>Keep shipping secure code and catch you next time over on <code>@infosec97</code>.</p>
+      <div class="cta-box">
+        <strong>Enjoyed this breakdown?</strong> Follow <strong>@infosec97</strong> for daily Kali Linux one-liners, live CVE alerts, and cybersecurity playbooks.
+      </div>
+    </article>
+    <footer>Published automatically with GitHub Pages • @infosec97</footer>
+  </div>
+</body>
+</html>
