@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>How SSH Key Authentication Works | @infosec97</title>
+  <style>
+:root { --bg:#070b14; --card:#101829; --border:#243456; --text:#eef4ff; --muted:#97abc9; --accent:#00e5ff; --accent2:#ffcc00; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.72; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.wrap { max-width:860px; margin:0 auto; padding:28px 20px 64px; }
+header { border-bottom:1px solid var(--border); padding-bottom:20px; margin-bottom:32px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+.brand { font-size:1.35rem; font-weight:800; color:var(--text); letter-spacing:-0.02em; }
+.brand span { color:var(--accent); }
+.nav a { margin-left:18px; font-size:0.95rem; color:var(--muted); }
+.nav a:hover { color:var(--accent); }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:22px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:16px; overflow:hidden; transition:transform .15s,border-color .15s; display:flex; flex-direction:column; }
+.card:hover { transform:translateY(-3px); border-color:var(--accent); }
+.card img { width:100%; height:190px; object-fit:cover; background:#050810; }
+.card-body { padding:18px 20px 22px; flex:1; display:flex; flex-direction:column; }
+.pill { display:inline-block; font-size:0.75rem; font-weight:700; text-transform:uppercase; padding:4px 10px; border-radius:99px; background:rgba(0,229,255,.12); color:var(--accent); margin-bottom:10px; width:fit-content; }
+.card h2 { margin:0 0 8px; font-size:1.18rem; line-height:1.35; }
+.meta { font-size:0.84rem; color:var(--muted); margin-top:auto; padding-top:12px; }
+article h1 { font-size:2.1rem; line-height:1.25; margin:8px 0 14px; }
+article h2 { font-size:1.38rem; margin:30px 0 12px; color:var(--accent); }
+article p { margin:0 0 16px; color:#dce6f7; }
+article ul, article ol { margin:0 0 18px; padding-left:24px; color:#dce6f7; }
+article li { margin-bottom:8px; }
+pre { background:#050810; border:1px solid var(--border); border-radius:12px; padding:16px 18px; overflow-x:auto; font-size:0.93rem; line-height:1.55; }
+code { font-family:'JetBrains Mono','Fira Code',ui-monospace,monospace; color:#7cffb2; }
+p code, li code { background:#152038; padding:2px 6px; border-radius:6px; font-size:0.9em; }
+.hero-img { width:100%; max-height:460px; object-fit:contain; border-radius:14px; border:1px solid var(--border); margin:16px 0 26px; background:#050810; }
+.cta-box { margin-top:36px; padding:22px 24px; background:linear-gradient(135deg,rgba(0,229,255,.10),rgba(168,85,247,.10)); border:1px solid var(--accent); border-radius:16px; }
+footer { margin-top:52px; padding-top:20px; border-top:1px solid var(--border); color:var(--muted); font-size:0.86rem; text-align:center; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="../index.html">INFOSEC97 <span>SECURITY</span></a>
+      <nav class="nav"><a href="../index.html">All Posts</a><a href="../feed.xml">RSS</a></nav>
+    </header>
+    <article>
+      <span class="pill">HOW IT WORKS • 2026-12-20</span>
+      <img class="hero-img" src="../assets/20261220_how_it_works_how_ssh_key_authentication_.png" alt="How SSH Key Authentication Works">
+      <h1>How SSH Key Authentication Works</h1>
+<p>Grab a cup of coffee and pull up a chair. If you’ve spent any time setting up remote servers, you’ve probably typed <code>ssh user@server</code> and wondered what&#x27;s actually happening under the hood.</p>
+<p>Passwords are a headache. They&#x27;re easy to guess, prone to brute-force attacks, and a pain to type out every single time you deploy code. That’s why we use cryptographic keys instead. Let&#x27;s break down how they work so you never have to guess about asymmetric encryption again.</p>
+<h3>01: Key Pair Generation</h3>
+<p><strong>Your computer creates a matched pair: a private key you keep secret, and a public key.</strong></p>
+<p>Think of this like a padlock and its unique key. You run a quick command on your laptop like <code>ssh-keygen</code>, and your machine does some heavy math to generate two files. One is your public key, which is safe to show the world. The other is your private key, which lives exclusively on your machine and acts like the master key to your digital life.</p>
+<h3>02: Server Registration</h3>
+<p><strong>You upload the public key to the remote server, storing it inside your authorized keys.</strong></p>
+<p>Next, you need to tell the remote server who you are. You copy your public key and drop it into a specific text file on the server, usually located at <code>~/.ssh/authorized_keys</code>. By doing this, you&#x27;re essentially handing the front desk of the server a copy of your padlock. Anyone can walk up and snap that padlock onto a box, but only you have the mechanism that unlocks it.</p>
+<h3>03: The Challenge</h3>
+<p><strong>When you log in, the server sends a random mathematical challenge encrypted with your public key.</strong></p>
+<p>Here’s where the magic happens. When you type that SSH command again, the server doesn&#x27;t ask for a password. Instead, it looks at your public key, generates a random string of data (the challenge), and locks it up using that public key. It sends this encrypted blob back to your laptop and says, &quot;Prove you&#x27;re who you say you are by opening this.&quot;</p>
+<h3>04: Proof Without Passwords</h3>
+<p><strong>Only your private key can solve the challenge, proving your identity securely without sending secrets.</strong></p>
+<p>Your laptop receives the challenge and instantly hands it over to your private key. Because the private key is the exact mathematical inverse of the public key, it unscrambles the challenge effortlessly. Your computer computes a quick cryptographic signature of the result and sends it back to the server. The server verifies it matches, opens the gate, and lets you in—all without your actual password ever crossing the network.</p>
+<h3>Common Mistake to Watch Out For</h3>
+<p>The biggest trap junior engineers fall into is panicking when SSH throws a permissions error and running <code>chmod 777</code> on their <code>.ssh</code> folder to fix it. Don&#x27;t do that. SSH is paranoid about security, and if your private key or your config files are readable by anyone other than your user account, the SSH client will flat-out refuse to connect. Keep your <code>.ssh</code> directory set to <code>700</code> and your private keys set to <code>600</code>.</p>
+<p>Stay secure out there, and keep following @infosec97 for more practical engineering breakdowns.</p>
+      <div class="cta-box">
+        <strong>Enjoyed this breakdown?</strong> Follow <strong>@infosec97</strong> for daily Kali Linux one-liners, live CVE alerts, and cybersecurity playbooks.
+      </div>
+    </article>
+    <footer>Published automatically with GitHub Pages • @infosec97</footer>
+  </div>
+</body>
+</html>
