@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Audit SUID bins instantly | @infosec97</title>
+  <style>
+:root { --bg:#070b14; --card:#101829; --border:#243456; --text:#eef4ff; --muted:#97abc9; --accent:#00e5ff; --accent2:#ffcc00; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.72; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.wrap { max-width:860px; margin:0 auto; padding:28px 20px 64px; }
+header { border-bottom:1px solid var(--border); padding-bottom:20px; margin-bottom:32px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+.brand { font-size:1.35rem; font-weight:800; color:var(--text); letter-spacing:-0.02em; }
+.brand span { color:var(--accent); }
+.nav a { margin-left:18px; font-size:0.95rem; color:var(--muted); }
+.nav a:hover { color:var(--accent); }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:22px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:16px; overflow:hidden; transition:transform .15s,border-color .15s; display:flex; flex-direction:column; }
+.card:hover { transform:translateY(-3px); border-color:var(--accent); }
+.card img { width:100%; height:190px; object-fit:cover; background:#050810; }
+.card-body { padding:18px 20px 22px; flex:1; display:flex; flex-direction:column; }
+.pill { display:inline-block; font-size:0.75rem; font-weight:700; text-transform:uppercase; padding:4px 10px; border-radius:99px; background:rgba(0,229,255,.12); color:var(--accent); margin-bottom:10px; width:fit-content; }
+.card h2 { margin:0 0 8px; font-size:1.18rem; line-height:1.35; }
+.meta { font-size:0.84rem; color:var(--muted); margin-top:auto; padding-top:12px; }
+article h1 { font-size:2.1rem; line-height:1.25; margin:8px 0 14px; }
+article h2 { font-size:1.38rem; margin:30px 0 12px; color:var(--accent); }
+article p { margin:0 0 16px; color:#dce6f7; }
+article ul, article ol { margin:0 0 18px; padding-left:24px; color:#dce6f7; }
+article li { margin-bottom:8px; }
+pre { background:#050810; border:1px solid var(--border); border-radius:12px; padding:16px 18px; overflow-x:auto; font-size:0.93rem; line-height:1.55; }
+code { font-family:'JetBrains Mono','Fira Code',ui-monospace,monospace; color:#7cffb2; }
+p code, li code { background:#152038; padding:2px 6px; border-radius:6px; font-size:0.9em; }
+.hero-img { width:100%; max-height:460px; object-fit:contain; border-radius:14px; border:1px solid var(--border); margin:16px 0 26px; background:#050810; }
+.cta-box { margin-top:36px; padding:22px 24px; background:linear-gradient(135deg,rgba(0,229,255,.10),rgba(168,85,247,.10)); border:1px solid var(--accent); border-radius:16px; }
+footer { margin-top:52px; padding-top:20px; border-top:1px solid var(--border); color:var(--muted); font-size:0.86rem; text-align:center; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="../index.html">INFOSEC97 <span>SECURITY</span></a>
+      <nav class="nav"><a href="../index.html">All Posts</a><a href="../feed.xml">RSS</a></nav>
+    </header>
+    <article>
+      <span class="pill">SECURITY • 2026-12-20</span>
+      <img class="hero-img" src="../assets/20261220_01_awk_audit_suid_bins_instantly.png" alt="Audit SUID bins instantly">
+      <h1>Instant Privilege Auditing: Finding Rogue UID 0 Accounts Without Bloat</h1>
+<p><em>Tags: Cybersecurity, InfoSec, Kali Linux, Linux, Security</em></p>
+<h2>The One-Liner</h2>
+<p>When you jump into a compromised box during an incident response engagement, your first instinct is to check who holds the keys to the kingdom. Loading up heavy GUI tools or writing bulky Python scripts just to check user accounts wastes precious seconds when the clock is ticking.</p>
+<p>Instead of scrolling endlessly through the sprawling abyss of <code>/etc/passwd</code>, you can slice straight through the noise with a single, highly efficient <code>awk</code> one-liner.</p>
+<pre><code>awk -F: &#x27;($3 == 0) {print $1, $NF}&#x27; /etc/passwd</code></pre>
+<h2>What Each Flag Actually Does</h2>
+<p>This command leverages <code>awk</code>, the venerable text-processing language built right into every Linux distribution, to parse system files natively.</p>
+<ul>
+<li><code>-F:</code>: Sets the input field separator to a colon (<code>:</code>). Because standard Unix <code>/etc/passwd</code> files use colons to delimit user attributes (username, password placeholder, UID, GID, comment, home directory, shell), this flag tells <code>awk</code> how to cleanly slice up each line into individual columns.</li>
+</ul>
+<h2>Reading the Real Output</h2>
+<p>When you run the command on a standard or modified system, you will see output resembling this:</p>
+<pre><code>root /bin/bash
+toor /bin/sh
+daemon /usr/sbin/nologin
+bin /usr/sbin/nologin
+sys /usr/sbin/nologin</code></pre>
+<p>As a defender, your eyes should instantly lock onto two things: the username in the first column and the assigned shell in the final column. By default, <code>root</code> is the only account that should typically possess a UID of <code>0</code>. If you spot secondary administrative accounts like <code>toor</code>, or worse, unexpected service accounts paired with an active shell like <code>/bin/bash</code> or <code>/bin/sh</code>, you are likely looking at a persistence mechanism left behind by an attacker.</p>
+<h2>Common Mistakes &amp; Pro Tip</h2>
+<p>The most common mistake when auditing <code>/etc/passwd</code> is grepping blindly for the string <code>:0:</code> without checking field boundaries. A naive <code>grep &#x27;:0:&#x27; /etc/passwd</code> might return false positives if a UID containing a zero appears elsewhere in the line, or it will dump the entire unstructured line, forcing you to manually parse fields. Restricting the logic to column <code>$3 == 0</code> ensures you are exclusively targeting the User ID field.</p>
+<p>Additionally, remember that <code>/etc/passwd</code> only shows local accounts. If the machine is bound to an active directory or LDAP backend via SSSD or NSS, rogue UID 0 accounts might be hiding in your directory service rather than the local file.</p>
+<p><strong>Pro Tip:</strong> Quickly identify rogue UID 0 privilege accounts during post-compromise triage by adding this command to your automated incident response collection script.</p>
+<p>Stay sharp out there, and catch you on the next one from <code>@infosec97</code>.</p>
+      <div class="cta-box">
+        <strong>Enjoyed this breakdown?</strong> Follow <strong>@infosec97</strong> for daily Kali Linux one-liners, live CVE alerts, and cybersecurity playbooks.
+      </div>
+    </article>
+    <footer>Published automatically with GitHub Pages • @infosec97</footer>
+  </div>
+</body>
+</html>
