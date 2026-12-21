@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Hunt live DNS queries instantly! | @infosec97</title>
+  <style>
+:root { --bg:#070b14; --card:#101829; --border:#243456; --text:#eef4ff; --muted:#97abc9; --accent:#00e5ff; --accent2:#ffcc00; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.72; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.wrap { max-width:860px; margin:0 auto; padding:28px 20px 64px; }
+header { border-bottom:1px solid var(--border); padding-bottom:20px; margin-bottom:32px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+.brand { font-size:1.35rem; font-weight:800; color:var(--text); letter-spacing:-0.02em; }
+.brand span { color:var(--accent); }
+.nav a { margin-left:18px; font-size:0.95rem; color:var(--muted); }
+.nav a:hover { color:var(--accent); }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:22px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:16px; overflow:hidden; transition:transform .15s,border-color .15s; display:flex; flex-direction:column; }
+.card:hover { transform:translateY(-3px); border-color:var(--accent); }
+.card img { width:100%; height:190px; object-fit:cover; background:#050810; }
+.card-body { padding:18px 20px 22px; flex:1; display:flex; flex-direction:column; }
+.pill { display:inline-block; font-size:0.75rem; font-weight:700; text-transform:uppercase; padding:4px 10px; border-radius:99px; background:rgba(0,229,255,.12); color:var(--accent); margin-bottom:10px; width:fit-content; }
+.card h2 { margin:0 0 8px; font-size:1.18rem; line-height:1.35; }
+.meta { font-size:0.84rem; color:var(--muted); margin-top:auto; padding-top:12px; }
+article h1 { font-size:2.1rem; line-height:1.25; margin:8px 0 14px; }
+article h2 { font-size:1.38rem; margin:30px 0 12px; color:var(--accent); }
+article p { margin:0 0 16px; color:#dce6f7; }
+article ul, article ol { margin:0 0 18px; padding-left:24px; color:#dce6f7; }
+article li { margin-bottom:8px; }
+pre { background:#050810; border:1px solid var(--border); border-radius:12px; padding:16px 18px; overflow-x:auto; font-size:0.93rem; line-height:1.55; }
+code { font-family:'JetBrains Mono','Fira Code',ui-monospace,monospace; color:#7cffb2; }
+p code, li code { background:#152038; padding:2px 6px; border-radius:6px; font-size:0.9em; }
+.hero-img { width:100%; max-height:460px; object-fit:contain; border-radius:14px; border:1px solid var(--border); margin:16px 0 26px; background:#050810; }
+.cta-box { margin-top:36px; padding:22px 24px; background:linear-gradient(135deg,rgba(0,229,255,.10),rgba(168,85,247,.10)); border:1px solid var(--accent); border-radius:16px; }
+footer { margin-top:52px; padding-top:20px; border-top:1px solid var(--border); color:var(--muted); font-size:0.86rem; text-align:center; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="../index.html">INFOSEC97 <span>SECURITY</span></a>
+      <nav class="nav"><a href="../index.html">All Posts</a><a href="../feed.xml">RSS</a></nav>
+    </header>
+    <article>
+      <span class="pill">NETWORKING • 2026-12-21</span>
+      <img class="hero-img" src="../assets/20261221_01_tcpdump_hunt_live_dns_queries_instantly.png" alt="Hunt live DNS queries instantly!">
+      <h1>Hunt Live DNS Queries Instantly with tcpdump</h1>
+<p><em>Tags: Networking, Cybersecurity, Linux, Sysadmin, InfoSec</em></p>
+<p>You are sitting in front of a Linux terminal, troubleshooting an unexpected connection or investigating a compromised workstation. You suspect a local process is beaconing out to a command-and-control server, or maybe a misconfigured container is spamming internal resolvers. You need to see raw network traffic right now, without spinning up heavy GUI packet analyzers or configuring complex logging agents.</p>
+<p>If you reach for a naive <code>tcpdump</code> command without any filters, you instantly drown in a firehose of ARP noise, TCP handshake hand-waving, and keep-alive packets. Trying to pick out domain names from that blinding wall of text is like trying to read a license plate in a high-speed car chase. You need a targeted, zero-dependency one-liner that isolates the exact protocol you care about and streams it straight to your screen in real time.</p>
+<h2>The One-Liner</h2>
+<p>Here is the exact command to slice through the noise and capture live DNS traffic on your primary interface:</p>
+<pre><code>sudo tcpdump -i eth0 -nn -s0 &#x27;port 53&#x27; -l</code></pre>
+<h2>What Each Flag Actually Does</h2>
+<p>Every single flag in this command serves a specific purpose to keep the output clean, complete, and immediate:</p>
+<ul>
+<li><strong><code>-i eth0</code></strong>: Tells <code>tcpdump</code> which network interface to listen on. Swap <code>eth0</code> with <code>wlan0</code>, <code>ens33</code>, or whatever interface your machine uses.</li>
+<li><strong><code>-nn</code></strong>: Disables the default behavior of converting IP addresses and port numbers into human-readable names and services. This stops <code>tcpdump</code> from wasting CPU cycles doing reverse DNS lookups, which would pollute the very network traffic you are trying to analyze.</li>
+<li><strong><code>-s0</code></strong> (or <code>-s 65535</code>): Sets the snaplength to maximum, capturing the entire packet payload rather than truncating it at the default 68 or 96 bytes. This ensures you never miss data buried deeper in the packet body.</li>
+<li><strong><code>&#x27;port 53&#x27;</code></strong>: The BPF (Berkeley Packet Filter) expression. It restricts the capture strictly to DNS traffic running over standard port 53, filtering out everything else.</li>
+<li><strong><code>-l</code></strong>: Forces standard output to be line-buffered. This is a crucial detail for terminal work because it flushes output line by line as packets arrive, allowing you to pipe the results into other tools instantly.</li>
+</ul>
+<h2>Reading the Real Output</h2>
+<p>When you run the command, your terminal will start streaming live DNS queries and responses like this:</p>
+<pre><code>12:45:01.123456 IP 192.168.1.50.54321 &gt; 8.8.8.8.53: 1+ A? evil.com?
+12:45:01.125678 IP 8.8.8.8.53 &gt; 192.168.1.50.54321: 46 1/0/0 A 1.2.3.4
+12:45:02.987654 IP 192.168.1.50.12345 &gt; 8.8.8.8.53: 2+ A? malware.net?
+12:45:03.111222 IP 192.168.1.50.9999 &gt; 8.8.8.8.53: 3+ A? update.corp?</code></pre>
+<p>As a defender, you want to spot immediate anomalies in this stream. Look for suspicious, randomly generated domains associated with DGA (Domain Generation Algorithm) malware, queries hitting external public resolvers directly from servers that should only use internal DNS, or unexpected frequency spikes from a single internal IP address. Seeing the source IP (<code>192.168.1.50</code>) paired with the exact requested record (<code>evil.com?</code>) gives you an instant indicator of compromise to take back to your host-level logs.</p>
+<h2>Common Mistakes &amp; Pro Tip</h2>
+<p>One common operational gotcha is forgetting to check your active network interface name. If <code>eth0</code> does not exist on your modern Linux distribution, <code>tcpdump</code> will throw an error and exit; run <code>ip link</code> first to confirm your interface name. Another pitfall is running the command over an SSH session without screen or tmux while connected to the same interface you are troubleshooting—you might accidentally capture your own remote management traffic and flood your terminal.</p>
+<p><strong>Pro Tip:</strong> Because we included the <code>-l</code> flag for line-buffering, you can pipe stdout directly into <code>grep</code> to instantly filter suspicious domains on the fly. Try running <code>sudo tcpdump -i eth0 -nn -s0 &#x27;port 53&#x27; -l | grep --line-buffered -i -E &quot;evil|malware&quot;</code> to build your own lightweight, zero-install network intrusion detection feed right in your shell.</p>
+<p>Stay sharp, and keep building better terminal workflows. Catch you on the next one from <code>@infosec97</code>.</p>
+      <div class="cta-box">
+        <strong>Enjoyed this breakdown?</strong> Follow <strong>@infosec97</strong> for daily Kali Linux one-liners, live CVE alerts, and cybersecurity playbooks.
+      </div>
+    </article>
+    <footer>Published automatically with GitHub Pages • @infosec97</footer>
+  </div>
+</body>
+</html>
