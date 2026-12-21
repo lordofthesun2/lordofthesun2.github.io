@@ -1,5 +1,15 @@
 [
   {
+    "slug": "20261221_01_cyber_news_critical_keycloak_flaw_report",
+    "title": "CYBER NEWS: Critical Keycloak Flaw Exploited",
+    "category": "CRITICAL CVE",
+    "date": "2026-12-21",
+    "pub_rfc": "Mon, 21 Dec 2026 09:25:24 +0000",
+    "image": "assets/20261221_01_cyber_news_critical_keycloak_flaw_report.png",
+    "handle": "@infosec97",
+    "body_html": "<h1>CRITICAL Security Alert: Critical Keycloak Flaw Exploited (CYBER NEWS)</h1>\n<p><em>A quick breakdown of CYBER NEWS (CVSS 9.3/10), who is affected, and how IT teams should patch today.</em></p>\n<p><strong>Suggested Medium Tags (max 5):</strong> <code>Cybersecurity, InfoSec, Vulnerability, Security News, DevSecOps</code></p>\n<p><strong>Suggested Cover Image:</strong> Upload <code>carousel_3x4/slide_01.png</code> from this bundle.</p>\n<h2>Executive Summary</h2>\n<p>&gt; <em>[Add 2\u20133 sentences with your own perspective on why this alert matters for enterprise or homelab admins before publishing on Medium.]</em></p>\n<ul>\n<li><strong>Identifier:</strong> <code>CYBER NEWS</code></li>\n<li><strong>Severity:</strong> <code>CRITICAL</code> (CVSS <code>9.3 / 10.0</code>)</li>\n<li><strong>Affected Target:</strong> BleepingComputer \u2014 CYBER NEWS</li>\n<li><strong>Official Advisory:</strong> <a href=\"https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/\" target=\"_blank\" rel=\"noopener\">https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/</a></li>\n</ul>\n<h2>What Happened</h2>\n<p>A critical Keycloak authentication bypass vulnerability is reportedly being exploited in attacks, allowing threat actors to take over user accounts, including administrators&#x27; accounts, without knowing their passwords or completing multi-factor authentication (MFA). [...]</p>\n<h2>Immediate Remediation Steps</h2>\n<ul>\n<li>Check vendor advisories, patch affected systems, and review detection logs.</li>\n<li>Restrict management ports and admin interfaces to VPN or allowlisted IPs.</li>\n<li>Review authentication and outbound network logs for signs of exploitation.</li>\n</ul>\n<p><em>Stay patched and follow <strong>@infosec97</strong> for daily cybersecurity alerts &amp; Linux defense tips.</em></p>\n<p>Publishing reminder: Add your own analysis before placing behind the Medium Partner Program paywall per Medium&#x27;s AI content policy.</p>"
+  },
+  {
     "slug": "20261221_01_tcpdump_hunt_live_dns_queries_instantly",
     "title": "Hunt live DNS queries instantly!",
     "category": "NETWORKING",
