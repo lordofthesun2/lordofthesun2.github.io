@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Audit TLS/SSL endpoints instantly! | @infosec97</title>
+  <style>
+:root { --bg:#070b14; --card:#101829; --border:#243456; --text:#eef4ff; --muted:#97abc9; --accent:#00e5ff; --accent2:#ffcc00; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.72; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.wrap { max-width:860px; margin:0 auto; padding:28px 20px 64px; }
+header { border-bottom:1px solid var(--border); padding-bottom:20px; margin-bottom:32px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+.brand { font-size:1.35rem; font-weight:800; color:var(--text); letter-spacing:-0.02em; }
+.brand span { color:var(--accent); }
+.nav a { margin-left:18px; font-size:0.95rem; color:var(--muted); }
+.nav a:hover { color:var(--accent); }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:22px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:16px; overflow:hidden; transition:transform .15s,border-color .15s; display:flex; flex-direction:column; }
+.card:hover { transform:translateY(-3px); border-color:var(--accent); }
+.card img { width:100%; height:190px; object-fit:cover; background:#050810; }
+.card-body { padding:18px 20px 22px; flex:1; display:flex; flex-direction:column; }
+.pill { display:inline-block; font-size:0.75rem; font-weight:700; text-transform:uppercase; padding:4px 10px; border-radius:99px; background:rgba(0,229,255,.12); color:var(--accent); margin-bottom:10px; width:fit-content; }
+.card h2 { margin:0 0 8px; font-size:1.18rem; line-height:1.35; }
+.meta { font-size:0.84rem; color:var(--muted); margin-top:auto; padding-top:12px; }
+article h1 { font-size:2.1rem; line-height:1.25; margin:8px 0 14px; }
+article h2 { font-size:1.38rem; margin:30px 0 12px; color:var(--accent); }
+article p { margin:0 0 16px; color:#dce6f7; }
+article ul, article ol { margin:0 0 18px; padding-left:24px; color:#dce6f7; }
+article li { margin-bottom:8px; }
+pre { background:#050810; border:1px solid var(--border); border-radius:12px; padding:16px 18px; overflow-x:auto; font-size:0.93rem; line-height:1.55; }
+code { font-family:'JetBrains Mono','Fira Code',ui-monospace,monospace; color:#7cffb2; }
+p code, li code { background:#152038; padding:2px 6px; border-radius:6px; font-size:0.9em; }
+.hero-img { width:100%; max-height:460px; object-fit:contain; border-radius:14px; border:1px solid var(--border); margin:16px 0 26px; background:#050810; }
+.cta-box { margin-top:36px; padding:22px 24px; background:linear-gradient(135deg,rgba(0,229,255,.10),rgba(168,85,247,.10)); border:1px solid var(--accent); border-radius:16px; }
+footer { margin-top:52px; padding-top:20px; border-top:1px solid var(--border); color:var(--muted); font-size:0.86rem; text-align:center; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="../index.html">INFOSEC97 <span>SECURITY</span></a>
+      <nav class="nav"><a href="../index.html">All Posts</a><a href="../feed.xml">RSS</a></nav>
+    </header>
+    <article>
+      <span class="pill">SECURITY • 2026-12-22</span>
+      <img class="hero-img" src="../assets/20261222_01_testssl_sh_audit_tls_ssl_endpoints_instant.png" alt="Audit TLS/SSL endpoints instantly!">
+      <h1>Stop Guessing Your TLS Configurations: Fast SSL Auditing From the Terminal</h1>
+<p><em>Tags: Cybersecurity, InfoSec, Kali Linux, Linux, Security</em></p>
+<p>We have all been there: staring at a freshly deployed web application, wondering if the default Nginx or Apache TLS configuration is leaking something embarrassing. The usual reflex is to spin up a heavy web-based scanner or click through a dozen browser warnings just to check a certificate chain. It is tedious, slow, and completely pulls you out of your terminal workflow when you just want a straight answer.</p>
+<p>Worse, relying on a naive browser check only tells you if the handshake succeeds. It completely misses weak cipher suites, missing transport security headers, or lingering protocol bugs hidden under the hood. When you are managing dozens of endpoints or verifying a staging environment during a late-night deployment, you need raw, unfiltered data straight to your console without the GUI overhead.</p>
+<h2>The One-Liner</h2>
+<p>Skip the bloat and run this directly in your terminal to target a specific host with filtered severity checks:</p>
+<pre><code>testssl.sh --severity MEDIUM --bugs example.com</code></pre>
+<h2>What Each Flag Actually Does</h2>
+<ul>
+<li>  <code>--severity MEDIUM</code>: Filters the output to show only findings at or above the medium risk level. This keeps your terminal clean and saves you from scrolling through pages of informational cipher lists when you are hunting for actual configuration flaws.</li>
+<li>  <code>--bugs</code>: Instructs the script to run checks for common protocol implementation bugs and historical vulnerabilities (like Heartbleed or ROBOT) that standard connection tests usually gloss over.</li>
+</ul>
+<h2>Reading the Real Output</h2>
+<p>When you run the command against a misconfigured endpoint, the output gives you an immediate breakdown of protocol health and missing hardening features:</p>
+<pre><code>Testing all TLS/SSL cipher suites and protocol versions...
+ - TLS 1.3 : supported
+ - Vulnerable to Heartbleed : NOT ok (Vulnerable)
+ - Strict Transport Security (HSTS) : missing
+ - Done. 1 medium risk vulnerability found.</code></pre>
+<p>As a defender, a few glaring anomalies immediately jump out here. Even though modern TLS 1.3 is supported, the presence of a critical historical vulnerability like Heartbleed means the underlying OpenSSL library on the target server is dangerously outdated. Combined with the missing Strict Transport Security (HSTS) header, a client connecting to this domain is vulnerable to subtle downgrade attacks and traffic interception right out of the gate.</p>
+<h2>Common Mistakes &amp; Pro Tip</h2>
+<p>A classic trap is running a full, unfiltered <code>testssl.sh</code> scan against a production target without setting severity filters. You end up drowning in hundreds of lines of low-priority cipher strings, making it easy to miss critical implementation bugs buried at the bottom. Always scope your scans using severity flags if you need quick, actionable triage.</p>
+<p><strong>Pro Tip:</strong> Regularly scan your public-facing endpoints to catch weak ciphers and missing headers before external attackers do.</p>
+<p>Stay sharp out there, and catch you on the next one. — <code>@infosec97</code></p>
+      <div class="cta-box">
+        <strong>Enjoyed this breakdown?</strong> Follow <strong>@infosec97</strong> for daily Kali Linux one-liners, live CVE alerts, and cybersecurity playbooks.
+      </div>
+    </article>
+    <footer>Published automatically with GitHub Pages • @infosec97</footer>
+  </div>
+</body>
+</html>
