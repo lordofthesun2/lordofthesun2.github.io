@@ -1,5 +1,15 @@
 [
   {
+    "slug": "20261222_concept_explained_6_network_ports_every_",
+    "title": "6 Network Ports Every IT Engineer Must Know",
+    "category": "CONCEPT EXPLAINED",
+    "date": "2026-12-22",
+    "pub_rfc": "Tue, 22 Dec 2026 14:32:54 +0000",
+    "image": "assets/20261222_concept_explained_6_network_ports_every_.png",
+    "handle": "@infosec97",
+    "body_html": "<h1>6 Network Ports Every IT Engineer Must Know</h1>\n<p><em>Memorize these for networking, firewalls &amp; interviews</em></p>\n<p>If you&#x27;ve ever tried learning this topic from a 40-page textbook, it&#x27;s easy to get lost in jargon. Here is the straightforward, practical breakdown you can actually remember and use on the job.</p>\n<h3>22 / 53 \u2014 SSH (22) &amp; DNS (53)</h3>\n<p>Port 22 handles secure remote Linux logins; Port 53 translates domain names to IPs.</p>\n<h3>80 / 443 \u2014 HTTP (80) &amp; HTTPS (443)</h3>\n<p>Port 80 is plain web traffic; Port 443 is encrypted TLS web traffic.</p>\n<h3>3389 \u2014 RDP (Windows Remote)</h3>\n<p>Never expose Port 3389 directly to the internet\u2014put it behind a VPN.</p>\n<h3>3306 / 5432 \u2014 MySQL &amp; PostgreSQL</h3>\n<p>Database ports should bind to localhost or private subnets only.</p>\n<h2>The Bottom Line</h2>\n<p>Every open port is an attack surface\u2014close anything you do not actively need.</p>\n<p><em>Follow <strong>@infosec97</strong> for daily hands-on Linux tips, live CVE alerts, and plain-English cybersecurity guides.</em></p>"
+  },
+  {
     "slug": "20261222_01_cve_2026_145459_apple_patches_iphone_zer",
     "title": "CVE-2026-145459: CRITICAL APPLE ZERO-DAY ALERT",
     "category": "CRITICAL CVE",
