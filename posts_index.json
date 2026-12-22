@@ -1,5 +1,15 @@
 [
   {
+    "slug": "20261222_01_cve_2026_145459_apple_patches_iphone_zer",
+    "title": "CVE-2026-145459: CRITICAL APPLE ZERO-DAY ALERT",
+    "category": "CRITICAL CVE",
+    "date": "2026-12-22",
+    "pub_rfc": "Tue, 22 Dec 2026 09:10:46 +0000",
+    "image": "assets/20261222_01_cve_2026_145459_apple_patches_iphone_zer.png",
+    "handle": "@infosec97",
+    "body_html": "<h1>CRITICAL Security Alert: CRITICAL APPLE ZERO-DAY ALERT (CVE-2026-145459)</h1>\n<p><em>A quick breakdown of CVE-2026-145459 (CVSS 9.3/10), who is affected, and how IT teams should patch today.</em></p>\n<p><strong>Suggested Medium Tags (max 5):</strong> <code>Cybersecurity, InfoSec, Vulnerability, Security News, DevSecOps</code></p>\n<p><strong>Suggested Cover Image:</strong> Upload <code>carousel_3x4/slide_01.png</code> from this bundle.</p>\n<h2>Executive Summary</h2>\n<p>&gt; <em>[Add 2\u20133 sentences with your own perspective on why this alert matters for enterprise or homelab admins before publishing on Medium.]</em></p>\n<ul>\n<li><strong>Identifier:</strong> <code>CVE-2026-145459</code></li>\n<li><strong>Severity:</strong> <code>CRITICAL</code> (CVSS <code>9.3 / 10.0</code>)</li>\n<li><strong>Affected Target:</strong> The Hacker News \u2014 CVE-2026-145459</li>\n<li><strong>Official Advisory:</strong> <a href=\"https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html\" target=\"_blank\" rel=\"noopener\">https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html</a></li>\n</ul>\n<h2>What Happened</h2>\n<p>Apple on Monday released a new version of iOS and iPadOS to address a security flaw that it said may have been exploited in sophisticated attacks. The vulnerability, tracked as CVE-2026-145459 (CVSS score: 7.0), impacts MobileBackup and could allow arbitrary code execution when processing a maliciously crafted SQLite d</p>\n<h2>Immediate Remediation Steps</h2>\n<ul>\n<li>Check vendor advisories, patch affected systems, and review detection logs.</li>\n<li>Restrict management ports and admin interfaces to VPN or allowlisted IPs.</li>\n<li>Review authentication and outbound network logs for signs of exploitation.</li>\n</ul>\n<p><em>Stay patched and follow <strong>@infosec97</strong> for daily cybersecurity alerts &amp; Linux defense tips.</em></p>\n<p>Publishing reminder: Add your own analysis before placing behind the Medium Partner Program paywall per Medium&#x27;s AI content policy.</p>"
+  },
+  {
     "slug": "20261222_01_testssl_sh_audit_tls_ssl_endpoints_instant",
     "title": "Audit TLS/SSL endpoints instantly!",
     "category": "SECURITY",
