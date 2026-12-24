@@ -1,5 +1,15 @@
 [
   {
+    "slug": "20261224_01_cyber_news_microsoft_warns_of_unpatched_",
+    "title": "CYBER NEWS: CRITICAL WINDOWS SMB FLAW UNPATCHED",
+    "category": "CRITICAL CVE",
+    "date": "2026-12-24",
+    "pub_rfc": "Thu, 24 Dec 2026 09:12:51 +0000",
+    "image": "assets/20261224_01_cyber_news_microsoft_warns_of_unpatched_.png",
+    "handle": "@infosec97",
+    "body_html": "<h1>CRITICAL Security Alert: CRITICAL WINDOWS SMB FLAW UNPATCHED (CYBER NEWS)</h1>\n<p><em>A quick breakdown of CYBER NEWS (CVSS 9.3/10), who is affected, and how IT teams should patch today.</em></p>\n<p><strong>Suggested Medium Tags (max 5):</strong> <code>Cybersecurity, InfoSec, Vulnerability, Security News, DevSecOps</code></p>\n<p><strong>Suggested Cover Image:</strong> Upload <code>carousel_3x4/slide_01.png</code> from this bundle.</p>\n<h2>Executive Summary</h2>\n<p>&gt; <em>[Add 2\u20133 sentences with your own perspective on why this alert matters for enterprise or homelab admins before publishing on Medium.]</em></p>\n<ul>\n<li><strong>Identifier:</strong> <code>CYBER NEWS</code></li>\n<li><strong>Severity:</strong> <code>CRITICAL</code> (CVSS <code>9.3 / 10.0</code>)</li>\n<li><strong>Affected Target:</strong> The Hacker News \u2014 CYBER NEWS</li>\n<li><strong>Official Advisory:</strong> <a href=\"https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html\" target=\"_blank\" rel=\"noopener\">https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html</a></li>\n</ul>\n<h2>What Happened</h2>\n<p>Windows 11 and Windows Server carry an unpatched flaw in SMB signing, the protection meant to stop file-sharing traffic from being tampered with in transit, Microsoft warned yesterday. An attacker who can intercept a session signed with the AES-GMAC algorithm could forge session traffic and read, change, or delete any files the signed-in user can access, without having an account on the server.</p>\n<h2>Immediate Remediation Steps</h2>\n<ul>\n<li>Check vendor advisories, patch affected systems, and review detection logs.</li>\n<li>Restrict management ports and admin interfaces to VPN or allowlisted IPs.</li>\n<li>Review authentication and outbound network logs for signs of exploitation.</li>\n</ul>\n<p><em>Stay patched and follow <strong>@infosec97</strong> for daily cybersecurity alerts &amp; Linux defense tips.</em></p>\n<p>Publishing reminder: Add your own analysis before placing behind the Medium Partner Program paywall per Medium&#x27;s AI content policy.</p>"
+  },
+  {
     "slug": "20261224_01_ssh_block_brute_force_attacks_instantly_wi",
     "title": "Block brute-force attacks instantly with SSH!",
     "category": "NETWORKING",
