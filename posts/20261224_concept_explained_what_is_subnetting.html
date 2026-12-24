@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>What is Subnetting? | @infosec97</title>
+  <style>
+:root { --bg:#070b14; --card:#101829; --border:#243456; --text:#eef4ff; --muted:#97abc9; --accent:#00e5ff; --accent2:#ffcc00; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.72; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.wrap { max-width:860px; margin:0 auto; padding:28px 20px 64px; }
+header { border-bottom:1px solid var(--border); padding-bottom:20px; margin-bottom:32px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+.brand { font-size:1.35rem; font-weight:800; color:var(--text); letter-spacing:-0.02em; }
+.brand span { color:var(--accent); }
+.nav a { margin-left:18px; font-size:0.95rem; color:var(--muted); }
+.nav a:hover { color:var(--accent); }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:22px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:16px; overflow:hidden; transition:transform .15s,border-color .15s; display:flex; flex-direction:column; }
+.card:hover { transform:translateY(-3px); border-color:var(--accent); }
+.card img { width:100%; height:190px; object-fit:cover; background:#050810; }
+.card-body { padding:18px 20px 22px; flex:1; display:flex; flex-direction:column; }
+.pill { display:inline-block; font-size:0.75rem; font-weight:700; text-transform:uppercase; padding:4px 10px; border-radius:99px; background:rgba(0,229,255,.12); color:var(--accent); margin-bottom:10px; width:fit-content; }
+.card h2 { margin:0 0 8px; font-size:1.18rem; line-height:1.35; }
+.meta { font-size:0.84rem; color:var(--muted); margin-top:auto; padding-top:12px; }
+article h1 { font-size:2.1rem; line-height:1.25; margin:8px 0 14px; }
+article h2 { font-size:1.38rem; margin:30px 0 12px; color:var(--accent); }
+article p { margin:0 0 16px; color:#dce6f7; }
+article ul, article ol { margin:0 0 18px; padding-left:24px; color:#dce6f7; }
+article li { margin-bottom:8px; }
+pre { background:#050810; border:1px solid var(--border); border-radius:12px; padding:16px 18px; overflow-x:auto; font-size:0.93rem; line-height:1.55; }
+code { font-family:'JetBrains Mono','Fira Code',ui-monospace,monospace; color:#7cffb2; }
+p code, li code { background:#152038; padding:2px 6px; border-radius:6px; font-size:0.9em; }
+.hero-img { width:100%; max-height:460px; object-fit:contain; border-radius:14px; border:1px solid var(--border); margin:16px 0 26px; background:#050810; }
+.cta-box { margin-top:36px; padding:22px 24px; background:linear-gradient(135deg,rgba(0,229,255,.10),rgba(168,85,247,.10)); border:1px solid var(--accent); border-radius:16px; }
+footer { margin-top:52px; padding-top:20px; border-top:1px solid var(--border); color:var(--muted); font-size:0.86rem; text-align:center; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="../index.html">INFOSEC97 <span>SECURITY</span></a>
+      <nav class="nav"><a href="../index.html">All Posts</a><a href="../feed.xml">RSS</a></nav>
+    </header>
+    <article>
+      <span class="pill">CONCEPT EXPLAINED • 2026-12-24</span>
+      <img class="hero-img" src="../assets/20261224_concept_explained_what_is_subnetting.png" alt="What is Subnetting?">
+      <p>Hey there! Grab your coffee and pull up a chair. Let&#x27;s talk about a networking concept that terrifies most junior engineers when they first see it: <strong>Subnetting</strong>.</p>
+<p>If you&#x27;ve ever stared at a subnet mask like <code>255.255.255.192</code> and felt your brain quietly shut down, you&#x27;re not alone. We&#x27;ve all been there. It looks like a secret code, and textbooks love to throw binary math at you until your eyes cross. But once you realize it&#x27;s just a way to organize digital traffic, it finally clicks.</p>
+<p>Here is how breaking big networks into smaller manageable pieces actually works.</p>
+<h3>01: The Problem</h3>
+<p>Imagine throwing a massive, company-wide party in one giant room with no walls. Everyone is talking at once, the noise is deafening, and trying to find the one person you actually need to speak with is a nightmare.</p>
+<p>That’s what happens when you dump thousands of devices onto a single, flat network. Every single computer constantly shouts out &quot;broadcast messages&quot; to the whole room, demanding attention. Traffic gets congested, performance crawls, and troubleshooting a single issue becomes nearly impossible. You need a better layout.</p>
+<h3>02: The Solution</h3>
+<p>This is where subnetting comes to the rescue. Think of subnetting as putting up drywall and building offices inside that giant open room.</p>
+<p>Instead of having one massive network where every device sees every piece of traffic, subnetting splits that single network address into multiple smaller, self-contained sub-networks. The finance department gets their own quiet office, engineering gets theirs, and guest Wi-Fi stays completely locked away in the corner.</p>
+<h3>03: How It Works</h3>
+<p>So, how do we actually build those walls? Under the hood, an IP address is split into two parts: the network portion (which building you&#x27;re in) and the host portion (your specific desk inside that building).</p>
+<p>When you subnet, you steal bits from the host portion and flip them over to the network side. By borrowing just a couple of bits, you suddenly create brand-new network IDs.</p>
+<p>Here&#x27;s a quick mental trick. Think of it like area codes. If a whole city shares one area code, local calling gets chaotic. But if you carve the city into distinct neighborhoods with their own prefixes, routing mail and phone calls becomes infinitely easier. That &quot;prefix shift&quot; is all a subnet mask is doing.</p>
+<h3>04: Main Benefits</h3>
+<p>Why go through the trouble of slicing up your IP addresses? Three massive reasons:</p>
+<ol>
+<li><strong>Performance:</strong> You shrink the size of broadcast domains. When devices stop shouting across the entire company, network congestion drops instantly.</li>
+<li><strong>Security:</strong> If an attacker compromises a laptop on the guest Wi-Fi sub-network, they can&#x27;t automatically wander into the database sub-network. You&#x27;ve built firewalls and boundaries.</li>
+<li><strong>Manageability:</strong> It&#x27;s way easier to track down a rogue device or troubleshoot a connectivity drop when you know it lives in Subnet B instead of wandering around a pool of 10,000 random IPs.</li>
+</ol>
+<h3>Common Mistake to Watch Out For</h3>
+<p>The biggest trap junior engineers fall into is forgetting about the network ID and the broadcast address. When you slice up a subnet, you <em>always</em> lose two addresses per block: the very first address (which names the network itself) and the very last address (which broadcasts to everyone in that subnet). Don&#x27;t try to assign those to actual servers, or your configs will break in weird, frustrating ways!</p>
+<p>***</p>
+<p>Subnetting organizes IP addresses to make networks faster and more secure.</p>
+<p>Got questions about CIDR notation or want to practice carving up a <code>/24</code> network? Drop a comment or reach out over on <code>@infosec97</code>!</p>
+      <div class="cta-box">
+        <strong>Enjoyed this breakdown?</strong> Follow <strong>@infosec97</strong> for daily Kali Linux one-liners, live CVE alerts, and cybersecurity playbooks.
+      </div>
+    </article>
+    <footer>Published automatically with GitHub Pages • @infosec97</footer>
+  </div>
+</body>
+</html>
