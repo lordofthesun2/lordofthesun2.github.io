@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Find heavy memory hogs instantly! | @infosec97</title>
+  <style>
+:root { --bg:#070b14; --card:#101829; --border:#243456; --text:#eef4ff; --muted:#97abc9; --accent:#00e5ff; --accent2:#ffcc00; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.72; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.wrap { max-width:860px; margin:0 auto; padding:28px 20px 64px; }
+header { border-bottom:1px solid var(--border); padding-bottom:20px; margin-bottom:32px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+.brand { font-size:1.35rem; font-weight:800; color:var(--text); letter-spacing:-0.02em; }
+.brand span { color:var(--accent); }
+.nav a { margin-left:18px; font-size:0.95rem; color:var(--muted); }
+.nav a:hover { color:var(--accent); }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:22px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:16px; overflow:hidden; transition:transform .15s,border-color .15s; display:flex; flex-direction:column; }
+.card:hover { transform:translateY(-3px); border-color:var(--accent); }
+.card img { width:100%; height:190px; object-fit:cover; background:#050810; }
+.card-body { padding:18px 20px 22px; flex:1; display:flex; flex-direction:column; }
+.pill { display:inline-block; font-size:0.75rem; font-weight:700; text-transform:uppercase; padding:4px 10px; border-radius:99px; background:rgba(0,229,255,.12); color:var(--accent); margin-bottom:10px; width:fit-content; }
+.card h2 { margin:0 0 8px; font-size:1.18rem; line-height:1.35; }
+.meta { font-size:0.84rem; color:var(--muted); margin-top:auto; padding-top:12px; }
+article h1 { font-size:2.1rem; line-height:1.25; margin:8px 0 14px; }
+article h2 { font-size:1.38rem; margin:30px 0 12px; color:var(--accent); }
+article p { margin:0 0 16px; color:#dce6f7; }
+article ul, article ol { margin:0 0 18px; padding-left:24px; color:#dce6f7; }
+article li { margin-bottom:8px; }
+pre { background:#050810; border:1px solid var(--border); border-radius:12px; padding:16px 18px; overflow-x:auto; font-size:0.93rem; line-height:1.55; }
+code { font-family:'JetBrains Mono','Fira Code',ui-monospace,monospace; color:#7cffb2; }
+p code, li code { background:#152038; padding:2px 6px; border-radius:6px; font-size:0.9em; }
+.hero-img { width:100%; max-height:460px; object-fit:contain; border-radius:14px; border:1px solid var(--border); margin:16px 0 26px; background:#050810; }
+.cta-box { margin-top:36px; padding:22px 24px; background:linear-gradient(135deg,rgba(0,229,255,.10),rgba(168,85,247,.10)); border:1px solid var(--accent); border-radius:16px; }
+footer { margin-top:52px; padding-top:20px; border-top:1px solid var(--border); color:var(--muted); font-size:0.86rem; text-align:center; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="../index.html">INFOSEC97 <span>SECURITY</span></a>
+      <nav class="nav"><a href="../index.html">All Posts</a><a href="../feed.xml">RSS</a></nav>
+    </header>
+    <article>
+      <span class="pill">LINUX • 2026-12-26</span>
+      <img class="hero-img" src="../assets/20261226_01_awk_find_heavy_memory_hogs_instantly.png" alt="Find heavy memory hogs instantly!">
+      <h1>Instant Memory Triage: Finding Heavy Hogs from the CLI</h1>
+<p><em>Tags: Linux, Sysadmin, Command Line, DevOps, Cybersecurity</em></p>
+<p>Picture the scenario: your alerting channel lights up because a production node is crawling, swap usage is spiking, and the web app is timing out. You SSH into the box, type <code>top</code> or <code>htop</code>, and end up staring at a chaotic, flickering wall of data while you try to mentally sort processes under pressure. Interactive tools are great for general monitoring, but when you need to grab the state of a struggling system immediately—especially if you&#x27;re scripting an incident response checklist or working over a sluggish SSH connection—they just waste precious seconds.</p>
+<p>The naive approach is running <code>ps aux</code> and piping it into <code>less</code>, only to spend a minute scrolling through hundreds of background services, kernel threads, and idle daemons. You do not need to see every sleeping process on the machine when a rogue memory leak is taking down the kernel OOM killer. You need a fast, precise one-liner that cuts straight to the noise and hands you the exact culprits on a silver platter.</p>
+<h2>The One-Liner</h2>
+<p>Here is the fastest way to isolate the top memory consumers on any Linux host without opening an interactive viewer:</p>
+<pre><code>ps aux --sort=-%mem | awk &#x27;NR&lt;=6{print $1, $4, $11}&#x27;</code></pre>
+<h2>What Each Flag Actually Does</h2>
+<p>This command chains together standard process listing with stream processing to output a clean, readable leaderboard:</p>
+<ul>
+<li><strong><code>ps aux</code></strong>: Captures a snapshot of all running processes across all users on the system using BSD-style syntax.</li>
+<li><strong><code>--sort=-%mem</code></strong>: Tells <code>ps</code> to sort the entire process list by resident memory consumption in descending order (the minus sign flips the sort, putting the highest consumers at the top).</li>
+<li><strong><code>awk &#x27;NR&lt;=6{print $1, $4, $11}&#x27;</code></strong>: Filters the incoming stream. <code>NR&lt;=6</code> ensures that only the header row plus the top five processes make it through. The <code>print</code> statement isolates field <code>$1</code> (the owner/user), field <code>$4</code> (the percentage of RAM used), and field <code>$11</code> (the command binary).</li>
+</ul>
+<h2>Reading the Real Output</h2>
+<p>When you run the command on a busy server, the output looks clean and structured:</p>
+<pre><code>USER %MEM COMMAND
+root  14.2 /usr/bin/dockerd
+mysql  8.5 /usr/sbin/mysqld
+www-data 4.1 /usr/sbin/apache2
+root  2.3 /usr/bin/containerd
+ubuntu 1.2 /lib/systemd/systemd</code></pre>
+<p>As a defender or system administrator, look past the expected system services and hunt for anomalies. If you see an unexpected user running a high-memory process, a randomized binary path in the command field, or an unknown child process spawned by a web server, you have an immediate indicator of compromise or resource abuse. Spotting an unauthorized cryptocurrency miner or an abused database instance takes less than a second when the noise is stripped away.</p>
+<h2>Common Mistakes &amp; Pro Tip</h2>
+<p>A common mistake when running this command is forgetting that <code>--sort</code> is resource-specific. If your load average is through the roof but RAM usage is totally fine, sorting by memory won&#x27;t help you find the runaway process causing the CPU saturation.</p>
+<p>Another gotcha is relying on field <code>$11</code> for truncated paths. If a command was invoked with long argument strings, <code>ps</code> might cut off the tail end of the path, requiring a quick <code>pwdx</code> or <code>ls -l /proc/[PID]/exe</code> to find the actual binary on disk.</p>
+<p><strong>Pro Tip:</strong> Swap the sort metric on the fly to hunt down runaway CPU thieves instead of memory hogs:</p>
+<pre><code>ps aux --sort=-%cpu | awk &#x27;NR&lt;=6{print $1, $3, $11}&#x27;</code></pre>
+<p><em>(Note: we also changed <code>$4</code> to <code>$3</code> here to grab the CPU percentage column instead of memory).</em></p>
+<p>Stay sharp, and catch you in the next tip. — @infosec97</p>
+      <div class="cta-box">
+        <strong>Enjoyed this breakdown?</strong> Follow <strong>@infosec97</strong> for daily Kali Linux one-liners, live CVE alerts, and cybersecurity playbooks.
+      </div>
+    </article>
+    <footer>Published automatically with GitHub Pages • @infosec97</footer>
+  </div>
+</body>
+</html>
