@@ -1,5 +1,15 @@
 [
   {
+    "slug": "20261226_01_cyber_news_interpol_led_cyber_fraud_oper",
+    "title": "CYBER NEWS: $142M Seized in Cyber Fraud",
+    "category": "CRITICAL CVE",
+    "date": "2026-12-26",
+    "pub_rfc": "Sat, 26 Dec 2026 09:01:21 +0000",
+    "image": "assets/20261226_01_cyber_news_interpol_led_cyber_fraud_oper.png",
+    "handle": "@infosec97",
+    "body_html": "<h1>CRITICAL Security Alert: $142M Seized in Cyber Fraud (CYBER NEWS)</h1>\n<p><em>A quick breakdown of CYBER NEWS (CVSS 9.3/10), who is affected, and how IT teams should patch today.</em></p>\n<p><strong>Suggested Medium Tags (max 5):</strong> <code>Cybersecurity, InfoSec, Vulnerability, Security News, DevSecOps</code></p>\n<p><strong>Suggested Cover Image:</strong> Upload <code>carousel_3x4/slide_01.png</code> from this bundle.</p>\n<h2>Executive Summary</h2>\n<p>&gt; <em>[Add 2\u20133 sentences with your own perspective on why this alert matters for enterprise or homelab admins before publishing on Medium.]</em></p>\n<ul>\n<li><strong>Identifier:</strong> <code>CYBER NEWS</code></li>\n<li><strong>Severity:</strong> <code>CRITICAL</code> (CVSS <code>9.3 / 10.0</code>)</li>\n<li><strong>Affected Target:</strong> The Hacker News \u2014 CYBER NEWS</li>\n<li><strong>Official Advisory:</strong> <a href=\"https://thehackernews.com/2026/12/interpol-led-cyber-fraud-operation.html\" target=\"_blank\" rel=\"noopener\">https://thehackernews.com/2026/12/interpol-led-cyber-fraud-operation.html</a></li>\n</ul>\n<h2>What Happened</h2>\n<p>A global law enforcement operation has led to the identification of 5,760 suspects and the seizure of about $142 million in assets as part of ongoing efforts to tackle cyber-enabled financial crime. The five-month-long effort, dubbed Operation HAECHI-VII, took place between July and November 2026 and targeted various k</p>\n<h2>Immediate Remediation Steps</h2>\n<ul>\n<li>Check vendor advisories, patch affected systems, and review detection logs.</li>\n<li>Restrict management ports and admin interfaces to VPN or allowlisted IPs.</li>\n<li>Review authentication and outbound network logs for signs of exploitation.</li>\n</ul>\n<p><em>Stay patched and follow <strong>@infosec97</strong> for daily cybersecurity alerts &amp; Linux defense tips.</em></p>\n<p>Publishing reminder: Add your own analysis before placing behind the Medium Partner Program paywall per Medium&#x27;s AI content policy.</p>"
+  },
+  {
     "slug": "20261226_01_awk_find_heavy_memory_hogs_instantly",
     "title": "Find heavy memory hogs instantly!",
     "category": "LINUX",
