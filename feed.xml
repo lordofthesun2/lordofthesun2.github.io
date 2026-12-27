@@ -1,5 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>@infosec97 Cybersecurity Blog</title><link>https://lordofthesun2.github.io</link><description>Daily Kali Linux CLI tips and live CVE breakdowns.</description><item><title>How TLS Handshake Works</title><link>https://lordofthesun2.github.io/posts/20261226_how_it_works_how_tls_handshake_works.html</link><guid isPermaLink="false">20261226_how_it_works_how_tls_handshake_works</guid><pubDate>Sat, 26 Dec 2026 13:47:53 +0000</pubDate><category>HOW IT WORKS</category><enclosure url="https://lordofthesun2.github.io/assets/20261226_how_it_works_how_tls_handshake_works.png" type="image/png" length="0" /><media:content url="https://lordofthesun2.github.io/assets/20261226_how_it_works_how_tls_handshake_works.png" medium="image" /><description><![CDATA[<p><img src="https://lordofthesun2.github.io/assets/20261226_how_it_works_how_tls_handshake_works.png" alt="How TLS Handshake Works" style="max-width:100%;height:auto;border-radius:10px;" /></p><p>Grab a coffee and pull up a chair. We talk about HTTPS every single day, but have you ever actually stopped to wonder what happens in those few milliseconds before that little padlock lights up in your browser?</p>
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>@infosec97 Cybersecurity Blog</title><link>https://lordofthesun2.github.io</link><description>Daily Kali Linux CLI tips and live CVE breakdowns.</description><item><title>Find secrets in CI/CD pipeline commits</title><link>https://lordofthesun2.github.io/posts/20261227_01_trufflehog_find_secrets_in_ci_cd_pipeline_.html</link><guid isPermaLink="false">20261227_01_trufflehog_find_secrets_in_ci_cd_pipeline_</guid><pubDate>Sun, 27 Dec 2026 04:18:09 +0000</pubDate><category>DEVOPS</category><enclosure url="https://lordofthesun2.github.io/assets/20261227_01_trufflehog_find_secrets_in_ci_cd_pipeline_.png" type="image/png" length="0" /><media:content url="https://lordofthesun2.github.io/assets/20261227_01_trufflehog_find_secrets_in_ci_cd_pipeline_.png" medium="image" /><description><![CDATA[<p><img src="https://lordofthesun2.github.io/assets/20261227_01_trufflehog_find_secrets_in_ci_cd_pipeline_.png" alt="Find secrets in CI/CD pipeline commits" style="max-width:100%;height:auto;border-radius:10px;" /></p><h1>Stop Leaking AWS Keys in Your Recent Git Commits</h1>
+<p><em>Tags: DevOps, DevSecOps, Linux, Cloud Security, Software Engineering</em></p>
+<p>We’ve all been there: you’re rushing to push a hotfix, hastily throwing together a local config file to test an integration, and <code>git add .</code> swallows things it shouldn&#x27;t. Even if you catch it on the next commit and revert the file, that raw credential is still sitting comfortably in your local <code>.git</code> history, waiting for someone to run a casual log inspection.</p>
+<p>The naive fix is running a generic <code>git log -p</code> and manually hunting through diffs line by line, or piping raw regex into <code>grep</code>. That approach wastes hours wading through noise, false positives, and encrypted tokens that look like secrets but are actually just harmless hashes. You need a fast, deterministic way to parse recent history and verify whether a discovered key is actually live.</p>
+<h2>The One-Liner</h2>
+<p>Here is the exact command to scan your recent local history for active secrets:</p>
+<pre><code>trufflehog git file://. --since-commit HEAD~5 --only-verified</code></pre>
+<h2>What Each Flag Actually Does</h2>
+<ul>
+<li><code>git</code>: Tells TruffleHog to target a local Git repository source history rather than a remote URL or an S3 bucket.</li>
+<li><code>file://.</code>: Specifies the exact path to scan—in this case, the current working directory as a local file URI.</li>
+<li><code>--since-commit HEAD~5</code>: Limits the scanning depth to the last five commits, keeping execution fast and focused entirely on your immediate working history.</li>
+<li><code>--only-verified</code>: Filters out the massive wall of false positives by actively testing discovered credentials against their respective APIs to confirm if they are actually active.</li>
+</ul>
+<h2>Reading the Real Output</h2>
+<p>When you run the command against a dirty repository history, the scanner processes the target window and outputs results like this:</p>
+<pre><code>Initializing TruffleHog scanner...
+Analyzing commits: HEAD~5 to HEAD
+Dectector Type: AWS
+Status: VERIFIED (Active credentials found)
+File: config/aws.env:12
+Scan complete. 1 verified secret exposed!</code></pre>
+<p>As a defender or developer, two critical indicators should immediately demand your attention here. First, the detector flags the exact file path and line number (<code>config/aws.env:12</code>), telling you precisely where the leak originated in your source tree. Second, the <code>Status: VERIFIED</code> flag means this isn&#x27;t just a string matching a random regex pattern; the tool validated the key against the actual infrastructure provider, confirming an active vulnerability that needs immediate rotation.</p>
+<h2>Common Mistakes &amp; Pro Tip</h2>
+<p>The biggest trap when dealing with leaked credentials is simply deleting the file in a new commit and pushing again. Remember that Git preserves history: deleting a file in HEAD doesn&#x27;t scrub it from <code>HEAD~1</code> or <code>HEAD~5</code>. If an attacker has read access to your repository, they can walk the commit log and extract the secret anyway. You must revoke and rotate any compromised credential immediately, then rewrite your history if necessary.</p>
+<p><strong>Pro Tip:</strong> Run TruffleHog as a pre-commit hook or CI pipeline gate to block leaked API keys early, stopping bad commits from ever reaching a shared remote repository.</p>
+<p>Catch you on the next one, <code>@infosec97</code>.</p><div style="margin:24px 0;padding:16px 20px;background:#0d1424;color:#eef4ff;border-left:4px solid #00e5ff;border-radius:10px;"><strong>Follow @infosec97</strong> for daily Kali Linux one-liners &amp; live CVE alerts.</div>]]></description></item><item><title>How TLS Handshake Works</title><link>https://lordofthesun2.github.io/posts/20261226_how_it_works_how_tls_handshake_works.html</link><guid isPermaLink="false">20261226_how_it_works_how_tls_handshake_works</guid><pubDate>Sat, 26 Dec 2026 13:47:53 +0000</pubDate><category>HOW IT WORKS</category><enclosure url="https://lordofthesun2.github.io/assets/20261226_how_it_works_how_tls_handshake_works.png" type="image/png" length="0" /><media:content url="https://lordofthesun2.github.io/assets/20261226_how_it_works_how_tls_handshake_works.png" medium="image" /><description><![CDATA[<p><img src="https://lordofthesun2.github.io/assets/20261226_how_it_works_how_tls_handshake_works.png" alt="How TLS Handshake Works" style="max-width:100%;height:auto;border-radius:10px;" /></p><p>Grab a coffee and pull up a chair. We talk about HTTPS every single day, but have you ever actually stopped to wonder what happens in those few milliseconds before that little padlock lights up in your browser?</p>
 <p>Most folks think data just magically encrypts the second you hit a website. But there&#x27;s a whole digital dance happening behind the scenes. If you&#x27;ve ever felt a bit hazy on how a secure connection actually gets established from scratch, you&#x27;re definitely not alone. Let&#x27;s break it down.</p>
 <p>Here is the exact step-by-step breakdown of how the TLS handshake works.</p>
 <h3>01 Client Hello</h3>
@@ -500,29 +526,4 @@ sys /usr/sbin/nologin</code></pre>
 <li><strong>Review Detection Logs:</strong> Audit network and system logs for anomalous TCP connection patterns or unexpected kernel crashes that might indicate probing or exploitation attempts against your infrastructure.</li>
 </ol>
 <p>Stay secure, and keep your systems patched.</p>
-<p>— @infosec97</p><div style="margin:24px 0;padding:16px 20px;background:#0d1424;color:#eef4ff;border-left:4px solid #00e5ff;border-radius:10px;"><strong>Follow @infosec97</strong> for daily Kali Linux one-liners &amp; live CVE alerts.</div>]]></description></item><item><title>Fast DNS Zone Transfer Check</title><link>https://lordofthesun2.github.io/posts/20261219_01_dig_fast_dns_zone_transfer_check.html</link><guid isPermaLink="false">20261219_01_dig_fast_dns_zone_transfer_check</guid><pubDate>Sat, 19 Dec 2026 04:05:41 +0000</pubDate><category>NETWORKING</category><enclosure url="https://lordofthesun2.github.io/assets/20261219_01_dig_fast_dns_zone_transfer_check.png" type="image/png" length="0" /><media:content url="https://lordofthesun2.github.io/assets/20261219_01_dig_fast_dns_zone_transfer_check.png" medium="image" /><description><![CDATA[<p><img src="https://lordofthesun2.github.io/assets/20261219_01_dig_fast_dns_zone_transfer_check.png" alt="Fast DNS Zone Transfer Check" style="max-width:100%;height:auto;border-radius:10px;" /></p><h1>Quick DNS Auditing: How to Spot Misconfigured Zone Transfers from the CLI</h1>
-<p><em>Tags: Networking, Cybersecurity, Linux, Sysadmin, InfoSec</em></p>
-<h2>The Scenario</h2>
-<p>Every time you bring up a new domain or take over a client’s infrastructure, mapping out their external footprint is the first order of business. Usually, people spin up recursive queries, scrape certificate transparency logs, or rely on noisy web-based enumeration tools that require installing half a dozen dependencies just to list a few subdomains. It is slow, overly complex, and leaves a trail of API requests.</p>
-<p>The alternative is querying the authoritative name server directly for everything it knows. If an administrator messed up their access controls, you can pull the entire zone file in a single request. No scraping, no guessing, just raw records straight from the source.</p>
-<h2>The One-Liner</h2>
-<pre><code>dig @ns1.example.com example.com AXFR</code></pre>
-<h2>What Each Flag Actually Does</h2>
-<ul>
-<li><code>@ns1.example.com</code>: Tells <code>dig</code> to bypass your local resolver or public resolvers like 1.1.1.1, directing the query straight to the target domain&#x27;s authoritative name server.</li>
-<li><code>AXFR</code>: Asks for an Authoritative Zone Transfer. This is meant strictly for syncing secondary name servers with primary ones, but the protocol allows anyone to request it unless explicitly locked down.</li>
-</ul>
-<h2>Reading the Real Output</h2>
-<p>Here is what a secure, properly configured nameserver returns when hit with an unauthorized transfer request:</p>
-<pre><code>; &lt;&lt;&gt;&gt; DiG 9.18.16 &lt;&lt;&gt;&gt; @ns1.example.com example.com AXFR
-; (1 server found)
-example.com.      86400   IN      SOA     ns1.example.com.
-www.example.com.   3600    IN      A       192.0.2.1
-mail.example.com.  3600    IN      A       192.0.2.5
-example.com.      86400   IN      AXFR    ;
-; Transfer failed: 0 records</code></pre>
-<p>As a defender or auditor, you want to see that final line: <code>; Transfer failed: 0 records</code>. Even if the server leaks a couple of standard public records like the SOA, <code>www</code>, or <code>mail</code> entries beforehand, the failure notice means the server properly rejected the full dump. If you see dozens of internal hostnames, dev servers, and private IP ranges scroll past instead, you are looking at a serious leak.</p>
-<h2>Common Mistakes &amp; Pro Tip</h2>
-<p>The most common operational gotcha when running this command is forgetting that modern nameservers (like BIND or Knot) usually block AXFR by default, meaning you will often get a connection timeout or a <code>REFUSED</code> status rather than a clean failure message. Make sure you are targeting the actual authoritative nameserver found via an NS lookup, rather than a load-balanced CDN front-end that will just drop the TCP connection.</p>
-<p><strong>Pro Tip:</strong> If AXFR succeeds and dumps the records, your DNS server is misconfigured and leaking internal zone data to the public internet. Restrict zone transfers immediately using <code>allow-transfer</code> directives or TSIG keys.</p>
-<p>Catch you on the next one, stay sharp. — @infosec97</p><div style="margin:24px 0;padding:16px 20px;background:#0d1424;color:#eef4ff;border-left:4px solid #00e5ff;border-radius:10px;"><strong>Follow @infosec97</strong> for daily Kali Linux one-liners &amp; live CVE alerts.</div>]]></description></item></channel></rss>
+<p>— @infosec97</p><div style="margin:24px 0;padding:16px 20px;background:#0d1424;color:#eef4ff;border-left:4px solid #00e5ff;border-radius:10px;"><strong>Follow @infosec97</strong> for daily Kali Linux one-liners &amp; live CVE alerts.</div>]]></description></item></channel></rss>
