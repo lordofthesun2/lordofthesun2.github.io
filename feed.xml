@@ -1,5 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>@infosec97 Cybersecurity Blog</title><link>https://lordofthesun2.github.io</link><description>Daily Kali Linux CLI tips and live CVE breakdowns.</description><item><title>Audit local ports fast without root!</title><link>https://lordofthesun2.github.io/posts/20261228_01_nc_audit_local_ports_fast_without_root.html</link><guid isPermaLink="false">20261228_01_nc_audit_local_ports_fast_without_root</guid><pubDate>Mon, 28 Dec 2026 04:32:00 +0000</pubDate><category>NETWORKING</category><enclosure url="https://lordofthesun2.github.io/assets/20261228_01_nc_audit_local_ports_fast_without_root.png" type="image/png" length="0" /><media:content url="https://lordofthesun2.github.io/assets/20261228_01_nc_audit_local_ports_fast_without_root.png" medium="image" /><description><![CDATA[<p><img src="https://lordofthesun2.github.io/assets/20261228_01_nc_audit_local_ports_fast_without_root.png" alt="Audit local ports fast without root!" style="max-width:100%;height:auto;border-radius:10px;" /></p><h1>Audit Local Ports Fast Without Root</h1>
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>@infosec97 Cybersecurity Blog</title><link>https://lordofthesun2.github.io</link><description>Daily Kali Linux CLI tips and live CVE breakdowns.</description><item><title>CYBER NEWS: Critical Cacti Flaw Lets Attackers Create...</title><link>https://lordofthesun2.github.io/posts/20261228_01_cyber_news_critical_cacti_flaw_lets_atta.html</link><guid isPermaLink="false">20261228_01_cyber_news_critical_cacti_flaw_lets_atta</guid><pubDate>Mon, 28 Dec 2026 09:29:29 +0000</pubDate><category>CRITICAL CVE</category><enclosure url="https://lordofthesun2.github.io/assets/20261228_01_cyber_news_critical_cacti_flaw_lets_atta.png" type="image/png" length="0" /><media:content url="https://lordofthesun2.github.io/assets/20261228_01_cyber_news_critical_cacti_flaw_lets_atta.png" medium="image" /><description><![CDATA[<p><img src="https://lordofthesun2.github.io/assets/20261228_01_cyber_news_critical_cacti_flaw_lets_atta.png" alt="CYBER NEWS: Critical Cacti Flaw Lets Attackers Create..." style="max-width:100%;height:auto;border-radius:10px;" /></p><h1>CRITICAL Security Alert: Critical Cacti Flaw Lets Attackers Create... (CYBER NEWS)</h1>
+<p><em>A quick breakdown of CYBER NEWS (CVSS 9.3/10), who is affected, and how IT teams should patch today.</em></p>
+<p><strong>Suggested Medium Tags (max 5):</strong> <code>Cybersecurity, InfoSec, Vulnerability, Security News, DevSecOps</code></p>
+<p><strong>Suggested Cover Image:</strong> Upload <code>carousel_3x4/slide_01.png</code> from this bundle.</p>
+<h2>Executive Summary</h2>
+<p>&gt; <em>[Add 2–3 sentences with your own perspective on why this alert matters for enterprise or homelab admins before publishing on Medium.]</em></p>
+<ul>
+<li><strong>Identifier:</strong> <code>CYBER NEWS</code></li>
+<li><strong>Severity:</strong> <code>CRITICAL</code> (CVSS <code>9.3 / 10.0</code>)</li>
+<li><strong>Affected Target:</strong> The Hacker News — CYBER NEWS</li>
+<li><strong>Official Advisory:</strong> <a href="https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html" target="_blank" rel="noopener">https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html</a></li>
+</ul>
+<h2>What Happened</h2>
+<p>A critical flaw in the Cacti network monitoring tool lets someone with no login create a permanent administrator account, a researcher has found. The bypass works only where nginx hands requests to PHP-FPM without first checking that the requested file exists. The advisory, published yesterday on the Cacti project&#x27;s GitHub page, lists versions 1.2.0 through 1.2.31 as affected, scores the flaw</p>
+<h2>Immediate Remediation Steps</h2>
+<ul>
+<li>Check vendor advisories, patch affected systems, and review detection logs.</li>
+<li>Restrict management ports and admin interfaces to VPN or allowlisted IPs.</li>
+<li>Review authentication and outbound network logs for signs of exploitation.</li>
+</ul>
+<p><em>Stay patched and follow <strong>@infosec97</strong> for daily cybersecurity alerts &amp; Linux defense tips.</em></p>
+<p>Publishing reminder: Add your own analysis before placing behind the Medium Partner Program paywall per Medium&#x27;s AI content policy.</p><div style="margin:24px 0;padding:16px 20px;background:#0d1424;color:#eef4ff;border-left:4px solid #00e5ff;border-radius:10px;"><strong>Follow @infosec97</strong> for daily Kali Linux one-liners &amp; live CVE alerts.</div>]]></description></item><item><title>Audit local ports fast without root!</title><link>https://lordofthesun2.github.io/posts/20261228_01_nc_audit_local_ports_fast_without_root.html</link><guid isPermaLink="false">20261228_01_nc_audit_local_ports_fast_without_root</guid><pubDate>Mon, 28 Dec 2026 04:32:00 +0000</pubDate><category>NETWORKING</category><enclosure url="https://lordofthesun2.github.io/assets/20261228_01_nc_audit_local_ports_fast_without_root.png" type="image/png" length="0" /><media:content url="https://lordofthesun2.github.io/assets/20261228_01_nc_audit_local_ports_fast_without_root.png" medium="image" /><description><![CDATA[<p><img src="https://lordofthesun2.github.io/assets/20261228_01_nc_audit_local_ports_fast_without_root.png" alt="Audit local ports fast without root!" style="max-width:100%;height:auto;border-radius:10px;" /></p><h1>Audit Local Ports Fast Without Root</h1>
 <p><em>Tags: Networking, Cybersecurity, Linux, Sysadmin, InfoSec</em></p>
 <p>Ever inherit a staging server or jump onto a minimal container and need to figure out what is actually listening, but <code>nmap</code> isn&#x27;t installed? Or worse, you try to run a quick port check and realize you don&#x27;t have root privileges to run <code>ss</code> or <code>netstat</code> the way you want, or you&#x27;re stuck waiting on a tool that insists on doing a full TCP handshake just to see if a port is open.</p>
 <p>Most people waste time trying to install heavy dependency packages via package managers they don&#x27;t have permissions for, or they write clumsy bash loops hitting <code>/dev/tcp</code>. There is a faster way. If <code>netcat</code> is on the system—which it almost always is—you can run a rapid, zero-transmission scan against localhost in seconds.</p>
@@ -503,27 +524,6 @@ Container audit complete. 2 running as root.</code></pre>
 </ul>
 <h2>What Happened</h2>
 <p>Acronis Backup plugin for cPanel &amp; WHM contains an OS command injection vulnerability that allows for local privilege escalation.</p>
-<h2>Immediate Remediation Steps</h2>
-<ul>
-<li>Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</li>
-<li>Restrict management ports and admin interfaces to VPN or allowlisted IPs.</li>
-<li>Review authentication and outbound network logs for signs of exploitation.</li>
-</ul>
-<p><em>Stay patched and follow <strong>@infosec97</strong> for daily cybersecurity alerts &amp; Linux defense tips.</em></p>
-<p>Publishing reminder: Add your own analysis before placing behind the Medium Partner Program paywall per Medium&#x27;s AI content policy.</p><div style="margin:24px 0;padding:16px 20px;background:#0d1424;color:#eef4ff;border-left:4px solid #00e5ff;border-radius:10px;"><strong>Follow @infosec97</strong> for daily Kali Linux one-liners &amp; live CVE alerts.</div>]]></description></item><item><title>CVE-2026-152070: ACTIVE EXPLOIT: ACRONIS BACKUP</title><link>https://lordofthesun2.github.io/posts/20261220_01_cve_2026_152070_acronis_backup_improper_.html</link><guid isPermaLink="false">20261220_01_cve_2026_152070_acronis_backup_improper_</guid><pubDate>Sun, 20 Dec 2026 08:00:11 +0000</pubDate><category>HIGH CVE</category><enclosure url="https://lordofthesun2.github.io/assets/20261220_01_cve_2026_152070_acronis_backup_improper_.png" type="image/png" length="0" /><media:content url="https://lordofthesun2.github.io/assets/20261220_01_cve_2026_152070_acronis_backup_improper_.png" medium="image" /><description><![CDATA[<p><img src="https://lordofthesun2.github.io/assets/20261220_01_cve_2026_152070_acronis_backup_improper_.png" alt="CVE-2026-152070: ACTIVE EXPLOIT: ACRONIS BACKUP" style="max-width:100%;height:auto;border-radius:10px;" /></p><h1>HIGH Security Alert: ACTIVE EXPLOIT: ACRONIS BACKUP (CVE-2026-152070)</h1>
-<p><em>A quick breakdown of CVE-2026-152070 (CVSS 8.6/10), who is affected, and how IT teams should patch today.</em></p>
-<p><strong>Suggested Medium Tags (max 5):</strong> <code>Cybersecurity, InfoSec, Vulnerability, Security News, DevSecOps</code></p>
-<p><strong>Suggested Cover Image:</strong> Upload <code>carousel_3x4/slide_01.png</code> from this bundle.</p>
-<h2>Executive Summary</h2>
-<p>&gt; <em>[Add 2–3 sentences with your own perspective on why this alert matters for enterprise or homelab admins before publishing on Medium.]</em></p>
-<ul>
-<li><strong>Identifier:</strong> <code>CVE-2026-152070</code></li>
-<li><strong>Severity:</strong> <code>HIGH</code> (CVSS <code>8.6 / 10.0</code>)</li>
-<li><strong>Affected Target:</strong> Acronis — Acronis Backup</li>
-<li><strong>Official Advisory:</strong> <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152070" target="_blank" rel="noopener">https://nvd.nist.gov/vuln/detail/CVE-2026-152070</a></li>
-</ul>
-<h2>What Happened</h2>
-<p>Acronis Backup plugin for cPanel &amp; WHM contains an improper authorization vulnerability in the system log collectioon that allows for local privilege escalation.</p>
 <h2>Immediate Remediation Steps</h2>
 <ul>
 <li>Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset&#x27;s internet exposure and ensuring adherence to BOD 26-04 patching guidelines.</li>

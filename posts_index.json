@@ -1,5 +1,15 @@
 [
   {
+    "slug": "20261228_01_cyber_news_critical_cacti_flaw_lets_atta",
+    "title": "CYBER NEWS: Critical Cacti Flaw Lets Attackers Create...",
+    "category": "CRITICAL CVE",
+    "date": "2026-12-28",
+    "pub_rfc": "Mon, 28 Dec 2026 09:29:29 +0000",
+    "image": "assets/20261228_01_cyber_news_critical_cacti_flaw_lets_atta.png",
+    "handle": "@infosec97",
+    "body_html": "<h1>CRITICAL Security Alert: Critical Cacti Flaw Lets Attackers Create... (CYBER NEWS)</h1>\n<p><em>A quick breakdown of CYBER NEWS (CVSS 9.3/10), who is affected, and how IT teams should patch today.</em></p>\n<p><strong>Suggested Medium Tags (max 5):</strong> <code>Cybersecurity, InfoSec, Vulnerability, Security News, DevSecOps</code></p>\n<p><strong>Suggested Cover Image:</strong> Upload <code>carousel_3x4/slide_01.png</code> from this bundle.</p>\n<h2>Executive Summary</h2>\n<p>&gt; <em>[Add 2\u20133 sentences with your own perspective on why this alert matters for enterprise or homelab admins before publishing on Medium.]</em></p>\n<ul>\n<li><strong>Identifier:</strong> <code>CYBER NEWS</code></li>\n<li><strong>Severity:</strong> <code>CRITICAL</code> (CVSS <code>9.3 / 10.0</code>)</li>\n<li><strong>Affected Target:</strong> The Hacker News \u2014 CYBER NEWS</li>\n<li><strong>Official Advisory:</strong> <a href=\"https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html\" target=\"_blank\" rel=\"noopener\">https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html</a></li>\n</ul>\n<h2>What Happened</h2>\n<p>A critical flaw in the Cacti network monitoring tool lets someone with no login create a permanent administrator account, a researcher has found. The bypass works only where nginx hands requests to PHP-FPM without first checking that the requested file exists. The advisory, published yesterday on the Cacti project&#x27;s GitHub page, lists versions 1.2.0 through 1.2.31 as affected, scores the flaw</p>\n<h2>Immediate Remediation Steps</h2>\n<ul>\n<li>Check vendor advisories, patch affected systems, and review detection logs.</li>\n<li>Restrict management ports and admin interfaces to VPN or allowlisted IPs.</li>\n<li>Review authentication and outbound network logs for signs of exploitation.</li>\n</ul>\n<p><em>Stay patched and follow <strong>@infosec97</strong> for daily cybersecurity alerts &amp; Linux defense tips.</em></p>\n<p>Publishing reminder: Add your own analysis before placing behind the Medium Partner Program paywall per Medium&#x27;s AI content policy.</p>"
+  },
+  {
     "slug": "20261228_01_nc_audit_local_ports_fast_without_root",
     "title": "Audit local ports fast without root!",
     "category": "NETWORKING",
