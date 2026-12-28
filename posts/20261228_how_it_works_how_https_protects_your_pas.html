@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>How HTTPS Protects Your Password in 4 Steps | @infosec97</title>
+  <style>
+:root { --bg:#070b14; --card:#101829; --border:#243456; --text:#eef4ff; --muted:#97abc9; --accent:#00e5ff; --accent2:#ffcc00; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.72; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.wrap { max-width:860px; margin:0 auto; padding:28px 20px 64px; }
+header { border-bottom:1px solid var(--border); padding-bottom:20px; margin-bottom:32px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+.brand { font-size:1.35rem; font-weight:800; color:var(--text); letter-spacing:-0.02em; }
+.brand span { color:var(--accent); }
+.nav a { margin-left:18px; font-size:0.95rem; color:var(--muted); }
+.nav a:hover { color:var(--accent); }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:22px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:16px; overflow:hidden; transition:transform .15s,border-color .15s; display:flex; flex-direction:column; }
+.card:hover { transform:translateY(-3px); border-color:var(--accent); }
+.card img { width:100%; height:190px; object-fit:cover; background:#050810; }
+.card-body { padding:18px 20px 22px; flex:1; display:flex; flex-direction:column; }
+.pill { display:inline-block; font-size:0.75rem; font-weight:700; text-transform:uppercase; padding:4px 10px; border-radius:99px; background:rgba(0,229,255,.12); color:var(--accent); margin-bottom:10px; width:fit-content; }
+.card h2 { margin:0 0 8px; font-size:1.18rem; line-height:1.35; }
+.meta { font-size:0.84rem; color:var(--muted); margin-top:auto; padding-top:12px; }
+article h1 { font-size:2.1rem; line-height:1.25; margin:8px 0 14px; }
+article h2 { font-size:1.38rem; margin:30px 0 12px; color:var(--accent); }
+article p { margin:0 0 16px; color:#dce6f7; }
+article ul, article ol { margin:0 0 18px; padding-left:24px; color:#dce6f7; }
+article li { margin-bottom:8px; }
+pre { background:#050810; border:1px solid var(--border); border-radius:12px; padding:16px 18px; overflow-x:auto; font-size:0.93rem; line-height:1.55; }
+code { font-family:'JetBrains Mono','Fira Code',ui-monospace,monospace; color:#7cffb2; }
+p code, li code { background:#152038; padding:2px 6px; border-radius:6px; font-size:0.9em; }
+.hero-img { width:100%; max-height:460px; object-fit:contain; border-radius:14px; border:1px solid var(--border); margin:16px 0 26px; background:#050810; }
+.cta-box { margin-top:36px; padding:22px 24px; background:linear-gradient(135deg,rgba(0,229,255,.10),rgba(168,85,247,.10)); border:1px solid var(--accent); border-radius:16px; }
+footer { margin-top:52px; padding-top:20px; border-top:1px solid var(--border); color:var(--muted); font-size:0.86rem; text-align:center; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="../index.html">INFOSEC97 <span>SECURITY</span></a>
+      <nav class="nav"><a href="../index.html">All Posts</a><a href="../feed.xml">RSS</a></nav>
+    </header>
+    <article>
+      <span class="pill">HOW IT WORKS • 2026-12-28</span>
+      <img class="hero-img" src="../assets/20261228_how_it_works_how_https_protects_your_pas.png" alt="How HTTPS Protects Your Password in 4 Steps">
+      <h3>How HTTPS Protects Your Password in 4 Steps</h3>
+<p>#### TLS 1.3 handshake explained in plain English</p>
+<p>Picture this: you’re sitting at a coffee shop, typing your bank password into a login screen. Across the room, someone could be quietly listening to every single packet flying across the Wi-Fi.</p>
+<p>Yet, your password stays safe. People often assume encryption just magically happens the second a URL starts with <code>https://</code>. But there&#x27;s a whole handshake happening behind the scenes first. Let’s grab a coffee and break down how TLS 1.3 actually sets up that secure tunnel in four simple steps.</p>
+<h3>01: Client Hello</h3>
+<p>Your browser kicks things off by shouting into the void. It sends a message to the server saying, &quot;Hey, I want to talk securely.&quot;</p>
+<p>Along with that greeting, your browser tosses over a random number and a list of the encryption math it knows how to use (called ciphers). Think of it like walking up to a secure door and sliding a note under it saying, &quot;I speak English and Spanish, and here is a random seed for our secret decoder ring.&quot;</p>
+<h3>02: Server Certificate</h3>
+<p>The website hears your browser and replies. It hands over its digital ID card—the SSL certificate—along with its own random number.</p>
+<p>This certificate proves the website is who it claims to be. It’s signed by a trusted Certificate Authority, which is basically a digital notary public that your computer already trusts. Your browser checks this stamp to make sure you aren&#x27;t accidentally handing your password to an impostor sitting in the middle of the network.</p>
+<h3>03: Key Exchange</h3>
+<p>This is where the real magic happens. Using the random numbers exchanged in the first two steps, both your browser and the server run some heavy math (Elliptic Curve Diffie-Hellman, if you want the technical term).</p>
+<p>Both sides independently calculate the exact same shared secret session key. The wild part? <strong>That key is never actually sent across the network.</strong> Eavesdroppers see the public math happening, but they can&#x27;t reverse-engineer the final key. Once this step finishes, both sides share a private key that only they know.</p>
+<h3>04: Encrypted Tunnel</h3>
+<p>Now that the handshake is done, the lock clicks into place.</p>
+<p>Everything you type from this second onward—your username, your password, your session cookies, and the cat pictures you upload—gets scrambled using that shared session key. If anyone snoops on the Wi-Fi now, all they see is absolute gibberish. The tunnel is locked tight from end to end.</p>
+<h3>Common Mistake to Watch Out For</h3>
+<p>A lot of folks assume that once a site uses HTTPS, it&#x27;s completely safe to use anywhere. But encryption only protects data <em>in transit</em> across the network. If the website itself is sketchy or malicious, your password is still going straight into the bad guys&#x27; database. Always look at the address bar before you type.</p>
+<p>No padlock or certificate mismatch warning? Never type your password.</p>
+<p>Stay safe out there, and keep following @infosec97 for more practical breakdowns.</p>
+      <div class="cta-box">
+        <strong>Enjoyed this breakdown?</strong> Follow <strong>@infosec97</strong> for daily Kali Linux one-liners, live CVE alerts, and cybersecurity playbooks.
+      </div>
+    </article>
+    <footer>Published automatically with GitHub Pages • @infosec97</footer>
+  </div>
+</body>
+</html>
