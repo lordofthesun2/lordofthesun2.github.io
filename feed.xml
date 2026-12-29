@@ -1,5 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>@infosec97 Cybersecurity Blog</title><link>https://lordofthesun2.github.io</link><description>Daily Kali Linux CLI tips and live CVE breakdowns.</description><item><title>CVE-2026-81735: ByteDance UI-TARS Exploit Active</title><link>https://lordofthesun2.github.io/posts/20261229_01_cve_2026_81735_hackers_exploit_cvss_10_0.html</link><guid isPermaLink="false">20261229_01_cve_2026_81735_hackers_exploit_cvss_10_0</guid><pubDate>Tue, 29 Dec 2026 09:16:59 +0000</pubDate><category>CRITICAL CVE</category><enclosure url="https://lordofthesun2.github.io/assets/20261229_01_cve_2026_81735_hackers_exploit_cvss_10_0.png" type="image/png" length="0" /><media:content url="https://lordofthesun2.github.io/assets/20261229_01_cve_2026_81735_hackers_exploit_cvss_10_0.png" medium="image" /><description><![CDATA[<p><img src="https://lordofthesun2.github.io/assets/20261229_01_cve_2026_81735_hackers_exploit_cvss_10_0.png" alt="CVE-2026-81735: ByteDance UI-TARS Exploit Active" style="max-width:100%;height:auto;border-radius:10px;" /></p><h1>CRITICAL Security Alert: ByteDance UI-TARS Exploit Active (CVE-2026-81735)</h1>
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>@infosec97 Cybersecurity Blog</title><link>https://lordofthesun2.github.io</link><description>Daily Kali Linux CLI tips and live CVE breakdowns.</description><item><title>Find Files Fast in Linux</title><link>https://lordofthesun2.github.io/posts/20261229_step_by_step_guide_find_files_fast_in_li.html</link><guid isPermaLink="false">20261229_step_by_step_guide_find_files_fast_in_li</guid><pubDate>Tue, 29 Dec 2026 14:01:52 +0000</pubDate><category>STEP-BY-STEP GUIDE</category><enclosure url="https://lordofthesun2.github.io/assets/20261229_step_by_step_guide_find_files_fast_in_li.png" type="image/png" length="0" /><media:content url="https://lordofthesun2.github.io/assets/20261229_step_by_step_guide_find_files_fast_in_li.png" medium="image" /><description><![CDATA[<p><img src="https://lordofthesun2.github.io/assets/20261229_step_by_step_guide_find_files_fast_in_li.png" alt="Find Files Fast in Linux" style="max-width:100%;height:auto;border-radius:10px;" /></p><h1>Find Files Fast in Linux</h1>
+<h2>Master the find command like an IT pro</h2>
+<p>Picture this: It&#x27;s 4:45 PM on a Friday. Your incident response lead drops a ping into Slack asking you to locate a rogue configuration file buried somewhere on a massive production server. You open your terminal, stare at a blinking cursor, and realize you have no idea where it is.</p>
+<p>We&#x27;ve all been there, hammering out random keystrokes or watching a sluggish file manager spin its wheels. It doesn&#x27;t have to be this way. Let&#x27;s grab a fresh cup of coffee and walk through the Linux <code>find</code> command together so you can track down any file on a system in seconds.</p>
+<h3>01. Define the Root Path</h3>
+<p>Start your search by telling Linux where to look, like the root directory or your home folder.</p>
+<p>When you run <code>find</code>, you need to give it a starting point. If you just type <code>find</code>, Linux gets confused. Think of it like giving directions to a delivery driver; you wouldn&#x27;t just say &quot;go find the house.&quot; You&#x27;d say, &quot;start on Main Street.&quot;</p>
+<p>In Linux, you can point the command to your current directory (<code>.</code>), your home folder (<code>~</code>), or the absolute root of the entire system (<code>/</code>).</p>
+<pre><code>find /etc -name &quot;nginx.conf&quot;</code></pre>
+<p>By telling <code>find</code> to start specifically in <code>/etc</code>, you save the system from needlessly scanning your entire hard drive.</p>
+<h3>02. Filter by File Name</h3>
+<p>Use the name flag followed by your target file pattern to narrow down exact matches quickly.</p>
+<p>Once the command knows where to look, you need to tell it <em>what</em> to look for using the <code>-name</code> flag. But here&#x27;s a quick tip from experience: always wrap your search term in quotation marks.</p>
+<p>If you forget the quotes, your shell might try to interpret wildcards before <code>find</code> even gets a chance to run them. Wildcards are your best friends here.</p>
+<pre><code>find ~ -name &quot;*.log&quot;</code></pre>
+<p>This handy snippet hunts through your home directory for any file ending in <code>.log</code>. It&#x27;s clean, fast, and cuts through the noise.</p>
+<h3>03. Target File Types</h3>
+<p>Specify whether you are hunting for files or directories using the type flag to save time.</p>
+<p>Sometimes your search returns way too many results because a folder matches your name pattern, too. You can fix this easily by adding the <code>-type</code> flag to your command.</p>
+<p>Use <code>f</code> when you&#x27;re hunting specifically for standard files, or <code>d</code> if you&#x27;re looking for directories.</p>
+<pre><code>find /var/log -type d -name &quot;apache*&quot;</code></pre>
+<p>This tells the system: &quot;Only look for directories starting with &#x27;apache&#x27; inside the logs.&quot; It keeps your terminal output readable and gets you to your answer much faster.</p>
+<h3>04. Execute Quick Actions</h3>
+<p>Run commands directly on your search results to delete, copy, or modify matching files instantly.</p>
+<p>Finding the file is usually only half the battle. What if you need to do something with it right away? Instead of copying paths and running a second command, you can make <code>find</code> do the heavy lifting.</p>
+<p>The <code>-exec</code> flag lets you run another command on every single item your search turns up.</p>
+<pre><code>find /tmp -type f -name &quot;*.tmp&quot; -exec rm {} \;</code></pre>
+<p>That little pair of curly brackets <code>{}</code> acts as a placeholder for whatever file <code>find</code> just located, and the <code>\;</code> tells Linux where your execution command ends. Use this with care—it&#x27;s powerful, but it doesn&#x27;t ask for confirmation before making changes!</p>
+<h3>Common Mistake to Watch Out For</h3>
+<p>The biggest trap junior engineers fall into is forgetting permission errors. When you run a system-wide search from the root directory (<code>/</code>), you&#x27;ll inevitably hit restricted system folders and get flooded with &quot;Permission denied&quot; warnings.</p>
+<p>If you want to keep your terminal clean, pipe those annoying error messages to <code>/dev/null</code> by adding <code>2&gt;/dev/null</code> to the very end of your command. It keeps your focus right where it belongs: on the results that actually matter.</p>
+<p>Combine the find command with clever filters to locate any system file in seconds.</p>
+<p>Got questions about Linux file management? Hit up <code>@infosec97</code> and let&#x27;s talk tech.</p><div style="margin:24px 0;padding:16px 20px;background:#0d1424;color:#eef4ff;border-left:4px solid #00e5ff;border-radius:10px;"><strong>Follow @infosec97</strong> for daily Kali Linux one-liners &amp; live CVE alerts.</div>]]></description></item><item><title>CVE-2026-81735: ByteDance UI-TARS Exploit Active</title><link>https://lordofthesun2.github.io/posts/20261229_01_cve_2026_81735_hackers_exploit_cvss_10_0.html</link><guid isPermaLink="false">20261229_01_cve_2026_81735_hackers_exploit_cvss_10_0</guid><pubDate>Tue, 29 Dec 2026 09:16:59 +0000</pubDate><category>CRITICAL CVE</category><enclosure url="https://lordofthesun2.github.io/assets/20261229_01_cve_2026_81735_hackers_exploit_cvss_10_0.png" type="image/png" length="0" /><media:content url="https://lordofthesun2.github.io/assets/20261229_01_cve_2026_81735_hackers_exploit_cvss_10_0.png" medium="image" /><description><![CDATA[<p><img src="https://lordofthesun2.github.io/assets/20261229_01_cve_2026_81735_hackers_exploit_cvss_10_0.png" alt="CVE-2026-81735: ByteDance UI-TARS Exploit Active" style="max-width:100%;height:auto;border-radius:10px;" /></p><h1>CRITICAL Security Alert: ByteDance UI-TARS Exploit Active (CVE-2026-81735)</h1>
 <p><em>A quick breakdown of CVE-2026-81735 (CVSS 9.3/10), who is affected, and how IT teams should patch today.</em></p>
 <p><strong>Suggested Medium Tags (max 5):</strong> <code>Cybersecurity, InfoSec, Vulnerability, Security News, DevSecOps</code></p>
 <p><strong>Suggested Cover Image:</strong> Upload <code>carousel_3x4/slide_01.png</code> from this bundle.</p>
@@ -511,25 +543,4 @@ Container audit complete. 2 running as root.</code></pre>
 <p>Essential for secure web browsing via HTTPS and safely establishing initial connections.</p>
 <h2>The Bottom Line</h2>
 <p>Use symmetric encryption for speed, and asymmetric encryption for secure key exchange.</p>
-<p><em>Follow <strong>@infosec97</strong> for daily hands-on Linux tips, live CVE alerts, and plain-English cybersecurity guides.</em></p><div style="margin:24px 0;padding:16px 20px;background:#0d1424;color:#eef4ff;border-left:4px solid #00e5ff;border-radius:10px;"><strong>Follow @infosec97</strong> for daily Kali Linux one-liners &amp; live CVE alerts.</div>]]></description></item><item><title>CYBER NEWS: Critical Keycloak Flaw Exploited</title><link>https://lordofthesun2.github.io/posts/20261221_01_cyber_news_critical_keycloak_flaw_report.html</link><guid isPermaLink="false">20261221_01_cyber_news_critical_keycloak_flaw_report</guid><pubDate>Mon, 21 Dec 2026 09:25:24 +0000</pubDate><category>CRITICAL CVE</category><enclosure url="https://lordofthesun2.github.io/assets/20261221_01_cyber_news_critical_keycloak_flaw_report.png" type="image/png" length="0" /><media:content url="https://lordofthesun2.github.io/assets/20261221_01_cyber_news_critical_keycloak_flaw_report.png" medium="image" /><description><![CDATA[<p><img src="https://lordofthesun2.github.io/assets/20261221_01_cyber_news_critical_keycloak_flaw_report.png" alt="CYBER NEWS: Critical Keycloak Flaw Exploited" style="max-width:100%;height:auto;border-radius:10px;" /></p><h1>CRITICAL Security Alert: Critical Keycloak Flaw Exploited (CYBER NEWS)</h1>
-<p><em>A quick breakdown of CYBER NEWS (CVSS 9.3/10), who is affected, and how IT teams should patch today.</em></p>
-<p><strong>Suggested Medium Tags (max 5):</strong> <code>Cybersecurity, InfoSec, Vulnerability, Security News, DevSecOps</code></p>
-<p><strong>Suggested Cover Image:</strong> Upload <code>carousel_3x4/slide_01.png</code> from this bundle.</p>
-<h2>Executive Summary</h2>
-<p>&gt; <em>[Add 2–3 sentences with your own perspective on why this alert matters for enterprise or homelab admins before publishing on Medium.]</em></p>
-<ul>
-<li><strong>Identifier:</strong> <code>CYBER NEWS</code></li>
-<li><strong>Severity:</strong> <code>CRITICAL</code> (CVSS <code>9.3 / 10.0</code>)</li>
-<li><strong>Affected Target:</strong> BleepingComputer — CYBER NEWS</li>
-<li><strong>Official Advisory:</strong> <a href="https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/" target="_blank" rel="noopener">https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/</a></li>
-</ul>
-<h2>What Happened</h2>
-<p>A critical Keycloak authentication bypass vulnerability is reportedly being exploited in attacks, allowing threat actors to take over user accounts, including administrators&#x27; accounts, without knowing their passwords or completing multi-factor authentication (MFA). [...]</p>
-<h2>Immediate Remediation Steps</h2>
-<ul>
-<li>Check vendor advisories, patch affected systems, and review detection logs.</li>
-<li>Restrict management ports and admin interfaces to VPN or allowlisted IPs.</li>
-<li>Review authentication and outbound network logs for signs of exploitation.</li>
-</ul>
-<p><em>Stay patched and follow <strong>@infosec97</strong> for daily cybersecurity alerts &amp; Linux defense tips.</em></p>
-<p>Publishing reminder: Add your own analysis before placing behind the Medium Partner Program paywall per Medium&#x27;s AI content policy.</p><div style="margin:24px 0;padding:16px 20px;background:#0d1424;color:#eef4ff;border-left:4px solid #00e5ff;border-radius:10px;"><strong>Follow @infosec97</strong> for daily Kali Linux one-liners &amp; live CVE alerts.</div>]]></description></item></channel></rss>
+<p><em>Follow <strong>@infosec97</strong> for daily hands-on Linux tips, live CVE alerts, and plain-English cybersecurity guides.</em></p><div style="margin:24px 0;padding:16px 20px;background:#0d1424;color:#eef4ff;border-left:4px solid #00e5ff;border-radius:10px;"><strong>Follow @infosec97</strong> for daily Kali Linux one-liners &amp; live CVE alerts.</div>]]></description></item></channel></rss>
