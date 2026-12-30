@@ -1,5 +1,15 @@
 [
   {
+    "slug": "20261230_concept_explained_what_is_privileged_acc",
+    "title": "What is Privileged Access?",
+    "category": "CONCEPT EXPLAINED",
+    "date": "2026-12-30",
+    "pub_rfc": "Wed, 30 Dec 2026 14:01:54 +0000",
+    "image": "assets/20261230_concept_explained_what_is_privileged_acc.png",
+    "handle": "@infosec97",
+    "body_html": "<h1>What is Privileged Access?</h1>\n<p><em>Securing high-level administrative accounts from abuse.</em></p>\n<p>If you&#x27;ve ever tried learning this topic from a 40-page textbook, it&#x27;s easy to get lost in jargon. Here is the straightforward, practical breakdown you can actually remember and use on the job.</p>\n<h3>01 \u2014 The Root Power</h3>\n<p>Privileged access gives users ultimate control to modify systems, install software, and change core security settings.</p>\n<h3>02 \u2014 The Target</h3>\n<p>Hackers always target admin accounts because compromising one gives them total ownership of your entire network.</p>\n<h3>03 \u2014 JIT Access</h3>\n<p>Just-In-Time access grants admin rights only when needed and automatically revokes them after the task finishes.</p>\n<h3>04 \u2014 Audit Logs</h3>\n<p>Every privileged action must be strictly logged and monitored to catch unauthorized changes before damage occurs.</p>\n<h2>The Bottom Line</h2>\n<p>Never leave admin accounts permanently enabled; grant high-level access strictly on demand.</p>\n<p><em>Follow <strong>@infosec97</strong> for daily hands-on Linux tips, live CVE alerts, and plain-English cybersecurity guides.</em></p>"
+  },
+  {
     "slug": "20261230_01_cve_2020_15175_cisa_flags_4_actively_exp",
     "title": "CVE-2020-15175: CISA Adds 4 Actively Exploited Flaws",
     "category": "CRITICAL CVE",
