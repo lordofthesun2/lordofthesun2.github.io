@@ -1,5 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>@infosec97 Cybersecurity Blog</title><link>https://lordofthesun2.github.io</link><description>Daily Kali Linux CLI tips and live CVE breakdowns.</description><item><title>Hunt cleartext DNS queries instantly</title><link>https://lordofthesun2.github.io/posts/20261230_01_tcpdump_hunt_cleartext_dns_queries_instant.html</link><guid isPermaLink="false">20261230_01_tcpdump_hunt_cleartext_dns_queries_instant</guid><pubDate>Wed, 30 Dec 2026 04:23:00 +0000</pubDate><category>NETWORKING</category><enclosure url="https://lordofthesun2.github.io/assets/20261230_01_tcpdump_hunt_cleartext_dns_queries_instant.png" type="image/png" length="0" /><media:content url="https://lordofthesun2.github.io/assets/20261230_01_tcpdump_hunt_cleartext_dns_queries_instant.png" medium="image" /><description><![CDATA[<p><img src="https://lordofthesun2.github.io/assets/20261230_01_tcpdump_hunt_cleartext_dns_queries_instant.png" alt="Hunt cleartext DNS queries instantly" style="max-width:100%;height:auto;border-radius:10px;" /></p><h1>Hunt Cleartext DNS Queries Instantly with tcpdump</h1>
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>@infosec97 Cybersecurity Blog</title><link>https://lordofthesun2.github.io</link><description>Daily Kali Linux CLI tips and live CVE breakdowns.</description><item><title>CVE-2020-15175: CISA Adds 4 Actively Exploited Flaws</title><link>https://lordofthesun2.github.io/posts/20261230_01_cve_2020_15175_cisa_flags_4_actively_exp.html</link><guid isPermaLink="false">20261230_01_cve_2020_15175_cisa_flags_4_actively_exp</guid><pubDate>Wed, 30 Dec 2026 09:11:37 +0000</pubDate><category>CRITICAL CVE</category><enclosure url="https://lordofthesun2.github.io/assets/20261230_01_cve_2020_15175_cisa_flags_4_actively_exp.png" type="image/png" length="0" /><media:content url="https://lordofthesun2.github.io/assets/20261230_01_cve_2020_15175_cisa_flags_4_actively_exp.png" medium="image" /><description><![CDATA[<p><img src="https://lordofthesun2.github.io/assets/20261230_01_cve_2020_15175_cisa_flags_4_actively_exp.png" alt="CVE-2020-15175: CISA Adds 4 Actively Exploited Flaws" style="max-width:100%;height:auto;border-radius:10px;" /></p><h1>CRITICAL Security Alert: CISA Adds 4 Actively Exploited Flaws (CVE-2020-15175)</h1>
+<p><em>A quick breakdown of CVE-2020-15175 (CVSS 9.3/10), who is affected, and how IT teams should patch today.</em></p>
+<p><strong>Suggested Medium Tags (max 5):</strong> <code>Cybersecurity, InfoSec, Vulnerability, Security News, DevSecOps</code></p>
+<p><strong>Suggested Cover Image:</strong> Upload <code>carousel_3x4/slide_01.png</code> from this bundle.</p>
+<h2>Executive Summary</h2>
+<p>&gt; <em>[Add 2–3 sentences with your own perspective on why this alert matters for enterprise or homelab admins before publishing on Medium.]</em></p>
+<ul>
+<li><strong>Identifier:</strong> <code>CVE-2020-15175</code></li>
+<li><strong>Severity:</strong> <code>CRITICAL</code> (CVSS <code>9.3 / 10.0</code>)</li>
+<li><strong>Affected Target:</strong> The Hacker News — CVE-2020-15175</li>
+<li><strong>Official Advisory:</strong> <a href="https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html" target="_blank" rel="noopener">https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html</a></li>
+</ul>
+<h2>What Happened</h2>
+<p>The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Tuesday placed four vulnerabilities affecting Teclib GLPI, pluginsGLPI, CAREL boss supervisors, and Nu.Validator to its Known Exploited Vulnerabilities (KEV) catalog, citing evidence of active exploitation.</p>
+<h2>Immediate Remediation Steps</h2>
+<ul>
+<li>Check vendor advisories, patch affected systems, and review detection logs.</li>
+<li>Restrict management ports and admin interfaces to VPN or allowlisted IPs.</li>
+<li>Review authentication and outbound network logs for signs of exploitation.</li>
+</ul>
+<p><em>Stay patched and follow <strong>@infosec97</strong> for daily cybersecurity alerts &amp; Linux defense tips.</em></p>
+<p>Publishing reminder: Add your own analysis before placing behind the Medium Partner Program paywall per Medium&#x27;s AI content policy.</p><div style="margin:24px 0;padding:16px 20px;background:#0d1424;color:#eef4ff;border-left:4px solid #00e5ff;border-radius:10px;"><strong>Follow @infosec97</strong> for daily Kali Linux one-liners &amp; live CVE alerts.</div>]]></description></item><item><title>Hunt cleartext DNS queries instantly</title><link>https://lordofthesun2.github.io/posts/20261230_01_tcpdump_hunt_cleartext_dns_queries_instant.html</link><guid isPermaLink="false">20261230_01_tcpdump_hunt_cleartext_dns_queries_instant</guid><pubDate>Wed, 30 Dec 2026 04:23:00 +0000</pubDate><category>NETWORKING</category><enclosure url="https://lordofthesun2.github.io/assets/20261230_01_tcpdump_hunt_cleartext_dns_queries_instant.png" type="image/png" length="0" /><media:content url="https://lordofthesun2.github.io/assets/20261230_01_tcpdump_hunt_cleartext_dns_queries_instant.png" medium="image" /><description><![CDATA[<p><img src="https://lordofthesun2.github.io/assets/20261230_01_tcpdump_hunt_cleartext_dns_queries_instant.png" alt="Hunt cleartext DNS queries instantly" style="max-width:100%;height:auto;border-radius:10px;" /></p><h1>Hunt Cleartext DNS Queries Instantly with tcpdump</h1>
 <p><em>Tags: Networking, Cybersecurity, Linux, Sysadmin, InfoSec</em></p>
 <p>Troubleshooting network anomalies or verifying your system&#x27;s egress traffic usually starts with a packet capture. But if you fire up Wireshark or run a raw <code>tcpdump</code> without any filters, you end up drowning in a firehose of noise—TLS handshakes, background telemetry, and random multicast chatter.</p>
 <p>When you are hunting for misconfigured apps leaking internal names or checking whether your machine is still talking to plaintext resolvers, you do not need a multi-gigabyte PCAP file. You just need to grab the exact traffic that matters and get out.</p>
@@ -538,25 +559,4 @@ Wait for secure inbound connections...</code></pre>
 <p>Proxy for quick web testing, VPN for daily Wi-Fi privacy, Tor for high-anonymity research.</p>
 <h2>The Bottom Line</h2>
 <p>Remember: a VPN shifts trust from your ISP to your VPN provider—choose wisely.</p>
-<p><em>Follow <strong>@infosec97</strong> for daily hands-on Linux tips, live CVE alerts, and plain-English cybersecurity guides.</em></p><div style="margin:24px 0;padding:16px 20px;background:#0d1424;color:#eef4ff;border-left:4px solid #00e5ff;border-radius:10px;"><strong>Follow @infosec97</strong> for daily Kali Linux one-liners &amp; live CVE alerts.</div>]]></description></item><item><title>CYBER NEWS: Hacker Breaches W3C via Critical HTML...</title><link>https://lordofthesun2.github.io/posts/20261223_01_cyber_news_hacker_breaches_w3c_via_criti.html</link><guid isPermaLink="false">20261223_01_cyber_news_hacker_breaches_w3c_via_criti</guid><pubDate>Wed, 23 Dec 2026 09:12:38 +0000</pubDate><category>CRITICAL CVE</category><enclosure url="https://lordofthesun2.github.io/assets/20261223_01_cyber_news_hacker_breaches_w3c_via_criti.png" type="image/png" length="0" /><media:content url="https://lordofthesun2.github.io/assets/20261223_01_cyber_news_hacker_breaches_w3c_via_criti.png" medium="image" /><description><![CDATA[<p><img src="https://lordofthesun2.github.io/assets/20261223_01_cyber_news_hacker_breaches_w3c_via_criti.png" alt="CYBER NEWS: Hacker Breaches W3C via Critical HTML..." style="max-width:100%;height:auto;border-radius:10px;" /></p><h1>CRITICAL Security Alert: Hacker Breaches W3C via Critical HTML... (CYBER NEWS)</h1>
-<p><em>A quick breakdown of CYBER NEWS (CVSS 9.3/10), who is affected, and how IT teams should patch today.</em></p>
-<p><strong>Suggested Medium Tags (max 5):</strong> <code>Cybersecurity, InfoSec, Vulnerability, Security News, DevSecOps</code></p>
-<p><strong>Suggested Cover Image:</strong> Upload <code>carousel_3x4/slide_01.png</code> from this bundle.</p>
-<h2>Executive Summary</h2>
-<p>&gt; <em>[Add 2–3 sentences with your own perspective on why this alert matters for enterprise or homelab admins before publishing on Medium.]</em></p>
-<ul>
-<li><strong>Identifier:</strong> <code>CYBER NEWS</code></li>
-<li><strong>Severity:</strong> <code>CRITICAL</code> (CVSS <code>9.3 / 10.0</code>)</li>
-<li><strong>Affected Target:</strong> The Hacker News — CYBER NEWS</li>
-<li><strong>Official Advisory:</strong> <a href="https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html" target="_blank" rel="noopener">https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html</a></li>
-</ul>
-<h2>What Happened</h2>
-<p>The World Wide Web Consortium (W3C), the web standards organization, has reset every account password after an attacker broke into its network through its public HTML validator and copied its store of hashed account passwords, the organization said yesterday. The attacker got in late last week and moved through internal systems for 32 hours before being cut off. The attacker also read or</p>
-<h2>Immediate Remediation Steps</h2>
-<ul>
-<li>Check vendor advisories, patch affected systems, and review detection logs.</li>
-<li>Restrict management ports and admin interfaces to VPN or allowlisted IPs.</li>
-<li>Review authentication and outbound network logs for signs of exploitation.</li>
-</ul>
-<p><em>Stay patched and follow <strong>@infosec97</strong> for daily cybersecurity alerts &amp; Linux defense tips.</em></p>
-<p>Publishing reminder: Add your own analysis before placing behind the Medium Partner Program paywall per Medium&#x27;s AI content policy.</p><div style="margin:24px 0;padding:16px 20px;background:#0d1424;color:#eef4ff;border-left:4px solid #00e5ff;border-radius:10px;"><strong>Follow @infosec97</strong> for daily Kali Linux one-liners &amp; live CVE alerts.</div>]]></description></item></channel></rss>
+<p><em>Follow <strong>@infosec97</strong> for daily hands-on Linux tips, live CVE alerts, and plain-English cybersecurity guides.</em></p><div style="margin:24px 0;padding:16px 20px;background:#0d1424;color:#eef4ff;border-left:4px solid #00e5ff;border-radius:10px;"><strong>Follow @infosec97</strong> for daily Kali Linux one-liners &amp; live CVE alerts.</div>]]></description></item></channel></rss>
