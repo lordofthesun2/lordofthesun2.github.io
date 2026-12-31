@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <title>How Traceroute Works | @infosec97</title>
+  <style>
+:root { --bg:#070b14; --card:#101829; --border:#243456; --text:#eef4ff; --muted:#97abc9; --accent:#00e5ff; --accent2:#ffcc00; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.72; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.wrap { max-width:860px; margin:0 auto; padding:28px 20px 64px; }
+header { border-bottom:1px solid var(--border); padding-bottom:20px; margin-bottom:32px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+.brand { font-size:1.35rem; font-weight:800; color:var(--text); letter-spacing:-0.02em; }
+.brand span { color:var(--accent); }
+.nav a { margin-left:18px; font-size:0.95rem; color:var(--muted); }
+.nav a:hover { color:var(--accent); }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:22px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:16px; overflow:hidden; transition:transform .15s,border-color .15s; display:flex; flex-direction:column; }
+.card:hover { transform:translateY(-3px); border-color:var(--accent); }
+.card img { width:100%; height:190px; object-fit:cover; background:#050810; }
+.card-body { padding:18px 20px 22px; flex:1; display:flex; flex-direction:column; }
+.pill { display:inline-block; font-size:0.75rem; font-weight:700; text-transform:uppercase; padding:4px 10px; border-radius:99px; background:rgba(0,229,255,.12); color:var(--accent); margin-bottom:10px; width:fit-content; }
+.card h2 { margin:0 0 8px; font-size:1.18rem; line-height:1.35; }
+.meta { font-size:0.84rem; color:var(--muted); margin-top:auto; padding-top:12px; }
+article h1 { font-size:2.1rem; line-height:1.25; margin:8px 0 14px; }
+article h2 { font-size:1.38rem; margin:30px 0 12px; color:var(--accent); }
+article h3 { font-size:1.12rem; margin:22px 0 10px; color:#d8e6ff; }
+article p { margin:0 0 16px; color:#dce6f7; }
+article blockquote { margin:16px 0; padding:12px 18px; border-left:4px solid var(--accent); background:rgba(0,229,255,.06); border-radius:8px; color:#dce6f7; }
+article ul, article ol { margin:0 0 18px; padding-left:24px; color:#dce6f7; }
+article li { margin-bottom:8px; }
+pre { background:#050810; border:1px solid var(--border); border-radius:12px; padding:16px 18px; overflow-x:auto; font-size:0.93rem; line-height:1.55; }
+code { font-family:'JetBrains Mono','Fira Code',ui-monospace,monospace; color:#7cffb2; }
+p code, li code { background:#152038; padding:2px 6px; border-radius:6px; font-size:0.9em; }
+.hero-img { width:100%; max-height:460px; object-fit:contain; border-radius:14px; border:1px solid var(--border); margin:16px 0 26px; background:#050810; }
+.cta-box { margin-top:36px; padding:22px 24px; background:linear-gradient(135deg,rgba(0,229,255,.10),rgba(168,85,247,.10)); border:1px solid var(--accent); border-radius:16px; }
+footer { margin-top:52px; padding-top:20px; border-top:1px solid var(--border); color:var(--muted); font-size:0.86rem; text-align:center; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="../index.html">INFOSEC97 <span>SECURITY</span></a>
+      <nav class="nav"><a href="../index.html">All Posts</a><a href="../feed.xml">RSS</a></nav>
+    </header>
+    <article>
+      <span class="pill">HOW IT WORKS • 2026-12-31</span>
+      <img class="hero-img" src="../assets/20261231_how_it_works_how_traceroute_works.png" alt="How Traceroute Works">
+      <h1>How Traceroute Works</h1>
+<p>Grab your mug and pull up a chair. Yesterday, one of our junior devs came over to my desk looking totally baffled while staring at a terminal window. They were trying to troubleshoot a flaky API connection to a third-party service and ran a <code>traceroute</code> command. They expected it to magically test the speed of the whole internet highway all at once, like a video loading. But instead, it slowly trickled out line by line, taking a few seconds to map out every single stop along the way.</p>
+<p>It’s a super common point of confusion. A lot of folks assume <code>traceroute</code> is just a fancy version of <code>ping</code> that takes longer. They think it&#x27;s measuring continuous bandwidth or streaming a persistent diagnostic probe across the wire. But that&#x27;s not what&#x27;s happening under the hood at all. It’s actually a brilliant little hack built on top of how IP packets manage their own lifespans. Let&#x27;s break down how this utility maps the invisible path your data takes across the globe.</p>
+<h2>Packet Lifetime</h2>
+<p>To understand how <code>traceroute</code> maps a path, you first need to understand how the internet prevents network traffic from bouncing around forever in an infinite loop. Imagine mail carriers tossing letters across a city, but if an address is wrong, you don&#x27;t want that letter circulating until the end of time clogging up the mail trucks.</p>
+<p>Your operating system solves this by stamping every outgoing packet with a field called Time to Live, or TTL. It’s not actually a measure of seconds; it’s a hop counter. Every time a packet crosses a router—which we call a &quot;hop&quot;—that router subtracts one from the TTL value.</p>
+<p>When you fire up <code>traceroute</code>, your computer sends out a packet with a TTL value set to one, limiting its initial lifespan to a single hop. It&#x27;s designed to die almost immediately.</p>
+<h2>First Hop Drop</h2>
+<p>So, what happens to that poor doomed packet? Your computer hands it off to your home Wi-Fi router, which is the very first stop on its journey.</p>
+<p>That router receives the packet, looks at the header, and dutifully performs its standard routine: it decrements the TTL by one. Since the incoming TTL was one, subtracting one leaves us at zero.</p>
+<p>Because the TTL expires and hits zero instantly, the router drops the packet right there. It doesn&#x27;t forward it to the next ISP node. It terminates it.</p>
+<h2>The Reply</h2>
+<p>Now, you might think dropping a packet means silence. But networking protocols are surprisingly polite. When a router has to drop a packet because its TTL expired, it generates a special notification message.</p>
+<p>That router turns around and sends an ICMP time-exceeded message back to your machine. Critically, this reply packet contains the router&#x27;s own IP address in the sender field. Your computer catches this message and notes the timestamp. Boom—you just learned the identity of the very first device outside your house.</p>
+<h2>Mapping Paths</h2>
+<p>Your OS repeats this process in a loop, increasing the TTL by one each time.</p>
+<p>The next probe goes out with a TTL of two. It survives the first router, hits the second router, drops to zero, and that second router sends back its IP address. Then your machine sends a probe with a TTL of three, reaching the third router.</p>
+<p>By systematically incrementing the TTL one by one, your operating system maps every hop along the route until the packet finally reaches the destination host and the target responds.</p>
+<h2>Common Mistakes to Watch Out For</h2>
+<p>When you&#x27;re reading a <code>traceroute</code> output during an incident, don&#x27;t fall for these classic traps:</p>
+<ul>
+<li>  <strong>Assuming stars mean total failure:</strong> Seeing asterisks (<code><em> </em> *</code>) on a line doesn&#x27;t automatically mean your traffic is dead at that spot. Many enterprise routers are simply configured to ignore ICMP time-exceeded messages or rate-limit them to save CPU cycles, even though they are successfully forwarding your actual traffic.</li>
+<li>  <strong>Expecting symmetric routing:</strong> The path your packets take <em>to</em> a destination is often completely different from the path the reply packets take <em>back</em>. <code>traceroute</code> only shows you the outbound leg.</li>
+<li>  <strong>Misinterpreting latency spikes:</strong> A sudden jump in latency at a specific hop doesn&#x27;t necessarily mean that router is congested. Routers prioritize routing user data packets way higher than generating ICMP TTL-expired replies, so their internal response times can skew the numbers you see.</li>
+</ul>
+<h2>Key Takeaway</h2>
+<p>Traceroute uses expiring packet timers to reveal every router hop between you and the target.</p>
+      <div class="cta-box">
+        <strong>Enjoyed this breakdown?</strong> Follow <strong>@infosec97</strong> for daily Kali Linux one-liners, live CVE alerts, and cybersecurity playbooks.
+      </div>
+    </article>
+    <footer>Published automatically with GitHub Pages • @infosec97</footer>
+  </div>
+</body>
+</html>
