@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <title>CVE-2026-107101: CISA Adds 8 Exploited Flaws to KEV | @infosec97</title>
+  <style>
+:root { --bg:#070b14; --card:#101829; --border:#243456; --text:#eef4ff; --muted:#97abc9; --accent:#00e5ff; --accent2:#ffcc00; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.72; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.wrap { max-width:860px; margin:0 auto; padding:28px 20px 64px; }
+header { border-bottom:1px solid var(--border); padding-bottom:20px; margin-bottom:32px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+.brand { font-size:1.35rem; font-weight:800; color:var(--text); letter-spacing:-0.02em; }
+.brand span { color:var(--accent); }
+.nav a { margin-left:18px; font-size:0.95rem; color:var(--muted); }
+.nav a:hover { color:var(--accent); }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:22px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:16px; overflow:hidden; transition:transform .15s,border-color .15s; display:flex; flex-direction:column; }
+.card:hover { transform:translateY(-3px); border-color:var(--accent); }
+.card img { width:100%; height:190px; object-fit:cover; background:#050810; }
+.card-body { padding:18px 20px 22px; flex:1; display:flex; flex-direction:column; }
+.pill { display:inline-block; font-size:0.75rem; font-weight:700; text-transform:uppercase; padding:4px 10px; border-radius:99px; background:rgba(0,229,255,.12); color:var(--accent); margin-bottom:10px; width:fit-content; }
+.card h2 { margin:0 0 8px; font-size:1.18rem; line-height:1.35; }
+.meta { font-size:0.84rem; color:var(--muted); margin-top:auto; padding-top:12px; }
+article h1 { font-size:2.1rem; line-height:1.25; margin:8px 0 14px; }
+article h2 { font-size:1.38rem; margin:30px 0 12px; color:var(--accent); }
+article h3 { font-size:1.12rem; margin:22px 0 10px; color:#d8e6ff; }
+article p { margin:0 0 16px; color:#dce6f7; }
+article blockquote { margin:16px 0; padding:12px 18px; border-left:4px solid var(--accent); background:rgba(0,229,255,.06); border-radius:8px; color:#dce6f7; }
+article ul, article ol { margin:0 0 18px; padding-left:24px; color:#dce6f7; }
+article li { margin-bottom:8px; }
+pre { background:#050810; border:1px solid var(--border); border-radius:12px; padding:16px 18px; overflow-x:auto; font-size:0.93rem; line-height:1.55; }
+code { font-family:'JetBrains Mono','Fira Code',ui-monospace,monospace; color:#7cffb2; }
+p code, li code { background:#152038; padding:2px 6px; border-radius:6px; font-size:0.9em; }
+.hero-img { width:100%; max-height:460px; object-fit:contain; border-radius:14px; border:1px solid var(--border); margin:16px 0 26px; background:#050810; }
+.cta-box { margin-top:36px; padding:22px 24px; background:linear-gradient(135deg,rgba(0,229,255,.10),rgba(168,85,247,.10)); border:1px solid var(--accent); border-radius:16px; }
+footer { margin-top:52px; padding-top:20px; border-top:1px solid var(--border); color:var(--muted); font-size:0.86rem; text-align:center; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="../index.html">INFOSEC97 <span>SECURITY</span></a>
+      <nav class="nav"><a href="../index.html">All Posts</a><a href="../feed.xml">RSS</a></nav>
+    </header>
+    <article>
+      <span class="pill">CRITICAL CVE • 2026-12-31</span>
+      <img class="hero-img" src="../assets/20261231_01_cve_2026_107101_cisa_flags_8_actively_ex.png" alt="CVE-2026-107101: CISA Adds 8 Exploited Flaws to KEV">
+      <h1>CRITICAL Security Alert: CISA Adds 8 Exploited Flaws to KEV (CVE-2026-107101)</h1>
+<p>The U.S. Cybersecurity and Infrastructure Security Agency (CISA) has expanded its Known Exploited Vulnerabilities (KEV) catalog, adding eight actively targeted security flaws. Among these is CVE-2026-107101, a critical-severity vulnerability impacting enterprise infrastructure components, including Trellix HX Console, Broadcom VMware vCenter, and PaperCut NG/MF solutions. The inclusion of these flaws in the KEV catalog signals that threat actors have successfully weaponized them in real-world attacks, moving them past the theoretical proof-of-concept phase and into active exploitation campaigns.</p>
+<p>For IT administrators, Linux system operators, and blue-team defenders, this development requires immediate operational focus. Enterprise environments running these administrative interfaces and endpoint management platforms face a heightened risk of compromise. Because these systems typically possess high-level privileges within corporate networks, successful exploitation can allow threat actors to pivot laterally, compromise underlying hosts, and establish persistent access. Swift identification and remediation of these components are necessary to prevent systemic network compromise.</p>
+<h2>Advisory Snapshot</h2>
+<ul>
+<li><strong>CVE ID:</strong> CVE-2026-107101</li>
+<li><strong>Severity &amp; CVSS:</strong> Critical (CVSS 9.3)</li>
+<li><strong>Vendor &amp; Product:</strong> Multiple enterprise platforms including Trellix HX Console, Broadcom VMware vCenter, and PaperCut NG/MF</li>
+<li><strong>Official Reference URL:</strong> [The Hacker News Coverage](<a href="https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html)" target="_blank" rel="noopener">https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html)</a></li>
+</ul>
+<h2>Technical Overview &amp; Real-World Impact</h2>
+<p>While exact exploitation mechanics vary across the disparate software packages flagged by CISA, vulnerabilities of this magnitude generally stem from inadequate input validation, improper access control, or insecure deserialization flaws within administrative services. When attackers target enterprise management consoles like VMware vCenter or endpoint visibility platforms like Trellix HX, they aim to compromise the administrative control plane.</p>
+<p>A CVSS 9.3 rating indicates a near-complete loss of confidentiality, integrity, and availability for the affected systems. In real-world attack chains, adversaries leverage these flaws to bypass authentication boundaries, execute arbitrary code with elevated privileges, and deploy secondary payloads such as web shells, credential harvesters, or ransomware droppers. Because these administrative consoles often interface with core network directories and storage repositories, an attacker who compromises them gains an advantageous vantage point to execute internal reconnaissance and data exfiltration without tripping standard perimeter alarms.</p>
+<h2>How to Check If Your Systems Are Affected</h2>
+<p>Defenders must inventory their software assets immediately to determine exposure to CVE-2026-107101 and the broader set of newly flagged KEV vulnerabilities.</p>
+<ol>
+<li><strong>Asset Inventory Cross-Referencing:</strong> Query your centralized configuration management database (CMDB) or asset discovery tools to isolate instances of Trellix HX Console, Broadcom VMware vCenter, and PaperCut NG/MF servers operating within your perimeter and internal networks.</li>
+<li><strong>Version Verification:</strong> Log in to administrative interfaces or run version query scripts to verify the exact build numbers currently deployed. Compare these builds directly against the manufacturer&#x27;s security advisories.</li>
+<li><strong>Log Inspection (SIEM / Centralized Logging):</strong> Query your Security Information and Event Management (SIEM) platform for anomalous HTTP/HTTPS requests directed at administrative endpoints. Look for unexpected POST requests, unusual parameter lengths, or repeated authentication failures preceding successful sessions.</li>
+<li><strong>Endpoint and Process Auditing:</strong> On Linux and Windows hosts hosting these management servers, inspect running processes for unexpected child spawns (for example, a Java or web service process executing shell interpreters like <code>/bin/sh</code>, <code>bash</code>, or <code>cmd.exe</code>). Review web server access logs for requests originating from external IP addresses targeting internal administrative URIs.</li>
+</ol>
+<h2>Remediation &amp; Hardening Steps</h2>
+<p>Mitigating active exploitation requires a combination of immediate patching and layered defensive hardening.</p>
+<ul>
+<li><strong>Apply Vendor Patches:</strong> Review official vendor advisories immediately and apply the latest security updates or hotfixes to all affected Trellix, VMware, and PaperCut installations. Prioritize systems exposed directly to the internet.</li>
+<li><strong>Network Segmentation &amp; Perimeter Controls:</strong> Restrict access to administrative consoles and management interfaces. Ensure these systems are never exposed directly to the public internet. Enforce strict firewall rules and VPN requirements, permitting administrative access only from dedicated, secure management subnets.</li>
+<li><strong>Web Application Firewall (WAF) Rules:</strong> Implement or update WAF and intrusion detection system (IDS) signatures to inspect traffic destined for vulnerable management interfaces, blocking suspicious payloads designed to exploit input validation flaws.</li>
+<li><strong>Review Detection Logs:</strong> Continuously monitor infrastructure logs for post-exploitation indicators, including unauthorized user creation, unexpected administrative login events, or outbound connections to known malicious command-and-control infrastructure.</li>
+</ul>
+<h2>Key Takeaways</h2>
+<ul>
+<li><strong>Act Fast on KEV Additions:</strong> Treat CISA KEV entries as priority-one remediation items, as active exploitation is already underway in the wild.</li>
+<li><strong>Protect Management Planes:</strong> Ensure critical infrastructure consoles like vCenter and enterprise management tools are segmented from general user networks and never exposed to the public internet.</li>
+<li><strong>Validate Asset Visibility:</strong> Maintain an accurate, up-to-date asset inventory to ensure shadow IT or forgotten administrative servers do not become entry points for threat actors.</li>
+</ul>
+      <div class="cta-box">
+        <strong>Enjoyed this breakdown?</strong> Follow <strong>@infosec97</strong> for daily Kali Linux one-liners, live CVE alerts, and cybersecurity playbooks.
+      </div>
+    </article>
+    <footer>Published automatically with GitHub Pages • @infosec97</footer>
+  </div>
+</body>
+</html>
