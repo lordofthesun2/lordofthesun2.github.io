@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <title>IDS vs IPS | @infosec97</title>
+  <style>
+:root { --bg:#070b14; --card:#101829; --border:#243456; --text:#eef4ff; --muted:#97abc9; --accent:#00e5ff; --accent2:#ffcc00; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.72; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.wrap { max-width:860px; margin:0 auto; padding:28px 20px 64px; }
+header { border-bottom:1px solid var(--border); padding-bottom:20px; margin-bottom:32px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+.brand { font-size:1.35rem; font-weight:800; color:var(--text); letter-spacing:-0.02em; }
+.brand span { color:var(--accent); }
+.nav a { margin-left:18px; font-size:0.95rem; color:var(--muted); }
+.nav a:hover { color:var(--accent); }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:22px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:16px; overflow:hidden; transition:transform .15s,border-color .15s; display:flex; flex-direction:column; }
+.card:hover { transform:translateY(-3px); border-color:var(--accent); }
+.card img { width:100%; height:190px; object-fit:cover; background:#050810; }
+.card-body { padding:18px 20px 22px; flex:1; display:flex; flex-direction:column; }
+.pill { display:inline-block; font-size:0.75rem; font-weight:700; text-transform:uppercase; padding:4px 10px; border-radius:99px; background:rgba(0,229,255,.12); color:var(--accent); margin-bottom:10px; width:fit-content; }
+.card h2 { margin:0 0 8px; font-size:1.18rem; line-height:1.35; }
+.meta { font-size:0.84rem; color:var(--muted); margin-top:auto; padding-top:12px; }
+article h1 { font-size:2.1rem; line-height:1.25; margin:8px 0 14px; }
+article h2 { font-size:1.38rem; margin:30px 0 12px; color:var(--accent); }
+article h3 { font-size:1.12rem; margin:22px 0 10px; color:#d8e6ff; }
+article p { margin:0 0 16px; color:#dce6f7; }
+article blockquote { margin:16px 0; padding:12px 18px; border-left:4px solid var(--accent); background:rgba(0,229,255,.06); border-radius:8px; color:#dce6f7; }
+article ul, article ol { margin:0 0 18px; padding-left:24px; color:#dce6f7; }
+article li { margin-bottom:8px; }
+pre { background:#050810; border:1px solid var(--border); border-radius:12px; padding:16px 18px; overflow-x:auto; font-size:0.93rem; line-height:1.55; }
+code { font-family:'JetBrains Mono','Fira Code',ui-monospace,monospace; color:#7cffb2; }
+p code, li code { background:#152038; padding:2px 6px; border-radius:6px; font-size:0.9em; }
+.hero-img { width:100%; max-height:460px; object-fit:contain; border-radius:14px; border:1px solid var(--border); margin:16px 0 26px; background:#050810; }
+.cta-box { margin-top:36px; padding:22px 24px; background:linear-gradient(135deg,rgba(0,229,255,.10),rgba(168,85,247,.10)); border:1px solid var(--accent); border-radius:16px; }
+footer { margin-top:52px; padding-top:20px; border-top:1px solid var(--border); color:var(--muted); font-size:0.86rem; text-align:center; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="../index.html">INFOSEC97 <span>SECURITY</span></a>
+      <nav class="nav"><a href="../index.html">All Posts</a><a href="../feed.xml">RSS</a></nav>
+    </header>
+    <article>
+      <span class="pill">VS COMPARISON • 2027-01-01</span>
+      <img class="hero-img" src="../assets/20270101_vs_comparison_ids_vs_ips.png" alt="IDS vs IPS">
+      <h1>IDS vs IPS</h1>
+<p>Grab your coffee and pull up a chair. Early in your career, you spend a lot of time learning acronyms that sound almost identical, and network security hands out these confusing pairs like candy. You&#x27;ll hear folks toss around IDS and IPS in the same sentence as if they&#x27;re interchangeable plugins, leaving you wondering if they&#x27;re just marketing terms for the exact same box on the rack.</p>
+<p>They aren&#x27;t. Mixing them up during an incident review or an architecture meeting will quickly out you as the new kid. Let&#x27;s break down the actual difference between an Intrusion Detection System and an Intrusion Prevention System so you can talk about them like a senior engineer who&#x27;s cleaned up a few 3:00 AM alerts.</p>
+<h2>01: Core Definition</h2>
+<p>Think of an IDS as the security guard sitting in the lobby watching the CCTV monitors. They spot someone acting suspiciously, scribble a note in a logbook, and radio the front desk. They don&#x27;t chase the suspect down the hallway.</p>
+<p>An IPS, on the other hand, is that same security guard standing at the turnstile with the power to lock the gates instantly.</p>
+<p>The core difference is simple: <strong>IDS is a passive watchdog that detects threats and alerts teams, while IPS is active.</strong> An IDS sits off to the side of the traffic flow, usually plugged into a network switch port mirror (SPAN port). It watches a copy of the traffic. An IPS sits directly in the path of the traffic. Every packet has to physically pass through it.</p>
+<h2>02: Action Taken</h2>
+<p>Because of where they sit, they handle bad behavior completely differently.</p>
+<p>Imagine a signature triggers, showing a host trying an SQL injection attack against your database server.</p>
+<ul>
+<li><strong>With an IDS:</strong> The system reads the packet copy, says &quot;Hey, that looks like an attack,&quot; and fires off a high-priority alert to your SIEM or Slack channel. The malicious packet still hits your database server. It&#x27;s up to your SOC team to notice the alert, investigate, and isolate the machine.</li>
+<li><strong>With an IPS:</strong> The system intercepts the packet <em>before</em> it reaches the server. It sees the SQL injection, drops the packet on the spot, and can even reset the TCP connection. The database server never even knows it was targeted.</li>
+</ul>
+<h2>03: Risk Level</h2>
+<p>Every defensive control has a trade-off, and here&#x27;s where things get spicy in production environments.</p>
+<p>An <strong>IDS has zero risk of dropping valid traffic.</strong> Since it only looks at copies of packets, a false positive—where a legitimate user action gets flagged as an attack—causes zero operational friction. Your team gets a noisy alert, you tune the rule, and nobody loses access to their work.</p>
+<p>An <strong>IPS carries the risk of a false positive causing an outage.</strong> If a badly written signature flags a legitimate API payload as malicious, your IPS will drop it inline. Suddenly, half your customer base can&#x27;t log in because your automated defense decided their login requests looked like a brute-force attack. Blocking real users by accident is a fast track to an angry phone call from the VP of Engineering.</p>
+<h2>04: When to Use</h2>
+<p>So when do you deploy which? It usually comes down to your risk tolerance and where you are in a project&#x27;s lifecycle.</p>
+<p><strong>Use IDS for visibility without downtime.</strong> If you&#x27;re dropping a new security tool into a legacy network where nobody fully understands the traffic patterns, start with an IDS. You get to map out the noise, tune your rules, and see what attacks are hitting your perimeter without risking an accidental self-inflicted denial-of-service attack.</p>
+<p><strong>Use IPS to automatically stop attacks.</strong> Once you trust your baseline and your signatures are dialed in, you flip the switch to prevention mode on internet-facing boundaries. For known commodity threats and automated botnet scans, you don&#x27;t want to wait for a human to read a Slack notification. You want them blocked instantly.</p>
+<h2>Common Mistakes to Watch Out For</h2>
+<ul>
+<li><strong>Treating IDS and IPS as a binary choice:</strong> Modern next-gen firewalls and cloud security tools usually combine both. You might run the firewall in IDS mode for internal east-west traffic, but IPS mode for your north-south internet perimeter.</li>
+<li><strong>Forgetting to tune rules before going inline:</strong> Turning on an IPS with out-of-the-box default signatures is a great way to break your company&#x27;s web app on a Tuesday afternoon. Always audit your rulesets first.</li>
+<li><strong>Assuming IDS means you&#x27;re secure:</strong> Remember, an IDS doesn&#x27;t stop anything. If your team ignores alerts, an IDS is basically an expensive digital diary of how you got breached.</li>
+</ul>
+<h2>Key Takeaway</h2>
+<p>Use IDS to watch and learn, but use IPS to block attacks instantly.</p>
+      <div class="cta-box">
+        <strong>Enjoyed this breakdown?</strong> Follow <strong>@infosec97</strong> for daily Kali Linux one-liners, live CVE alerts, and cybersecurity playbooks.
+      </div>
+    </article>
+    <footer>Published automatically with GitHub Pages • @infosec97</footer>
+  </div>
+</body>
+</html>
