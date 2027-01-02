@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <title>Secure Port Forwarding Trick | @infosec97</title>
+  <style>
+:root { --bg:#070b14; --card:#101829; --border:#243456; --text:#eef4ff; --muted:#97abc9; --accent:#00e5ff; --accent2:#ffcc00; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.72; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.wrap { max-width:860px; margin:0 auto; padding:28px 20px 64px; }
+header { border-bottom:1px solid var(--border); padding-bottom:20px; margin-bottom:32px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+.brand { font-size:1.35rem; font-weight:800; color:var(--text); letter-spacing:-0.02em; }
+.brand span { color:var(--accent); }
+.nav a { margin-left:18px; font-size:0.95rem; color:var(--muted); }
+.nav a:hover { color:var(--accent); }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:22px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:16px; overflow:hidden; transition:transform .15s,border-color .15s; display:flex; flex-direction:column; }
+.card:hover { transform:translateY(-3px); border-color:var(--accent); }
+.card img { width:100%; height:190px; object-fit:cover; background:#050810; }
+.card-body { padding:18px 20px 22px; flex:1; display:flex; flex-direction:column; }
+.pill { display:inline-block; font-size:0.75rem; font-weight:700; text-transform:uppercase; padding:4px 10px; border-radius:99px; background:rgba(0,229,255,.12); color:var(--accent); margin-bottom:10px; width:fit-content; }
+.card h2 { margin:0 0 8px; font-size:1.18rem; line-height:1.35; }
+.meta { font-size:0.84rem; color:var(--muted); margin-top:auto; padding-top:12px; }
+article h1 { font-size:2.1rem; line-height:1.25; margin:8px 0 14px; }
+article h2 { font-size:1.38rem; margin:30px 0 12px; color:var(--accent); }
+article h3 { font-size:1.12rem; margin:22px 0 10px; color:#d8e6ff; }
+article p { margin:0 0 16px; color:#dce6f7; }
+article blockquote { margin:16px 0; padding:12px 18px; border-left:4px solid var(--accent); background:rgba(0,229,255,.06); border-radius:8px; color:#dce6f7; }
+article ul, article ol { margin:0 0 18px; padding-left:24px; color:#dce6f7; }
+article li { margin-bottom:8px; }
+pre { background:#050810; border:1px solid var(--border); border-radius:12px; padding:16px 18px; overflow-x:auto; font-size:0.93rem; line-height:1.55; }
+code { font-family:'JetBrains Mono','Fira Code',ui-monospace,monospace; color:#7cffb2; }
+p code, li code { background:#152038; padding:2px 6px; border-radius:6px; font-size:0.9em; }
+.hero-img { width:100%; max-height:460px; object-fit:contain; border-radius:14px; border:1px solid var(--border); margin:16px 0 26px; background:#050810; }
+.cta-box { margin-top:36px; padding:22px 24px; background:linear-gradient(135deg,rgba(0,229,255,.10),rgba(168,85,247,.10)); border:1px solid var(--accent); border-radius:16px; }
+footer { margin-top:52px; padding-top:20px; border-top:1px solid var(--border); color:var(--muted); font-size:0.86rem; text-align:center; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="../index.html">INFOSEC97 <span>SECURITY</span></a>
+      <nav class="nav"><a href="../index.html">All Posts</a><a href="../feed.xml">RSS</a></nav>
+    </header>
+    <article>
+      <span class="pill">NETWORKING • 2027-01-02</span>
+      <img class="hero-img" src="../assets/20270102_01_ssh_secure_port_forwarding_trick.png" alt="Secure Port Forwarding Trick">
+      <h1>Bypassing Bastion Blues: The Clean Way to Forward Ports via SSH</h1>
+<p>You are sitting behind a locked-down corporate network, staring at an internal admin dashboard running on port 80 of a restricted bastion host. The naive approach to inspecting this service usually involves burning ten minutes writing a messy, multi-hop SSH configuration block or, worse, temporarily punching holes in your firewall because you just want to check a configuration page. You open a full interactive shell session on the bastion, realize you cannot render the HTML locally, and end up installing browsers or text-based utilities directly onto production infrastructure—violating the principle of least privilege just to read a local web app.</p>
+<p>There is a cleaner path. If you only need network access and have no business executing commands in a remote shell, you should treat SSH as a transport layer rather than a remote terminal. By decoupling port forwarding from shell execution, you can securely tunnel traffic directly to your workstation&#x27;s loopback interface without leaving an idle shell process hanging on the remote host or risking accidental command execution in the wrong environment.</p>
+<h2>The One-Liner</h2>
+<pre><code>ssh -N -L 8080:127.0.0.1:80 user@bastion.internal</code></pre>
+<h2>What Each Flag Actually Does</h2>
+<ul>
+<li>  <code>-N</code>: Tells SSH not to execute a remote command. This is essential for pure port-forwarding operations, ensuring you do not waste resources or accidentally spawn an interactive shell on the bastion host.</li>
+<li>  <code>-L 8080:127.0.0.1:80</code>: Instructs the local SSH client to listen on port <code>8080</code>. Any traffic hitting that port gets encapsulated, sent through the encrypted SSH tunnel, and routed to <code>127.0.0.1:80</code> <em>from the perspective of the remote bastion host</em>.</li>
+</ul>
+<h2>Reading the Real Output</h2>
+<pre><code>Binding local port 8080 to remote loopback...
+Tunnel established successfully without shell.
+Connection multiplexing active on socket.
+Forwarding HTTP traffic securely through SSH.
+Press Ctrl+C to terminate the active tunnel.</code></pre>
+<p>When auditing network activity or reviewing local debug logs, security engineers should watch for unexpected persistent TCP listeners binding to high-numbered ports like <code>8080</code>. From a defensive perspective, an active SSH tunnel creates an encrypted channel that bypasses traditional perimeter network intrusion detection systems (IDS) inspecting cleartext HTTP traffic. If an unauthorized user establishes this tunnel from a compromised workstation, internal web applications restricted to loopback interfaces suddenly become accessible to anything capable of reaching that local port.</p>
+<h2>Common Mistakes &amp; Operational Tips</h2>
+<p>The most common mistake is forgetting that binding to <code>127.0.0.1</code> on your local machine restricts access strictly to your workstation. If you accidentally write <code>-L 8080:127.0.0.1:80</code> and expect your teammates to access it via your IP, it will fail. Conversely, omitting the local IP entirely (using <code>-L 8080:localhost:80</code>) defaults to binding on all interfaces on some Linux distributions, inadvertently exposing the forwarded port to your local subnet. Always verify your local bind address with <code>ss -tlnp | grep 8080</code> before assuming safety.</p>
+<p>Container environments introduce another common gotcha. If you are running this command inside a Docker container or a restricted LXD namespace, ensure the container actually permits loopback binding and has the correct routing table to map local ports back to the host network stack.</p>
+<p><strong>Pro Tip:</strong> Combine the command with <code>-f</code> to run the secure tunnel quietly in the background:</p>
+<pre><code>ssh -f -N -L 8080:127.0.0.1:80 user@bastion.internal</code></pre>
+<p>This forks the process into the background immediately, saving you from keeping a dedicated terminal tab open just to maintain the proxy.</p>
+<h2>Quick Defensive Checklist</h2>
+<ul>
+<li>  Verify that idle SSH tunnels are terminated promptly using <code>pkill -f &quot;ssh -N&quot;</code> when maintenance tasks conclude.</li>
+<li>  Audit local firewall rules (<code>nftables</code> or <code>iptables</code>) to ensure unauthenticated local users cannot abuse forwarded loopback ports.</li>
+<li>  Enforce strong SSH key management and disable password authentication on bastion hosts to prevent unauthorized tunnel creation.</li>
+</ul>
+      <div class="cta-box">
+        <strong>Enjoyed this breakdown?</strong> Follow <strong>@infosec97</strong> for daily Kali Linux one-liners, live CVE alerts, and cybersecurity playbooks.
+      </div>
+    </article>
+    <footer>Published automatically with GitHub Pages • @infosec97</footer>
+  </div>
+</body>
+</html>
